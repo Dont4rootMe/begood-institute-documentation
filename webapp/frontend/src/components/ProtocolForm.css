@@ -1,0 +1,477 @@
+/**
+ * The protocol form and its fields.
+ *
+ * Both `ProtocolForm` and `FormField` are styled from this one file: they are two halves
+ * of the same surface, and splitting the sheet would mean two places to keep the field
+ * geometry in agreement.
+ *
+ * The rule that matters most: nothing here touches a textarea's typography. The
+ * highlighted textarea and its mirror are driven entirely by `.mirror-typography` in
+ * tokens.css, and a font or padding declaration that reached only one of them would
+ * slide every highlight off its words.
+ */
+
+.protocol-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  font-family: var(--font-mono);
+  max-width: var(--measure-form);
+}
+
+/* --- Control measures --------------------------------------------------------
+ *
+ * Width is capped by what a field CONTAINS, not by the column it sits in. A date or a
+ * protocol number stretched across the full pane reads as a layout bug, and a paragraph
+ * set to the viewport width is unreadable — see --measure-* in tokens.css.
+ *
+ * The textarea cap goes on `.hl-textarea`, the WRAPPER holding both the control and its
+ * highlight mirror, never on the textarea alone. Sizing only one of the pair is exactly
+ * how highlights drift off their words: the two boxes must wrap text identically.
+ */
+
+.form-field[data-type='text'] .form-field__input {
+  max-width: var(--measure-field);
+}
+
+.form-field[data-type='date'] .form-field__input {
+  max-width: var(--measure-field-xs);
+}
+
+.form-field[data-type='select'] .form-field__select {
+  max-width: var(--measure-field-sm);
+}
+
+.form-field[data-type='list'] .form-field__list-item .form-field__input {
+  max-width: var(--measure-prose);
+}
+
+.form-field[data-type='textarea'] .hl-textarea {
+  max-width: var(--measure-prose);
+}
+
+/* Table cells stay fluid: a table earns the full width, and its columns are already
+   bounded by each other. */
+
+/* --- Sections --------------------------------------------------------------- */
+
+.protocol-form__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.protocol-form__section-title {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.protocol-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* --- One field -------------------------------------------------------------- */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+
+  /* Transparent by default so a clean field is borderless, and a flagged one can take
+     a colour without the layout moving. */
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  scroll-margin-block: var(--space-8);
+}
+
+.form-field[data-defect='risk'] {
+  border-color: var(--card-border-risk);
+}
+
+.form-field[data-defect='defect'] {
+  border-color: var(--card-border-defect);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.form-field__label {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.form-field__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.form-field__criterion {
+  white-space: nowrap;
+}
+
+.form-field__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1px var(--space-2);
+  font-size: var(--text-caps-size);
+  font-weight: 700;
+  border: var(--border-width) solid currentColor;
+  border-radius: var(--radius);
+}
+
+.form-field__badge[data-severity='risk'] {
+  color: var(--status-risk-ink);
+}
+
+.form-field__badge[data-severity='defect'] {
+  color: var(--status-defect-ink);
+}
+
+.form-field__badge-dot {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* --- Controls --------------------------------------------------------------- */
+
+.form-field__input,
+.form-field__select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+
+.form-field__input[data-defect='risk'],
+.form-field__select[data-defect='risk'] {
+  border-color: var(--status-risk-ink);
+}
+
+.form-field__input[data-defect='defect'],
+.form-field__select[data-defect='defect'] {
+  border-color: var(--status-defect-ink);
+}
+
+/* --- Lists ------------------------------------------------------------------ */
+
+.form-field__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.form-field__list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-field__list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- Tables ----------------------------------------------------------------- */
+
+.form-field__table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  width: 100%;
+  /* A six-column medications table on a narrow window scrolls sideways INSIDE the
+     field. The alternative — letting it widen the grid — pushes the sidebar off the
+     screen and takes the page's horizontal scrollbar with it. */
+  max-width: 100%;
+}
+
+.form-field__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-micro);
+}
+
+.form-field__table-caption {
+  /* The <caption> is for the accessibility tree; the visible label is the field's own
+     <label> above it, and showing both would read as a stutter. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form-field__table th {
+  padding: var(--space-2);
+  text-align: left;
+  color: var(--text-caps-color);
+  border-bottom: var(--border-width) solid var(--color-divider);
+  white-space: nowrap;
+}
+
+.form-field__table td {
+  padding: 2px;
+  border-bottom: var(--border-width) solid var(--color-divider);
+  vertical-align: middle;
+}
+
+.form-field__table td[data-defect='risk'] {
+  background: color-mix(in srgb, var(--status-risk-solid) 14%, transparent);
+}
+
+.form-field__table td[data-defect='defect'] {
+  background: color-mix(in srgb, var(--status-defect-solid) 12%, transparent);
+}
+
+.form-field__table tr[data-defect='defect'] > td:first-child {
+  box-shadow: inset 2px 0 0 0 var(--status-defect-solid);
+}
+
+.form-field__table tr[data-defect='risk'] > td:first-child {
+  box-shadow: inset 2px 0 0 0 var(--status-risk-solid);
+}
+
+/* Cells sit flush inside the grid: the table's own rules are the borders, and a second
+   border per input would produce a double line down every column. */
+.form-field__cell {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 0;
+}
+
+.form-field__cell:hover {
+  border-color: var(--color-divider);
+}
+
+.form-field__cell:focus {
+  background: var(--color-card);
+  border-color: var(--color-border);
+}
+
+.form-field__row-actions {
+  width: 1px; /* shrink-to-fit: the column is only as wide as its button */
+}
+
+.form-field__row-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  flex-shrink: 0;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: 1;
+  color: var(--color-muted-foreground);
+
+  background: transparent;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  transition:
+    color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.form-field__row-remove:hover {
+  color: var(--status-defect-ink);
+  border-color: var(--status-defect-ink);
+}
+
+.form-field__add {
+  padding: var(--space-2) var(--space-3);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-button-foreground);
+
+  background: var(--color-button);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.form-field__add:hover {
+  background: var(--color-button-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-field__empty {
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+  font-style: italic;
+}
+
+.form-field__unsupported {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-micro);
+  color: var(--status-defect-ink);
+  border: var(--border-width) dashed var(--status-defect-ink);
+  border-radius: var(--radius);
+}
+
+/* --- Findings under the field ----------------------------------------------- */
+
+/*
+ * The same messages the sidebar shows, repeated beside the text they are about. The
+ * duplication is the point: the sidebar answers "what is wrong with this protocol",
+ * and this answers "what is wrong with what I am looking at" — and for a table or a
+ * list, where there is no inline highlighting to be had, it is the only in-place signal
+ * there is.
+ */
+.form-field__defects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-field__defect {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--color-tan);
+}
+
+.form-field__defect[data-severity='risk'] {
+  border-left-color: var(--status-risk-solid);
+}
+
+.form-field__defect[data-severity='defect'] {
+  border-left-color: var(--status-defect-solid);
+}
+
+.form-field__defect[data-active='true'] {
+  background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+}
+
+.form-field__defect-code {
+  flex-shrink: 0;
+  color: var(--color-muted-foreground);
+}
+
+.form-field__defect-message {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-muted-foreground);
+}
+
+.form-field__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- The jump flash --------------------------------------------------------- */
+
+/*
+ * What a click in the sidebar leaves behind on a control that cannot highlight text
+ * inside itself: an input, a select, a table cell, or a whole field. The textarea does
+ * its own, finer flash on the exact fragment (see HighlightedTextarea.css).
+ */
+.form-field[data-flash='true'],
+.form-field__table td[data-flash='true'] {
+  animation: form-field-flash 1.4s var(--ease) 1;
+}
+
+.form-field__input[data-flash='true'],
+.form-field__select[data-flash='true'] {
+  animation: form-field-flash-border 1.4s var(--ease) 1;
+}
+
+@keyframes form-field-flash {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  20%,
+  55% {
+    background-color: color-mix(in srgb, var(--color-brand) 16%, transparent);
+  }
+}
+
+@keyframes form-field-flash-border {
+  0%,
+  100% {
+    border-color: var(--color-border);
+  }
+  20%,
+  55% {
+    border-color: var(--color-brand);
+    background-color: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The jump still has to land somewhere visible — it just arrives instead of pulsing. */
+  .form-field[data-flash='true'],
+  .form-field__table td[data-flash='true'] {
+    animation: none;
+    background-color: color-mix(in srgb, var(--color-brand) 14%, transparent);
+  }
+
+  .form-field__input[data-flash='true'],
+  .form-field__select[data-flash='true'] {
+    animation: none;
+    border-color: var(--color-brand);
+  }
+
+  .form-field__input,
+  .form-field__select,
+  .form-field__add,
+  .form-field__row-remove {
+    transition: none;
+  }
+}

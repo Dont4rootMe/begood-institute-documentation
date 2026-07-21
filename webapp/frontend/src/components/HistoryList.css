@@ -1,0 +1,376 @@
+/**
+ * HistoryList — the PI changelog timeline.
+ *
+ * A single hairline rule down the left with a small square node per entry. The nodes
+ * are ringed in the PAGE background colour, which punches a halo through the rule so
+ * each node reads as sitting on the line rather than being crossed out by it. The rule
+ * fades out at both ends via gradients, so it never terminates in a hard stub.
+ */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+}
+
+.history__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.history__eyebrow {
+  margin: 0;
+}
+
+.history__count {
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.history__error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-micro);
+  color: var(--status-defect-ink);
+  border: var(--border-width) solid var(--status-defect-ink);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--status-defect-solid) 6%, var(--color-card));
+}
+
+/* --- The timeline ---------------------------------------------------------- */
+
+.history__items {
+  position: relative;
+  margin: 0;
+  /* The rule sits one node-offset to the left of the content, so the two are defined
+     by the same token and can never drift apart. */
+  padding: var(--space-2) 0 var(--space-2) calc(-1 * var(--timeline-node-offset));
+  list-style: none;
+  border-left: var(--border-width) solid var(--timeline-rule);
+}
+
+/* Gradient masks over the rule's two ends. Positioned at left:-1px because an absolute
+   child is placed against the padding box, which starts just inside the border. */
+.history__items::before,
+.history__items::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  width: 1px;
+  height: var(--space-6);
+  pointer-events: none;
+}
+
+.history__items::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--color-background), transparent);
+}
+
+.history__items::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--color-background), transparent);
+}
+
+.history__item {
+  position: relative;
+  padding-block: var(--space-2);
+}
+
+/* The node. Offset by half its own size so its centre lands on the rule. */
+.history__item::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-5) + var(--space-1));
+  left: calc(var(--timeline-node-offset) - var(--timeline-node-size) / 2);
+  width: var(--timeline-node-size);
+  height: var(--timeline-node-size);
+  background: var(--color-tan);
+  outline: var(--timeline-node-ring) solid var(--color-background);
+}
+
+/* The node carries the verdict too, so the shape of the history is legible from the
+   left margin alone before reading a single title. */
+.history__item[data-tier='defect']::before {
+  background: var(--status-defect-solid);
+}
+
+.history__item[data-tier='risk']::before {
+  background: var(--status-risk-solid);
+}
+
+/* --- Card ------------------------------------------------------------------ */
+
+.history-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-card);
+  border-radius: var(--radius);
+
+  /* Every tier keeps a 1px border — transparent where the design calls for
+     "borderless" — so hovering between tiers never shifts the layout by a pixel. */
+  border: var(--border-width) solid transparent;
+
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+/* Importance tiers, mapped to the verdict. */
+.history-card[data-tier='defect'] {
+  border-color: var(--card-border-defect);
+  box-shadow: var(--shadow-lg);
+}
+
+.history-card[data-tier='defect']:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.history-card[data-tier='risk'] {
+  border-color: var(--card-border-risk);
+}
+
+.history-card[data-tier='risk']:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.history-card[data-tier='norm'] {
+  background: transparent;
+}
+
+.history-card[data-tier='norm']:hover {
+  background: var(--color-background-hover);
+}
+
+.history-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0; /* lets long titles ellipsise instead of stretching the flex row */
+}
+
+.history-card__title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+/*
+ * The stretched link: a genuine <button> for the accessibility tree, expanded by its
+ * ::after to cover the whole card. The card stays one tab stop and the delete button
+ * remains a separate, non-nested control.
+ */
+.history-card__open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  color: var(--color-foreground);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-card__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.history-card__open:hover {
+  color: var(--color-brand);
+}
+
+/* The ring must trace the whole card, not the few characters of the title. */
+.history-card__open:focus-visible {
+  outline: none;
+}
+
+.history-card__open:focus-visible::after {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.history-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.history-card__sep {
+  opacity: 0.6;
+}
+
+.history-card__stale {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--status-risk-ink);
+}
+
+.history-card__stale-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--status-risk-solid);
+  border-radius: 50%;
+}
+
+.history-card__side {
+  position: relative;
+  z-index: 1; /* above the stretched link, so the delete button stays clickable */
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.history-card__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: 1;
+  color: var(--color-muted-foreground);
+
+  background: transparent;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  transition:
+    color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+
+.history-card__delete:hover {
+  color: var(--status-defect-ink);
+  border-color: var(--status-defect-ink);
+  background: color-mix(in srgb, var(--status-defect-solid) 8%, transparent);
+}
+
+/* --- Empty state ----------------------------------------------------------- */
+
+.history__empty {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  border: var(--border-width) dashed var(--color-divider);
+  border-radius: var(--radius);
+}
+
+.history__empty-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.history__empty-hint {
+  margin: 0 auto;
+  max-width: 44ch;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-muted-foreground);
+}
+
+/* --- Loading skeleton ------------------------------------------------------ */
+
+.history-card--skeleton {
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.history-card__skeleton-line,
+.history-card__skeleton-chip {
+  display: block;
+  background: var(--color-muted);
+  border-radius: var(--radius);
+  animation: history-pulse 1.4s var(--ease) infinite;
+}
+
+.history-card__skeleton-line--title {
+  width: 14rem;
+  max-width: 60vw;
+  height: 0.875rem;
+  margin-bottom: var(--space-2);
+}
+
+.history-card__skeleton-line--meta {
+  width: 9rem;
+  max-width: 40vw;
+  height: var(--text-micro);
+}
+
+.history-card__skeleton-chip {
+  width: 6.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+@keyframes history-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-card__skeleton-line,
+  .history-card__skeleton-chip {
+    animation: none;
+  }
+
+  .history-card,
+  .history-card__delete,
+  .history-card__open {
+    transition: none;
+  }
+}
+
+/* On narrow screens the timeline's 40px gutter costs more than it earns. */
+@media (max-width: 40rem) {
+  .history__items {
+    padding-left: var(--space-5);
+  }
+
+  .history__item::before {
+    left: calc(-1 * var(--space-5) - var(--timeline-node-size) / 2);
+  }
+
+  .history-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .history-card__side {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,217 @@
+/**
+ * Base layer: tokens, a minimal reset, and element defaults.
+ *
+ * This file styles ELEMENTS ONLY. Every component owns a `.css` file next to itself,
+ * and nothing that belongs to a component is allowed to leak in here — a shared
+ * stylesheet that grows component rules is how two people end up fighting over the
+ * same selector from different files.
+ *
+ * The reset is deliberately short. A heavyweight normalise would flatten the very
+ * things the design language depends on (square corners, 1px borders, hard shadows)
+ * and then we would spend the rest of the project undoing it.
+ */
+
+@import './design/tokens.css';
+
+/* --- Reset ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Light only: PI has no dark theme, so the browser must not invent one for our
+     form controls and scrollbars. */
+  color-scheme: light;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Base elements -------------------------------------------------------- */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  /* Monospace is the default for the whole application. Long protocol prose opts back
+     out through `.mirror-typography`, which is the only place --font-sans is used. */
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+a {
+  color: var(--color-brand);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-brand-hover);
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-divider);
+  margin: 0;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 1em;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* --- Form controls -------------------------------------------------------- */
+
+/* Controls do not inherit typography from their ancestors in any browser, so every
+   input would otherwise render in the UA's own 13px sans and break the grid the whole
+   design rests on. */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* The doctor types Cyrillic prose here; hyphenating or auto-capitalising medical
+   terminology does more harm than good. */
+input,
+textarea {
+  hyphens: none;
+}
+
+::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 1; /* Firefox dims placeholders further on its own. */
+}
+
+/* --- Selection and focus -------------------------------------------------- */
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-brand) 22%, transparent);
+  color: var(--color-foreground);
+}
+
+/**
+ * Focus is never removed, only restyled — see the same rule in tokens.css. It is
+ * repeated here rather than deleted because that duplication is intentional: whichever
+ * of the two files someone deletes a rule from, the other still guarantees a keyboard
+ * user can see where they are.
+ */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+
+/* Mouse users never see a ring; keyboard users always do. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* --- Scrollbars ----------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-tan) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-tan);
+  border: 3px solid var(--color-background);
+  border-radius: 0; /* square, like everything else */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-button-hover);
+}
+
+/* --- Motion --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

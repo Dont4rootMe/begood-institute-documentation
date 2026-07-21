@@ -1,0 +1,226 @@
+/**
+ * The application shell.
+ *
+ * Scope: the page baseline, and the three things `App.tsx` renders itself — the error
+ * banner, the boot/loading state and the fatal screen. Everything inside a screen is
+ * styled by that screen. All values come from `design/tokens.css`; there are no literal
+ * colours here, so the client's blue and the status ramp stay changeable in one file.
+ *
+ * Monospace is the default for the whole app because nearly all of this chrome is
+ * labels, counts and codes. Long protocol prose opts back into `--font-sans` through
+ * `.mirror-typography`, which is the only place that switch is allowed to happen — the
+ * mirror and its textarea have to agree on every metric or highlights drift.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* PI has no dark theme, so neither do we — but say so explicitly, or a user with a
+     dark OS setting gets browser-forced dark form controls on a bone background. */
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Controls inherit the app's type instead of the platform's; a system-font <button>
+   next to a monospace label is the fastest way to make a design look unintentional. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-centered {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.app-status {
+  margin: 0;
+  /* .caps supplies the size, weight, tracking and tan colour; only the transition of a
+     status message into view belongs here. */
+  animation: app-fade-in var(--duration-base) var(--ease);
+}
+
+/* --- Error banner ----------------------------------------------------------
+ * An API failure is always visible and always dismissible. Never a silent catch and
+ * never a console-only message: the person using this is a medical specialist, not
+ * someone who will open devtools to find out why their protocol did not save.
+ *
+ * Styled at the defect importance tier — black border, hard offset shadow — because it
+ * is the loudest thing the shell can say.
+ */
+.app-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: var(--space-4) var(--space-6) 0;
+  padding: var(--space-3) var(--space-4);
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--card-border-defect);
+  border-left: 4px solid var(--status-defect-solid);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+
+  animation: app-fade-in var(--duration-base) var(--ease);
+}
+
+.app-banner-label {
+  flex: none;
+  /* The one exception to the tan caps colour: this label names an error, and tan on
+     white reads as decoration rather than as a warning. */
+  color: var(--status-defect-ink);
+}
+
+/* A partial import: the protocol was created, some fields did not arrive. Carries the
+   risk colour rather than the defect one — nothing failed, but something is missing and
+   the user has to look. */
+.app-banner--notice {
+  border-color: var(--status-risk-ink);
+}
+
+.app-banner--notice .app-banner-label {
+  color: var(--status-risk-ink);
+}
+
+.app-banner-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  /* Server messages are full Russian sentences and must wrap rather than truncate —
+     a clipped explanation is not an explanation. */
+  overflow-wrap: break-word;
+}
+
+.app-banner-dismiss {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-button);
+  color: var(--color-button-foreground);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--text-micro);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.app-banner-dismiss:hover {
+  background: var(--color-button-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- Fatal screen ----------------------------------------------------------
+ * Reached only when the dictionary or the form schema failed to load. Every screen in
+ * the app is generated from those two documents, so there is nothing to degrade to and
+ * a retry is the only honest affordance.
+ */
+.app-fatal {
+  max-width: 34rem;
+  padding: var(--space-6);
+  text-align: center;
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--card-border-defect);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.app-fatal-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.app-fatal-text {
+  margin: 0 0 var(--space-5);
+  color: var(--color-muted-foreground);
+  overflow-wrap: break-word;
+}
+
+.app-button {
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-button);
+  color: var(--color-button-foreground);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.app-button:hover {
+  background: var(--color-button-hover);
+  /* The signature gesture: the shadow GROWS on hover rather than the element lifting. */
+  box-shadow: var(--shadow-hover);
+}
+
+.app-button:active {
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-banner,
+  .app-status {
+    animation: none;
+  }
+
+  .app-banner-dismiss,
+  .app-button {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .app-banner {
+    margin: var(--space-3) var(--space-3) 0;
+    flex-wrap: wrap;
+  }
+}

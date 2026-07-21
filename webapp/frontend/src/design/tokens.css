@@ -1,0 +1,252 @@
+/**
+ * Design tokens.
+ *
+ * Three provenances, marked on every group — do not mix them up when extending:
+ *   [PI]      VERIFIED from Physical Intelligence production CSS. Geometry and the
+ *             warm-neutral palette. Do not alter these values.
+ *   [BRAND]   VERIFIED from klinikabudzdorov.ru production CSS. The client's real
+ *             corporate blue. Do not alter these values.
+ *   [OURS]    Invented by us — semantic statuses, spacing, and the mirror typography
+ *             contract. PI has no status colours, so these are ours to own.
+ *
+ * Light theme only: PI has no dark theme, so neither do we.
+ * Status colours live HERE and not in dictionary.json — statuses are semantic and are
+ * styled by id, so the vocabulary file stays about meaning and this file about looks.
+ */
+
+:root {
+  /* --- Surfaces & text [PI] ------------------------------------------------ */
+  --color-background: #f5f4ef; /* warm bone — the page */
+  --color-background-hover: #ebeae5;
+  --color-foreground: #000000; /* pure black — identity, not #111 */
+  --color-muted: #e5e4dc;
+  --color-muted-foreground: #686868;
+  --color-border: #403e37; /* the 1px line that does most of the work */
+  --color-divider: #e5e4dc;
+  --color-card: #ffffff;
+  --color-tan: #c0bdad; /* micro-labels, soft shadows */
+
+  /* --- Controls [PI] ------------------------------------------------------- */
+  --color-button: #d9d8d3;
+  --color-button-hover: #c4c3bb;
+  --color-button-foreground: #403e37;
+
+  /* --- Client brand accent [BRAND] ----------------------------------------- */
+  /* Deep corporate blue — dominant on klinikabudzdorov.ru (logo fill="#0047BB").
+     The client identity is blue, NOT red and NOT green. Used for focus rings,
+     links and the primary action only — never as a status colour. */
+  --color-brand: #0047bb;
+  --color-brand-hover: #003cb2; /* parent Ингосстрах --primary-hover */
+
+  /* --- Semantic statuses [OURS] -------------------------------------------- */
+  /* Each status carries a `solid` (chip fill) and an `ink` (text/border) so contrast
+     holds on the bone background: the solid is too light to read against #F5F4EF.
+     Deliberately NOT #E0301E for defect — that sits a hair from the unrelated
+     «Будь здоров» PHARMACY red (#E2241D) and would colour the demo as the wrong
+     company. */
+  --status-norm-solid: #2e9e5b;
+  --status-norm-ink: #23794a;
+  --status-risk-solid: #f2b70c;
+  --status-risk-ink: #8a6800;
+  --status-defect-solid: #c0392b;
+  --status-defect-ink: #a62e22;
+
+  /* Score bands reuse the status ramp — one colour language for the whole app. */
+  --band-good-solid: var(--status-norm-solid);
+  --band-good-ink: var(--status-norm-ink);
+  --band-medium-solid: var(--status-risk-solid);
+  --band-medium-ink: var(--status-risk-ink);
+  --band-poor-solid: var(--status-defect-solid);
+  --band-poor-ink: var(--status-defect-ink);
+
+  /* --- Typography [OURS, built on PI's scale] ------------------------------ */
+  /* Monospace is the DEFAULT for all chrome: labels, buttons, sidebar, scores,
+     defect codes, dates, counts. Long protocol prose uses sans, because a paragraph
+     of Cyrillic anamnesis in monospace is genuinely hard to read. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale [PI] */
+  --text-micro: 0.75rem; /* 12px */
+  --text-body: 0.875rem; /* 14px */
+  --text-display: 3rem; /* 48px — the score, and only the score */
+
+  /* All-caps is allowed ONLY at this size, and always with these three together. */
+  --text-caps-size: 10px;
+  --text-caps-weight: 700;
+  --text-caps-tracking: 0.08em;
+  --text-caps-color: var(--color-tan);
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-prose: 1.6;
+
+  /* --- Geometry [PI] ------------------------------------------------------- */
+  --radius: 0.125rem; /* 2px — corners must read as square, not rounded */
+  --border-width: 1px;
+
+  /* Hard offset shadows, never blurred. The hover shadow GROWS rather than lifting,
+     which is the single most recognisable PI gesture. */
+  --shadow-sm: 2px 2px 0px 0px #000;
+  --shadow-lg: 3px 3px 0px 0px #000;
+  --shadow-hover: 5px 5px 0px 0px #000;
+  --shadow-soft: 3px 3px 0px 0px var(--color-tan); /* risk-tier hover, less shouty */
+
+  /* --- Spacing [OURS] ------------------------------------------------------ */
+  --space-1: 0.25rem; /* 4px  */
+  --space-2: 0.5rem; /* 8px  */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+
+  /* --- Measures [PI scale, applied to our form] ---------------------------- */
+  /* PI caps article prose at max-w-3xl (48rem) and never lets a line run the width of
+     the viewport. A protocol is read the same way a paper chart is: an anamnesis
+     paragraph set 150 characters wide is genuinely hard to scan, and it is the surface
+     the reviewer spends the most time on. Controls are capped by CONTENT, not by the
+     column — a date input as wide as a paragraph reads as a layout bug. */
+  --measure-prose: 48rem; /* textareas: the reading measure */
+  --measure-form: 72rem; /* the form column as a whole */
+  --measure-field: 34rem; /* single-line text */
+  --measure-field-sm: 24rem; /* select */
+  --measure-field-xs: 16rem; /* date */
+
+  /* --- Timeline (history list) [OURS] -------------------------------------- */
+  --timeline-rule: #d4d3cb;
+  --timeline-node-size: 7px;
+  --timeline-node-offset: -40px;
+  --timeline-node-ring: 2px; /* ringed in the page bg to punch a halo through the rule */
+
+  /* --- Card importance tiers [OURS] ---------------------------------------- */
+  --card-border-defect: var(--color-foreground);
+  --card-border-risk: #d4d3cb;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* --- Mirror typography ------------------------------------------------------
+ * THE contract that makes inline highlighting work.
+ *
+ * A highlighted textarea is really two stacked boxes: the transparent <textarea> the
+ * user types into, and a read-only "mirror" <div> behind it that paints the <mark>
+ * spans. If ANY metric differs between them — font, size, line-height, letter/word
+ * spacing, padding, border width, wrapping, tab size — the painted highlight drifts
+ * away from the glyphs, and it drifts further with every line. Driving both elements
+ * from this one class is what keeps them byte-identical.
+ *
+ * Apply to BOTH: <div class="mirror-typography mirror"> and
+ * <textarea class="mirror-typography">. Override neither of them locally.
+ *
+ * Protocol prose uses --font-sans here (not the app's default mono) because these are
+ * paragraphs of Cyrillic medical text meant to be read, not scanned.
+ */
+.mirror-typography {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-prose);
+  letter-spacing: normal;
+  word-spacing: normal;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  tab-size: 4;
+
+  padding: var(--space-3);
+  border-width: var(--border-width);
+  border-style: solid;
+
+  /* Wrapping must agree exactly, or lines break in different places. */
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* The textarea half: transparent so the mirror below shows through, but the caret
+ * and the text itself stay visible and selectable. */
+textarea.mirror-typography {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--color-foreground);
+  border-color: var(--color-border);
+  border-radius: var(--radius);
+  resize: vertical;
+  /* A scrollbar on one box and not the other shifts the wrap width. Keep the
+   * textarea auto-grown by its `rows` instead of scrolling internally. */
+  overflow: hidden;
+}
+
+textarea.mirror-typography:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+
+/* The mirror half: same box, same metrics, painted underneath, never interactive. */
+.mirror-typography.mirror {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: transparent;
+  background: var(--color-card);
+  border-color: transparent;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Highlight spans painted into the mirror. Background only — no padding, no border,
+ * no font change: anything that alters metrics would move the text off the glyphs. */
+.mirror-typography.mirror mark {
+  color: transparent;
+  background-color: color-mix(in srgb, var(--status-defect-solid) 22%, transparent);
+  border-bottom: 2px solid var(--status-defect-ink);
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+}
+
+.mirror-typography.mirror mark[data-severity='risk'] {
+  background-color: color-mix(in srgb, var(--status-risk-solid) 28%, transparent);
+  border-bottom-color: var(--status-risk-ink);
+}
+
+.mirror-typography.mirror mark[data-active='true'] {
+  background-color: color-mix(in srgb, var(--status-defect-solid) 38%, transparent);
+}
+
+/* --- Global baselines ------------------------------------------------------- */
+
+/* Every live-updating number gets tabular figures, so a score ticking 74 -> 100 or a
+ * defect count changing does not reflow the row it sits in. */
+.tabular,
+.score,
+.count,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* All-caps is permitted ONLY at micro scale, and only with the full recipe. */
+.caps {
+  font-family: var(--font-mono);
+  font-size: var(--text-caps-size);
+  font-weight: var(--text-caps-weight);
+  letter-spacing: var(--text-caps-tracking);
+  text-transform: uppercase;
+  color: var(--text-caps-color);
+}
+
+/* Focus rings are the brand blue and are never removed — only restyled. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}

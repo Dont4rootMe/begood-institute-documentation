@@ -1,0 +1,93 @@
+/**
+ * ScoreChip — PI geometry (square corners, 1px border, hard offset shadow) carrying
+ * the one place in the app where colour is allowed to shout.
+ *
+ * The chip is filled with the band's `solid` and written in the band's `ink` on a light
+ * wash of that same solid, rather than white-on-solid: at 12px, white text on #F2B70C
+ * (medium) fails contrast badly, while the ink token was picked to hold up on a light
+ * ground. `color-mix` keeps the wash derived from the one source of truth instead of
+ * introducing a second hand-picked hex per band.
+ */
+
+.score-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  white-space: nowrap;
+
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+
+  border: var(--border-width) solid var(--chip-ink, var(--color-border));
+  border-radius: var(--radius);
+  color: var(--chip-ink, var(--color-foreground));
+  background: color-mix(in srgb, var(--chip-solid, var(--color-muted)) 18%, var(--color-card));
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- Band colours ---------------------------------------------------------- */
+
+.score-chip[data-band='good'] {
+  --chip-solid: var(--band-good-solid);
+  --chip-ink: var(--band-good-ink);
+}
+
+.score-chip[data-band='medium'] {
+  --chip-solid: var(--band-medium-solid);
+  --chip-ink: var(--band-medium-ink);
+}
+
+.score-chip[data-band='poor'] {
+  --chip-solid: var(--band-poor-solid);
+  --chip-ink: var(--band-poor-ink);
+}
+
+/* Never analysed — deliberately achromatic and shadowless so it recedes behind every
+   chip that carries an actual verdict. */
+.score-chip[data-band='none'] {
+  --chip-solid: var(--color-muted);
+  --chip-ink: var(--color-muted-foreground);
+  border-color: var(--color-divider);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+/* --- Sizes ----------------------------------------------------------------- */
+
+.score-chip[data-size='sm'] {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-micro);
+}
+
+.score-chip[data-size='lg'] {
+  padding: var(--space-2) var(--space-3);
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.score-chip[data-size='lg'] .score-chip__value {
+  font-size: 1.75rem;
+}
+
+/* --- Parts ----------------------------------------------------------------- */
+
+.score-chip__value {
+  /* Tabular figures so a chip re-rendering 9 -> 100 does not shove the band label. */
+  font-variant-numeric: tabular-nums;
+}
+
+.score-chip__sep {
+  opacity: 0.55;
+}
+
+.score-chip__band {
+  font-weight: 400;
+}
+
+/* A stale chip is describing text the user has already changed. Dim it rather than
+   hide it — the number is still the last thing we actually know. */
+.score-chip[data-stale='true'] {
+  opacity: 0.6;
+  box-shadow: none;
+}

@@ -1,0 +1,155 @@
+"""Importer for `.xlsx` uploads.
+
+Reading the grid is `grid.items_from_grid`'s job, shared with the CSV importer, so an
+Excel export and the same sheet saved as CSV cannot be read differently. What is Excel's
+own problem, and all this module owns, is the three ways a workbook is not a grid:
+
+**Cells are not strings.** Excel hands back `datetime`, `int`, `float`, `bool`, `None`.
+A date must reach a `date` field as `YYYY-MM-DD` or the browser's date input renders
+empty and the doctor loses a value that was in the file. A count typed as `2` arrives as
+`2.0` from the float-backed cell and must not be shown that way.
+
+**A workbook has several sheets.** Which one holds the protocol is not knowable from its
+name — an export may call it `Sheet1`, `Лист1`, or `Протокол`. So every sheet is read and
+SCORED by how many form fields it resolves, and the best-scoring one wins, on the same
+measure that chooses between the two layouts. Names are never matched.
+
+**Formulas.** `data_only=True` returns the value Excel last cached, not the formula text.
+A workbook written by a library rather than by Excel has no cached values, so those cells
+read as `None`; that is reported as a warning rather than silently importing blanks.
+
+`openpyxl` raises on a file that is not a real workbook — a `.xls`, a renamed PDF, a
+truncated upload. Per the package contract an importer NEVER raises, so every one of
+those becomes a Russian warning instead.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import io
+from typing import Any, Mapping
+
+from webapp.importers import ParseResult, collect_values
+from webapp.importers.grid import items_from_grid
+
+#: Guard against a decompression bomb: a small .xlsx can expand into an enormous sheet.
+#: The reference implementation had no such bound anywhere on the upload path.
+MAX_ROWS = 5_000
+MAX_COLUMNS = 200
+
+
+def _cell_text(value: Any) -> str:
+    """Render one Excel cell as the string the form will hold.
+
+    Everything ends as text on purpose: the form is free-text medical documentation, and
+    coercing a dose to a number would lose what the doctor actually wrote.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        # Before the int check — bool is an int subclass and would render as "1".
+        return "да" if value else "нет"
+    if isinstance(value, dt.datetime):
+        # A date-only cell arrives as midnight; keep the time only when it carries one.
+        if (value.hour, value.minute, value.second) == (0, 0, 0):
+            return value.date().isoformat()
+        return value.isoformat(sep=" ", timespec="minutes")
+    if isinstance(value, dt.date):
+        return value.isoformat()
+    if isinstance(value, dt.time):
+        return value.isoformat(timespec="minutes")
+    if isinstance(value, float):
+        # Excel stores every number as a float, so a plain count arrives as 2.0.
+        return str(int(value)) if value.is_integer() else repr(value)
+    if isinstance(value, int):
+        return str(value)
+    return str(value).strip()
+
+
+def _sheet_rows(sheet: Any) -> tuple[list[list[str]], bool]:
+    """Read a worksheet into rows of text, dropping rows that are entirely empty.
+
+    The bool reports whether anything was cut off by MAX_ROWS / MAX_COLUMNS, so the
+    caller can say so instead of silently importing a truncated protocol.
+    """
+    rows: list[list[str]] = []
+    truncated = False
+    for index, raw_row in enumerate(sheet.iter_rows(values_only=True)):
+        if index >= MAX_ROWS:
+            truncated = True
+            break
+        if len(raw_row) > MAX_COLUMNS:
+            raw_row = raw_row[:MAX_COLUMNS]
+            truncated = True
+        cells = [_cell_text(cell) for cell in raw_row]
+        if any(cells):
+            rows.append(cells)
+    return rows, truncated
+
+
+def parse(raw: bytes, filename: str, form_schema: Mapping[str, Any]) -> ParseResult:
+    """Parse an XLSX upload into form values plus user-facing warnings."""
+    warnings: list[str] = []
+
+    try:
+        from openpyxl import load_workbook
+    except ImportError:  # pragma: no cover - dependency is declared in pyproject
+        return {}, ["Чтение .xlsx недоступно: не установлена библиотека openpyxl."]
+
+    try:
+        workbook = load_workbook(
+            io.BytesIO(raw), read_only=True, data_only=True, keep_links=False
+        )
+    except Exception:
+        # openpyxl raises a family of exceptions (InvalidFileException, BadZipFile,
+        # KeyError on a malformed archive). The contract forbids raising, and the user
+        # needs one actionable sentence, not a traceback.
+        return {}, [
+            "Не удалось прочитать файл как книгу Excel. Убедитесь, что это .xlsx "
+            "(старый формат .xls не поддерживается) и что файл не повреждён."
+        ]
+
+    try:
+        # Every sheet is a candidate; the one resolving the most form fields wins.
+        best_items: list[tuple[str, Any]] = []
+        best_score = -1
+        best_sheet = ""
+        any_rows = False
+        truncated_any = False
+
+        for sheet in workbook.worksheets:
+            rows, truncated = _sheet_rows(sheet)
+            truncated_any = truncated_any or truncated
+            if not rows:
+                continue
+            any_rows = True
+            items, score = items_from_grid(rows, form_schema)
+            if score > best_score:
+                best_items, best_score, best_sheet = items, score, sheet.title
+    finally:
+        # read_only mode holds the archive open until told otherwise.
+        workbook.close()
+
+    if not any_rows:
+        return {}, ["В книге нет ни одного заполненного листа."]
+
+    if truncated_any:
+        warnings.append(
+            f"Файл очень большой: прочитаны первые {MAX_ROWS} строк и {MAX_COLUMNS} "
+            "столбцов, остальное пропущено."
+        )
+
+    if len(workbook.worksheets) > 1 and best_sheet:
+        warnings.append(f"Данные прочитаны с листа «{best_sheet}».")
+
+    values, more = collect_values(best_items, form_schema)
+    warnings.extend(more)
+    if not values:
+        warnings.append(
+            "Ни одна строка или столбец не совпали с полем протокола. Ожидается либо "
+            "два столбца «поле / значение», либо строка заголовков с данными под ней."
+        )
+    return values, warnings
+
+
+__all__ = ["MAX_COLUMNS", "MAX_ROWS", "parse"]

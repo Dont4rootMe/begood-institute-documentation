@@ -1,0 +1,508 @@
+/**
+ * The criteria accordion.
+ *
+ * Card importance follows the verdict, per the design brief:
+ *   defect -> 1px black border + a hard 3px offset shadow, growing to 5px on hover;
+ *   risk   -> the soft tan edge, with the tan shadow appearing only on hover;
+ *   norm   -> no border at all, just a hover background.
+ * A borderless green row is not an oversight — it is the visual weight the information
+ * deserves. "Checked, and it is fine" should not shout.
+ *
+ * Every row keeps a 1px border, transparent where the design calls for "borderless", so
+ * that a criterion changing verdict never shifts the column by a pixel.
+ */
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+}
+
+/* --- Header ----------------------------------------------------------------- */
+
+.criteria__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.criteria__header-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.criteria__eyebrow {
+  margin: 0;
+}
+
+.criteria__toggle-all {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.criteria__toggle-all:hover {
+  color: var(--color-brand);
+}
+
+.criteria__summary {
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.criteria__summary-muted {
+  font-style: italic;
+}
+
+/* --- List ------------------------------------------------------------------- */
+
+.criteria__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criterion {
+  background: var(--color-card);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+
+  transition:
+    box-shadow var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+
+.criterion[data-status='defect'] {
+  border-color: var(--card-border-defect);
+  box-shadow: var(--shadow-lg);
+}
+
+.criterion[data-status='defect']:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.criterion[data-status='risk'] {
+  border-color: var(--card-border-risk);
+}
+
+.criterion[data-status='risk']:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.criterion[data-status='norm'],
+.criterion[data-status='none'] {
+  background: transparent;
+}
+
+.criterion[data-status='norm']:hover,
+.criterion[data-status='none']:hover {
+  background: var(--color-background-hover);
+}
+
+/* --- The row ---------------------------------------------------------------- */
+
+.criterion__row {
+  display: flex;
+  align-items: stretch;
+}
+
+.criterion__disclosure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+
+  padding: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  text-align: left;
+  color: var(--color-foreground);
+
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.criterion__caret {
+  flex-shrink: 0;
+  font-size: 8px;
+  color: var(--color-muted-foreground);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.criterion[data-expanded='true'] .criterion__caret {
+  transform: rotate(90deg);
+}
+
+.criterion__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* The weight is reference data, not a verdict — it stays at micro-caps weight so it
+   never competes with the defect count next to it. */
+.criterion__weight {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.criterion__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--color-tan);
+  border-radius: 50%;
+}
+
+.criterion__dot[data-status='norm'] {
+  background: var(--status-norm-solid);
+}
+
+.criterion__dot[data-status='risk'] {
+  background: var(--status-risk-solid);
+}
+
+.criterion__dot[data-status='defect'] {
+  background: var(--status-defect-solid);
+}
+
+.criterion__dot[data-status='none'] {
+  background: transparent;
+  border: var(--border-width) solid var(--color-tan);
+}
+
+.criterion__count {
+  flex-shrink: 0;
+  min-width: 1.5ch;
+  text-align: right;
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.criterion[data-status='defect'] .criterion__count {
+  color: var(--status-defect-ink);
+  font-weight: 700;
+}
+
+.criterion[data-status='risk'] .criterion__count {
+  color: var(--status-risk-ink);
+  font-weight: 700;
+}
+
+/* --- The ‹/› stepper -------------------------------------------------------- */
+
+.criterion__stepper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: var(--space-2);
+}
+
+.criterion__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: 1;
+  color: var(--color-muted-foreground);
+
+  background: transparent;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.criterion__step:hover {
+  color: var(--color-foreground);
+  border-color: var(--color-border);
+}
+
+/* --- The panel -------------------------------------------------------------- */
+
+/*
+ * `hidden` closes the panel, so there is no height animation here — and that is the
+ * right trade. `hidden` is what takes the collapsed findings out of the accessibility
+ * tree and out of the tab order; an animated max-height would leave a screen reader
+ * walking through defects the sighted user cannot see.
+ */
+.criterion__panel {
+  padding: 0 var(--space-3) var(--space-3);
+  border-top: var(--border-width) solid var(--color-divider);
+  margin-top: 0;
+}
+
+.criterion__panel[hidden] {
+  display: none;
+}
+
+.criterion__score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.criterion__empty {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-muted-foreground);
+}
+
+.criterion__empty--ok {
+  color: var(--status-norm-ink);
+}
+
+/* --- Tier groups ------------------------------------------------------------ */
+
+.criterion__group {
+  margin-top: var(--space-3);
+}
+
+.criterion__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.criterion__group-label {
+  color: var(--color-muted-foreground);
+}
+
+/* The stale marker. Attached to the tier group, because only one tier can be out of
+   date: the light one re-runs on every keystroke, the heavy one does not. */
+.criterion__stale {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-micro);
+  color: var(--status-risk-ink);
+}
+
+.criterion__stale-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--status-risk-solid);
+  border-radius: 50%;
+}
+
+/* --- Defects ---------------------------------------------------------------- */
+
+.criterion__defects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.defect {
+  border-left: 2px solid var(--color-tan);
+}
+
+.defect[data-severity='risk'] {
+  border-left-color: var(--status-risk-solid);
+}
+
+.defect[data-severity='defect'] {
+  border-left-color: var(--status-defect-solid);
+}
+
+.defect__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-mono);
+  text-align: left;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  cursor: pointer;
+
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.defect__body:hover:not(:disabled) {
+  background: var(--color-background-hover);
+}
+
+/* An unlocatable finding is shown, and shown as unavailable. Hiding it would be a lie
+   about what the analysis found; leaving it clickable would be a button that does
+   nothing. */
+.defect__body:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.defect[data-active='true'] .defect__body {
+  background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+}
+
+.defect__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.defect__code {
+  color: var(--color-muted-foreground);
+}
+
+.defect__severity {
+  padding: 1px var(--space-2);
+  font-size: var(--text-caps-size);
+  font-weight: var(--text-caps-weight);
+  letter-spacing: var(--text-caps-tracking);
+  text-transform: uppercase;
+  color: var(--color-card);
+  border-radius: var(--radius);
+}
+
+.defect__severity[data-severity='risk'] {
+  background: var(--status-risk-ink);
+}
+
+.defect__severity[data-severity='defect'] {
+  background: var(--status-defect-solid);
+}
+
+/* The tier marker: which half of the engine found this. Outlined rather than filled, so
+   it reads as provenance and never competes with the severity chip beside it. */
+.defect__tier {
+  padding: 1px var(--space-2);
+  color: var(--color-muted-foreground);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius);
+}
+
+.defect__tier[data-tier='heavy'] {
+  color: var(--color-brand);
+  border-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+}
+
+.defect__message {
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+  /* Prose, so it takes the reading face rather than the chrome's monospace. */
+  font-family: var(--font-sans);
+}
+
+.defect__note {
+  font-size: var(--text-caps-size);
+  color: var(--color-muted-foreground);
+  font-style: italic;
+}
+
+/* --- Tier provenance footer ------------------------------------------------- */
+
+.criteria__footer {
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.criteria__footer-title {
+  margin: 0 0 var(--space-2);
+}
+
+.criteria__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criteria__tier {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+.criteria__tier-name {
+  color: var(--color-foreground);
+}
+
+.criteria__tier[data-state='stale'] .criteria__tier-state {
+  color: var(--status-risk-ink);
+}
+
+.criteria__tier[data-state='error'] .criteria__tier-state {
+  color: var(--status-defect-ink);
+}
+
+.criteria__tier[data-state='fresh'] .criteria__tier-state {
+  color: var(--status-norm-ink);
+}
+
+.criteria__tier-engine {
+  color: var(--color-tan);
+}
+
+.criteria__tier-error {
+  flex-basis: 100%;
+  color: var(--status-defect-ink);
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+}
+
+.criterion__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .criterion,
+  .criterion__caret,
+  .defect__body {
+    transition: none;
+  }
+}

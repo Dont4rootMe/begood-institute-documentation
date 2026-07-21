@@ -1,0 +1,62 @@
+/**
+ * Landing — the page frame.
+ *
+ * A single centred column at ~980px. Wider than that and the history rows turn into
+ * long thin ribbons with the score chip stranded on the far right, which is exactly the
+ * scanning failure the timeline layout exists to avoid.
+ */
+
+.landing {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+.landing__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.landing__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.landing__eyebrow {
+  margin: 0;
+}
+
+.landing__title {
+  margin: 0;
+  /* --text-display is reserved for the score and only the score, so the page title
+     gets its own fluid ramp rather than borrowing it. */
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.landing__lede {
+  margin: 0;
+  max-width: 62ch;
+  /* The one long-prose string on this screen — sans, per the typography contract. */
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-prose);
+  color: var(--color-muted-foreground);
+}
+
+@media (min-width: 48rem) {
+  .landing {
+    padding: var(--space-7) var(--space-6) var(--space-8);
+  }
+}

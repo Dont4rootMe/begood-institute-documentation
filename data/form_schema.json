@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "header",
+      "title": "Общие сведения",
+      "fields": [
+        {
+          "id": "protocol_number",
+          "type": "text",
+          "label": "Номер протокола"
+        },
+        {
+          "id": "visit_date",
+          "type": "date",
+          "label": "Дата приёма"
+        },
+        {
+          "id": "patient_fio",
+          "type": "text",
+          "label": "ФИО пациента"
+        },
+        {
+          "id": "patient_birth_date",
+          "type": "date",
+          "label": "Дата рождения пациента"
+        },
+        {
+          "id": "doctor_fio",
+          "type": "text",
+          "label": "ФИО врача"
+        },
+        {
+          "id": "specialty",
+          "type": "select",
+          "label": "Специальность",
+          "options": [
+            { "value": "therapist", "label": "Терапевт" },
+            { "value": "cardiologist", "label": "Кардиолог" },
+            { "value": "neurologist", "label": "Невролог" },
+            { "value": "surgeon", "label": "Хирург" },
+            { "value": "endocrinologist", "label": "Эндокринолог" },
+            { "value": "otolaryngologist", "label": "Оториноларинголог" },
+            { "value": "gastroenterologist", "label": "Гастроэнтеролог" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complaints",
+      "title": "Жалобы",
+      "fields": [
+        {
+          "id": "complaints_text",
+          "type": "textarea",
+          "label": "Жалобы пациента",
+          "criterion_id": "complaints",
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "id": "anamnesis",
+      "title": "Анамнез заболевания",
+      "fields": [
+        {
+          "id": "anamnesis_text",
+          "type": "textarea",
+          "label": "Анамнез заболевания",
+          "criterion_id": "anamnesis",
+          "rows": 7
+        },
+        {
+          "id": "allergies",
+          "type": "list",
+          "label": "Аллергологический анамнез",
+          "criterion_id": "anamnesis",
+          "item_label": "Аллерген / реакция"
+        }
+      ]
+    },
+    {
+      "id": "examination",
+      "title": "Осмотр",
+      "fields": [
+        {
+          "id": "objective_status",
+          "type": "textarea",
+          "label": "Объективный статус",
+          "criterion_id": "examination",
+          "rows": 8
+        },
+        {
+          "id": "vitals",
+          "type": "table",
+          "label": "Витальные показатели",
+          "criterion_id": "examination",
+          "columns": [
+            { "id": "indicator", "label": "Показатель", "type": "text" },
+            { "id": "value", "label": "Значение", "type": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main_diagnosis",
+      "title": "Основной диагноз",
+      "fields": [
+        {
+          "id": "icd10_code",
+          "type": "text",
+          "label": "Код МКБ-10",
+          "criterion_id": "main_diagnosis"
+        },
+        {
+          "id": "diagnosis_text",
+          "type": "textarea",
+          "label": "Формулировка диагноза",
+          "criterion_id": "main_diagnosis",
+          "rows": 4
+        },
+        {
+          "id": "diagnosis_kind",
+          "type": "select",
+          "label": "Вид диагноза",
+          "criterion_id": "main_diagnosis",
+          "options": [
+            { "value": "main", "label": "Основной" },
+            { "value": "concomitant", "label": "Сопутствующий" },
+            { "value": "complication", "label": "Осложнение" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "title": "Лабораторные исследования",
+      "fields": [
+        {
+          "id": "lab_tests",
+          "type": "table",
+          "label": "Назначенные лабораторные исследования",
+          "criterion_id": "lab",
+          "columns": [
+            { "id": "test", "label": "Исследование", "type": "text" },
+            { "id": "rationale", "label": "Обоснование", "type": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrumental",
+      "title": "Инструментальные исследования",
+      "fields": [
+        {
+          "id": "instrumental_tests",
+          "type": "table",
+          "label": "Назначенные инструментальные исследования",
+          "criterion_id": "instrumental",
+          "columns": [
+            { "id": "test", "label": "Исследование", "type": "text" },
+            { "id": "rationale", "label": "Обоснование", "type": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medications",
+      "title": "Лекарственные средства",
+      "fields": [
+        {
+          "id": "medications_list",
+          "type": "table",
+          "label": "Назначенные препараты",
+          "criterion_id": "medications",
+          "columns": [
+            { "id": "drug", "label": "Препарат", "type": "text" },
+            { "id": "dose", "label": "Дозировка", "type": "text" },
+            { "id": "frequency", "label": "Кратность", "type": "text" },
+            { "id": "duration", "label": "Длительность", "type": "text" },
+            {
+              "id": "route",
+              "label": "Путь введения",
+              "type": "select",
+              "options": [
+                { "value": "oral", "label": "Внутрь" },
+                { "value": "im", "label": "Внутримышечно" },
+                { "value": "iv", "label": "Внутривенно" },
+                { "value": "topical", "label": "Местно" },
+                { "value": "inhalation", "label": "Ингаляционно" }
+              ]
+            },
+            { "id": "start_date", "label": "Начало приёма", "type": "date" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recommendations",
+      "title": "Рекомендации",
+      "fields": [
+        {
+          "id": "recommendations_text",
+          "type": "textarea",
+          "label": "Рекомендации пациенту",
+          "criterion_id": "medications",
+          "rows": 6
+        }
+      ]
+    }
+  ]
+}

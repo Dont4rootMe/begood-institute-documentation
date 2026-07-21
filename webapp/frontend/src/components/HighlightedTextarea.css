@@ -1,0 +1,107 @@
+/**
+ * HighlightedTextarea — the stacking, the scroll gutter, and the jump flash.
+ *
+ * Everything typographic (font, size, line-height, padding, border-width, wrapping)
+ * comes from `.mirror-typography` in `design/tokens.css` and is NOT repeated here. This
+ * file may only touch properties that cannot move a glyph: positioning, overflow,
+ * colour and animation. That restraint is the whole reason the highlights stay put.
+ */
+
+.hl-textarea {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/*
+ * Selectors are deliberately over-specific (class + class, element + class + class).
+ * `tokens.css` sets `overflow: hidden` on both halves, and these rules have to win
+ * regardless of which stylesheet the bundler happens to emit first.
+ */
+
+/*
+ * The max height is a cap, not a target: the control auto-grows in JS and only starts
+ * scrolling once the prose is longer than a screenful.
+ *
+ * `scrollbar-gutter: stable` on BOTH boxes is load-bearing. Without it, the moment the
+ * textarea grows a scrollbar its content box narrows by ~15px, every line re-wraps, and
+ * the mirror — which has no scrollbar — keeps the old line breaks. Reserving the gutter
+ * unconditionally on both keeps one wrap width for both.
+ */
+.hl-textarea .hl-textarea__control.mirror-typography {
+  max-height: var(--hl-textarea-max-height, 32rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  /* The control sizes itself to its content on every edit, so a height the user dragged
+     would be silently overwritten by the next keystroke. Better not to offer it. */
+  resize: none;
+}
+
+.hl-textarea .hl-textarea__mirror.mirror-typography {
+  /* Stays `overflow: hidden` from tokens — a hidden box is still scrollable from
+     script, which is all the mirror ever needs, and it can never show a scrollbar of
+     its own next to the textarea's. */
+  scrollbar-gutter: stable;
+}
+
+/* A field the analysis has flagged carries the verdict on its own edge, so the control
+   reads as "problematic" even before the eye reaches the coloured fragment inside it. */
+.hl-textarea[data-defect='risk'] .hl-textarea__control.mirror-typography {
+  border-color: var(--status-risk-ink);
+}
+
+.hl-textarea[data-defect='defect'] .hl-textarea__control.mirror-typography {
+  border-color: var(--status-defect-ink);
+}
+
+/* --- The jump flash --------------------------------------------------------- */
+
+/*
+ * Fired by `focusSpan` when the sidebar points at a fragment. It pulses the mark's own
+ * background and nothing else — no outline, no scale, no shadow — because every one of
+ * those would change the box and shift the text under it.
+ */
+.hl-textarea .mirror mark[data-flash='true'] {
+  animation: hl-textarea-flash 1.4s var(--ease) 1;
+}
+
+@keyframes hl-textarea-flash {
+  0%,
+  100% {
+    background-color: color-mix(in srgb, var(--status-defect-solid) 22%, transparent);
+  }
+  15%,
+  55% {
+    background-color: color-mix(in srgb, var(--status-defect-solid) 62%, transparent);
+  }
+}
+
+.hl-textarea .mirror mark[data-severity='risk'][data-flash='true'] {
+  animation-name: hl-textarea-flash-risk;
+}
+
+@keyframes hl-textarea-flash-risk {
+  0%,
+  100% {
+    background-color: color-mix(in srgb, var(--status-risk-solid) 28%, transparent);
+  }
+  15%,
+  55% {
+    background-color: color-mix(in srgb, var(--status-risk-solid) 78%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The fragment still has to become findable — it just holds its emphasis instead of
+     pulsing into it. A jump with no visible result is worse than a static highlight. */
+  .hl-textarea .mirror mark[data-flash='true'],
+  .hl-textarea .mirror mark[data-severity='risk'][data-flash='true'] {
+    animation: none;
+    background-color: color-mix(in srgb, var(--status-defect-solid) 52%, transparent);
+  }
+
+  .hl-textarea .mirror mark[data-severity='risk'][data-flash='true'] {
+    background-color: color-mix(in srgb, var(--status-risk-solid) 62%, transparent);
+  }
+}

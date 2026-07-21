@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "protocol_id": "p-2026-0714-4871",
+  "dictionary_version": 1,
+  "score": {
+    "total": 74,
+    "band": "medium"
+  },
+  "criteria": [
+    {
+      "id": "medications",
+      "label": "Лекарственные средства",
+      "weight": 35,
+      "status": "defect",
+      "earned": 21,
+      "defect_ids": ["d-01", "d-02"]
+    },
+    {
+      "id": "main_diagnosis",
+      "label": "Основной диагноз",
+      "weight": 28,
+      "status": "risk",
+      "earned": 22,
+      "defect_ids": ["d-03"]
+    },
+    {
+      "id": "examination",
+      "label": "Осмотр",
+      "weight": 11,
+      "status": "norm",
+      "earned": 11,
+      "defect_ids": []
+    },
+    {
+      "id": "anamnesis",
+      "label": "Анамнез заболевания",
+      "weight": 8,
+      "status": "defect",
+      "earned": 5,
+      "defect_ids": ["d-04"]
+    },
+    {
+      "id": "lab",
+      "label": "Лабораторные",
+      "weight": 7,
+      "status": "defect",
+      "earned": 5,
+      "defect_ids": ["d-05"]
+    },
+    {
+      "id": "instrumental",
+      "label": "Инструментальные",
+      "weight": 7,
+      "status": "norm",
+      "earned": 7,
+      "defect_ids": []
+    },
+    {
+      "id": "complaints",
+      "label": "Жалобы",
+      "weight": 4,
+      "status": "defect",
+      "earned": 3,
+      "defect_ids": ["d-06"]
+    }
+  ],
+  "defects": [
+    {
+      "id": "d-01",
+      "code": "MED-001",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "tier": "light",
+      "message": "Для препарата «Индапамид» не заполнена дозировка.",
+      "anchor": {
+        "field_id": "medications_list[1].drug",
+        "start": 0,
+        "end": 9,
+        "quote": "Индапамид"
+      },
+      "data": {
+        "row_index": 1,
+        "empty_column": "dose"
+      }
+    },
+    {
+      "id": "d-02",
+      "code": "MED-002",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "tier": "light",
+      "message": "Длительность курса указана неопределённо: «длительно». Требуется конкретный срок или дата пересмотра терапии.",
+      "anchor": {
+        "field_id": "medications_list[0].duration",
+        "start": 0,
+        "end": 9,
+        "quote": "длительно"
+      },
+      "data": {
+        "row_index": 0,
+        "drug": "Периндоприл"
+      }
+    },
+    {
+      "id": "d-03",
+      "code": "DIA-005",
+      "criterion_id": "main_diagnosis",
+      "severity": "risk",
+      "tier": "heavy",
+      "message": "Диагноз не детализирован: не указаны стадия, степень артериальной гипертензии и риск сердечно-сосудистых осложнений.",
+      "anchor": {
+        "field_id": "diagnosis_text",
+        "start": 0,
+        "end": 24,
+        "quote": "Гипертоническая болезнь."
+      },
+      "data": {
+        "missing": ["стадия", "степень АГ", "риск ССО"],
+        "icd10_code": "I10"
+      }
+    },
+    {
+      "id": "d-04",
+      "code": "ANM-001",
+      "criterion_id": "anamnesis",
+      "severity": "defect",
+      "tier": "heavy",
+      "message": "Давность заболевания не указана — формулировка «довольно давно» не позволяет оценить длительность анамнеза.",
+      "anchor": {
+        "field_id": "anamnesis_text",
+        "start": 42,
+        "end": 56,
+        "quote": "довольно давно"
+      },
+      "data": {
+        "vague_phrase": "довольно давно"
+      }
+    },
+    {
+      "id": "d-05",
+      "code": "LAB-003",
+      "criterion_id": "lab",
+      "severity": "defect",
+      "tier": "light",
+      "message": "Для исследования «Общий анализ мочи» не указано обоснование назначения.",
+      "anchor": null,
+      "data": {
+        "row_index": 3,
+        "test": "Общий анализ мочи",
+        "empty_column": "rationale"
+      }
+    },
+    {
+      "id": "d-06",
+      "code": "CMP-003",
+      "criterion_id": "complaints",
+      "severity": "defect",
+      "tier": "heavy",
+      "message": "Для головной боли не указаны длительность и динамика симптома.",
+      "anchor": {
+        "field_id": "complaints_text",
+        "start": 0,
+        "end": 34,
+        "quote": "Головная боль в затылочной области"
+      },
+      "data": {
+        "symptom": "головная боль",
+        "missing": ["длительность", "динамика"]
+      }
+    }
+  ],
+  "tiers": {
+    "light": {
+      "engine": "stub",
+      "generated_at": "2026-07-14T09:58:31+03:00",
+      "content_hash": "502dc569b32a824d859abd151fe7134f1895888a34f8529c6dd5f538d1a4b674",
+      "status": "fresh",
+      "error": null
+    },
+    "heavy": {
+      "engine": "stub",
+      "generated_at": "2026-07-14T09:41:07+03:00",
+      "content_hash": "7e3c5e4ad8ee07c3b41970b3a965a256c5bb76efeea04579c57f9c291db6ed13",
+      "status": "stale",
+      "error": null
+    }
+  }
+}

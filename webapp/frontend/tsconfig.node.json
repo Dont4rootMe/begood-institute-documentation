@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    /* The build tooling itself: `vite.config.ts` runs in Node, not in the browser, so
+       it gets Node's module resolution and none of the DOM lib. Keeping it in its own
+       project is what stops a `process.env` in the config from type-checking as if it
+       were available to application code. */
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+
+    /* `tsc -b` requires every referenced project to be `composite`, and a composite
+       project may not disable emit — so instead of pretending not to emit, this one
+       emits into a scratch directory that nothing reads and .gitignore covers. The
+       type CHECK is the point; the JavaScript is a by-product. */
+    "composite": true,
+    "outDir": "./node_modules/.tmp/node-build",
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "types": ["node"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  },
+  "include": ["vite.config.ts"]
+}

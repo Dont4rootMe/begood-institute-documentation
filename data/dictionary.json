@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "criteria": [
+    { "id": "medications", "label": "Лекарственные средства", "weight": 35, "order": 1 },
+    { "id": "main_diagnosis", "label": "Основной диагноз", "weight": 28, "order": 2 },
+    { "id": "examination", "label": "Осмотр", "weight": 11, "order": 3 },
+    { "id": "anamnesis", "label": "Анамнез заболевания", "weight": 8, "order": 4 },
+    { "id": "lab", "label": "Лабораторные", "weight": 7, "order": 5 },
+    { "id": "instrumental", "label": "Инструментальные", "weight": 7, "order": 6 },
+    { "id": "complaints", "label": "Жалобы", "weight": 4, "order": 7 }
+  ],
+  "statuses": [
+    { "id": "norm", "label": "Норма" },
+    { "id": "risk", "label": "Риск" },
+    { "id": "defect", "label": "Дефект" }
+  ],
+  "bands": [
+    { "id": "good", "label": "Хороший", "min": 88, "max": 100 },
+    { "id": "medium", "label": "Средний", "min": 59, "max": 87 },
+    { "id": "poor", "label": "Плохой", "min": 0, "max": 58 }
+  ],
+  "defects": [
+    {
+      "code": "MED-001",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "label": "Не указана дозировка препарата"
+    },
+    {
+      "code": "MED-002",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "label": "Не указана длительность курса"
+    },
+    {
+      "code": "MED-003",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "label": "Не указана кратность приёма"
+    },
+    {
+      "code": "MED-004",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "label": "Не назначена терапия при установленном диагнозе"
+    },
+    {
+      "code": "MED-005",
+      "criterion_id": "medications",
+      "severity": "defect",
+      "label": "Назначенный препарат не соответствует диагнозу"
+    },
+    {
+      "code": "MED-006",
+      "criterion_id": "medications",
+      "severity": "risk",
+      "label": "Возможное лекарственное взаимодействие назначенных препаратов"
+    },
+    {
+      "code": "DIA-001",
+      "criterion_id": "main_diagnosis",
+      "severity": "defect",
+      "label": "Отсутствует код МКБ-10"
+    },
+    {
+      "code": "DIA-002",
+      "criterion_id": "main_diagnosis",
+      "severity": "defect",
+      "label": "Код МКБ-10 не соответствует формулировке диагноза"
+    },
+    {
+      "code": "DIA-003",
+      "criterion_id": "main_diagnosis",
+      "severity": "defect",
+      "label": "Диагноз не соответствует жалобам"
+    },
+    {
+      "code": "DIA-004",
+      "criterion_id": "main_diagnosis",
+      "severity": "defect",
+      "label": "Основной диагноз не сформулирован"
+    },
+    {
+      "code": "DIA-005",
+      "criterion_id": "main_diagnosis",
+      "severity": "risk",
+      "label": "Диагноз не детализирован (не указана стадия, степень или форма)"
+    },
+    {
+      "code": "EXM-001",
+      "criterion_id": "examination",
+      "severity": "defect",
+      "label": "Осмотр проведён частично"
+    },
+    {
+      "code": "EXM-002",
+      "criterion_id": "examination",
+      "severity": "defect",
+      "label": "Не описан локальный статус по профилю жалоб"
+    },
+    {
+      "code": "EXM-003",
+      "criterion_id": "examination",
+      "severity": "defect",
+      "label": "Не зафиксированы витальные показатели"
+    },
+    {
+      "code": "EXM-004",
+      "criterion_id": "examination",
+      "severity": "risk",
+      "label": "Описание осмотра шаблонно и не отражает состояние пациента"
+    },
+    {
+      "code": "ANM-001",
+      "criterion_id": "anamnesis",
+      "severity": "defect",
+      "label": "Не указана давность заболевания"
+    },
+    {
+      "code": "ANM-002",
+      "criterion_id": "anamnesis",
+      "severity": "defect",
+      "label": "Отсутствуют сведения об аллергологическом анамнезе"
+    },
+    {
+      "code": "ANM-003",
+      "criterion_id": "anamnesis",
+      "severity": "defect",
+      "label": "Не описано предшествующее лечение и его результат"
+    },
+    {
+      "code": "ANM-004",
+      "criterion_id": "anamnesis",
+      "severity": "risk",
+      "label": "Анамнез заболевания собран поверхностно"
+    },
+    {
+      "code": "LAB-001",
+      "criterion_id": "lab",
+      "severity": "defect",
+      "label": "Не назначено необходимое лабораторное исследование"
+    },
+    {
+      "code": "LAB-002",
+      "criterion_id": "lab",
+      "severity": "defect",
+      "label": "Исследование назначено необоснованно"
+    },
+    {
+      "code": "LAB-003",
+      "criterion_id": "lab",
+      "severity": "defect",
+      "label": "Не указано обоснование лабораторного исследования"
+    },
+    {
+      "code": "LAB-004",
+      "criterion_id": "lab",
+      "severity": "risk",
+      "label": "Результаты лабораторных исследований не интерпретированы"
+    },
+    {
+      "code": "INS-001",
+      "criterion_id": "instrumental",
+      "severity": "defect",
+      "label": "Не назначено необходимое инструментальное исследование"
+    },
+    {
+      "code": "INS-002",
+      "criterion_id": "instrumental",
+      "severity": "defect",
+      "label": "Инструментальное исследование назначено необоснованно"
+    },
+    {
+      "code": "INS-003",
+      "criterion_id": "instrumental",
+      "severity": "defect",
+      "label": "Не указана область исследования"
+    },
+    {
+      "code": "INS-004",
+      "criterion_id": "instrumental",
+      "severity": "risk",
+      "label": "Дублирование ранее выполненного инструментального исследования"
+    },
+    {
+      "code": "CMP-001",
+      "criterion_id": "complaints",
+      "severity": "defect",
+      "label": "Жалобы не зафиксированы"
+    },
+    {
+      "code": "CMP-002",
+      "criterion_id": "complaints",
+      "severity": "defect",
+      "label": "Жалобы описаны формально, без детализации"
+    },
+    {
+      "code": "CMP-003",
+      "criterion_id": "complaints",
+      "severity": "defect",
+      "label": "Не указана длительность и динамика симптомов"
+    },
+    {
+      "code": "CMP-004",
+      "criterion_id": "complaints",
+      "severity": "risk",
+      "label": "Жалобы не согласуются с данными осмотра"
+    },
+    {
+      "code": "CMP-005",
+      "criterion_id": "complaints",
+      "severity": "risk",
+      "label": "Использованы немедицинские формулировки без уточнения"
+    }
+  ]
+}

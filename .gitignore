@@ -1,0 +1,31 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Node / frontend ---
+node_modules/
+dist/
+.vite/
+*.local
+
+# --- macOS ---
+.DS_Store
+
+# --- Telemetry ---
+# OpenTelemetry span dump written at runtime, not source.
+traces.jsonl
+
+# --- Runtime user data ---
+# Protocols are created by users at runtime and must never be committed.
+# Fixtures under data/fixtures/ ARE committed — they are the contract examples.
+data/protocols/
+!data/fixtures/

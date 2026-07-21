@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "useDefineForClassFields": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+
+    /* Strictness. `noUnusedLocals` and `noUnusedParameters` are on because this is a
+       hackathon codebase written by several hands at once: a leftover import is the
+       cheapest possible signal that two people edited the same file with different
+       ideas about what it does.
+
+       `exactOptionalPropertyTypes` is deliberately OFF. The wire types distinguish
+       "key absent" from "key present and null" already, and turning it on would force
+       every optional argument forwarded as `undefined` to be spelled out at the call
+       site — noise that buys nothing on top of the distinction the types make. */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Only Vite's own ambient types. Left unset, TypeScript pulls in every @types
+       package it can find, which would make `process.env` type-check inside browser
+       code that has no such object at runtime. */
+    "types": ["vite/client"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

@@ -110,8 +110,23 @@ def test_bootstrap_advertises_exactly_what_the_registry_can_parse(
 
 
 def test_bootstrap_serves_the_committed_dictionary_verbatim(client: TestClient) -> None:
+    """Every criterion, status, band and defect reaches the client exactly as committed.
+
+    The `_note*` keys are excluded: they are editorial comments addressed to whoever
+    edits `dictionary.json` (how it is generated, the справочник/датасет discrepancy,
+    the 59-point gap in the ТЗ) and are deliberately not part of the vocabulary the API
+    publishes. Everything that IS vocabulary must match character for character —
+    the defect formulations especially, since they are compared as strings.
+    """
+    committed = {
+        key: value
+        for key, value in load_json(DATA_DIR / "dictionary.json").items()
+        if not key.startswith("_")
+    }
+
     payload = client.get("/api/bootstrap").json()
-    assert payload["dictionary"] == load_json(DATA_DIR / "dictionary.json")
+
+    assert payload["dictionary"] == committed
 
 
 def test_bootstrap_serves_the_committed_form_schema_verbatim(client: TestClient) -> None:
@@ -170,11 +185,11 @@ def test_all_six_field_types_survive_a_save(client: TestClient) -> None:
     protocol_id = create(client)
     values = {
         "protocol_number": "АМБ-2026-004871",
-        "visit_date": "2026-07-14",
-        "specialty": "therapist",
-        "complaints_text": "Головная боль в затылочной области.",
-        "allergies": ["Пенициллин — крапивница", "Пыльца берёзы — ринит"],
-        "medications_list": [
+        "icd10": "2026-07-14",
+        "sex": "therapist",
+        "complaints": "Головная боль в затылочной области.",
+        "anamnesis": ["Пенициллин — крапивница", "Пыльца берёзы — ринит"],
+        "medications": [
             {"drug": "Периндоприл", "dose": "5 мг", "route": "oral"},
             {"drug": "Индапамид", "dose": "", "route": "oral"},
         ],
@@ -219,13 +234,13 @@ def test_a_stale_save_is_refused_with_409(client: TestClient) -> None:
 
     first = client.put(
         f"/api/protocols/{protocol_id}",
-        json={"values": {"icd10_code": "I10"}, "updated_at": stale_token},
+        json={"values": {"icd10": "I10"}, "updated_at": stale_token},
     )
     assert first.status_code == 200
 
     second = client.put(
         f"/api/protocols/{protocol_id}",
-        json={"values": {"icd10_code": "I50"}, "updated_at": stale_token},
+        json={"values": {"icd10": "I50"}, "updated_at": stale_token},
     )
 
     assert second.status_code == 409
@@ -238,15 +253,15 @@ def test_a_refused_save_leaves_the_stored_values_intact(client: TestClient) -> N
 
     client.put(
         f"/api/protocols/{protocol_id}",
-        json={"values": {"icd10_code": "I10"}, "updated_at": stale_token},
+        json={"values": {"icd10": "I10"}, "updated_at": stale_token},
     )
     client.put(
         f"/api/protocols/{protocol_id}",
-        json={"values": {"icd10_code": "I50"}, "updated_at": stale_token},
+        json={"values": {"icd10": "I50"}, "updated_at": stale_token},
     )
 
     detail = client.get(f"/api/protocols/{protocol_id}").json()
-    assert detail["protocol"]["values"] == {"icd10_code": "I10"}
+    assert detail["protocol"]["values"] == {"icd10": "I10"}
 
 
 def test_the_token_returned_by_a_save_is_immediately_usable(client: TestClient) -> None:
@@ -258,13 +273,13 @@ def test_the_token_returned_by_a_save_is_immediately_usable(client: TestClient) 
     for code in ("I10", "I11", "I12"):
         response = client.put(
             f"/api/protocols/{protocol_id}",
-            json={"values": {"icd10_code": code}, "updated_at": token},
+            json={"values": {"icd10": code}, "updated_at": token},
         )
         assert response.status_code == 200, response.text
         token = response.json()["updated_at"]
 
     assert client.get(f"/api/protocols/{protocol_id}").json()["protocol"]["values"] == {
-        "icd10_code": "I12"
+        "icd10": "I12"
     }
 
 
@@ -376,7 +391,7 @@ def test_analysis_without_a_protocol_id_persists_nothing(client: TestClient) -> 
     document that does not exist."""
     protocol_id = create(client)
 
-    client.post("/api/analyze", json={"values": {"icd10_code": "I10"}, "tiers": ["light"]})
+    client.post("/api/analyze", json={"values": {"icd10": "I10"}, "tiers": ["light"]})
 
     assert client.get(f"/api/protocols/{protocol_id}").json()["report"] is None
     assert client.get("/api/protocols").json()["protocols"][0]["score"] is None
@@ -429,8 +444,10 @@ def test_a_json_protocol_can_be_imported(client: TestClient) -> None:
     assert response.status_code == 200, response.text
 
     imported = client.get(f"/api/protocols/{response.json()['id']}").json()["protocol"]
-    assert imported["values"]["icd10_code"] == "I10"
-    assert imported["values"]["allergies"] == document["values"]["allergies"]
+    # Сверяем с самой фикстурой, а не с записанным литералом: фикстура пересобирается
+    # из датасета, и зашитое значение протухает при каждой пересборке.
+    assert imported["values"]["icd10"] == document["values"]["icd10"]
+    assert imported["values"]["anamnesis"] == document["values"]["anamnesis"]
 
 
 def test_an_imported_protocol_gets_a_fresh_id(client: TestClient) -> None:
@@ -480,7 +497,7 @@ def test_malformed_json_is_rejected_in_russian(client: TestClient) -> None:
 def test_an_oversized_upload_is_rejected(client: TestClient) -> None:
     """An unbounded upload endpoint is a way to fill the disk with one request. The
     exact ceiling is a policy the server owns; that there *is* one is the contract."""
-    oversized = b'{"values": {"complaints_text": "' + b"a" * (20 * 1024 * 1024) + b'"}}'
+    oversized = b'{"values": {"complaints": "' + b"a" * (20 * 1024 * 1024) + b'"}}'
 
     response = client.post(
         "/api/protocols/import",
@@ -498,7 +515,7 @@ def test_a_partial_import_returns_its_warnings(client: TestClient) -> None:
     server-side and returning nothing leaves them with a half-empty form and no
     explanation, which is silent data loss wearing a success message."""
     body = json.dumps(
-        {"icd10_code": "I10", "совершенно неизвестное поле": "значение"}
+        {"icd10": "I10", "совершенно неизвестное поле": "значение"}
     ).encode("utf-8")
     response = client.post(
         "/api/protocols/import",
@@ -512,7 +529,7 @@ def test_a_partial_import_returns_its_warnings(client: TestClient) -> None:
 
 
 def test_a_clean_import_returns_no_warnings(client: TestClient) -> None:
-    body = json.dumps({"icd10_code": "I10"}).encode("utf-8")
+    body = json.dumps({"icd10": "I10"}).encode("utf-8")
     response = client.post(
         "/api/protocols/import",
         files={"file": ("p.json", body, "application/json")},

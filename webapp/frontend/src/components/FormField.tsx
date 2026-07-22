@@ -75,7 +75,7 @@ function asTable(value: FormFieldValue | undefined): Array<Record<string, string
 /** The worst severity among a field's findings — what its edge is coloured by. */
 function worstOf(defects: readonly LocatedDefect[]): Severity | null {
   if (defects.length === 0) return null;
-  return defects.some((d) => d.defect.severity === 'defect') ? 'defect' : 'risk';
+  return defects.some((d) => d.defect.severity === 'красный') ? 'красный' : 'жёлтый';
 }
 
 /** The worst severity among the findings pointing at one row/cell of a list or table. */

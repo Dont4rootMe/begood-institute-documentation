@@ -29,3 +29,9 @@ traces.jsonl
 # Fixtures under data/fixtures/ ARE committed — they are the contract examples.
 data/protocols/
 !data/fixtures/
+
+# --- Локальные LLM ---
+# Суффикс ".nosync" говорит iCloud на macOS не синхронизировать каталог:
+# там десятки гигабайт весов моделей.
+.ollama/
+.ollama.nosync/

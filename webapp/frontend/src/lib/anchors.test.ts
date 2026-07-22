@@ -200,7 +200,7 @@ describe('locate — giving up', () => {
 const TEXT = '0123456789';
 
 function span(start: number, end: number, defectId: string): HighlightSpan {
-  return { start, end, defectId, severity: 'defect' };
+  return { start, end, defectId, severity: 'красный' };
 }
 
 /** The invariant every result must satisfy: contiguous, gapless, lossless. */
@@ -347,10 +347,10 @@ describe('segment', () => {
   });
 
   it('preserves severity so the mirror can style risk and defect differently', () => {
-    const risk: HighlightSpan = { start: 2, end: 5, defectId: 'd-02', severity: 'risk' };
+    const risk: HighlightSpan = { start: 2, end: 5, defectId: 'd-02', severity: 'жёлтый' };
     const pieces = segment(TEXT, [risk]);
 
-    expect(pieces[1].spans[0].severity).toBe('risk');
+    expect(pieces[1].spans[0].severity).toBe('жёлтый');
   });
 
   it('never loses a character of Cyrillic text', () => {

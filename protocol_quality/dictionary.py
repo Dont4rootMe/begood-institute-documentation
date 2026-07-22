@@ -16,22 +16,40 @@ Validation order is deliberate: structure, then identity (duplicates, unknown
 references), then per-band range sanity, and only then whole-range coverage. A band
 with `min > max` must be reported as an inverted range and not as a downstream
 "score 88 is not covered by any band" — the second message is true but useless.
+
+ONE CHECK WARNS INSTEAD OF RAISING: a hole in band coverage. The ТЗ's own ranges
+(88-100 / 60-87 / <=58) leave 59 uncovered, and `dictionary.json` reproduces them
+faithfully rather than papering over the gap, so raising here would mean the shipped
+dictionary cannot load. Overlaps still raise — two bands claiming one score is a
+contradiction, not an open question.
+
+The file itself is GENERATED from `data/dataset/reference.xlsx`. These checks exist for
+the day someone edits it by hand anyway.
 """
 
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 from typing import Any, Mapping
 
 from protocol_quality.contracts import SCHEMA_VERSION, Dictionary
 
-#: The three statuses are a closed set shared with the frontend's `StatusId`.
-KNOWN_STATUS_IDS: frozenset[str] = frozenset({"norm", "risk", "defect"})
+#: The three statuses are a closed set shared with the frontend's `StatusId`. They are
+#: the Russian colour words because §6 of the ТЗ emits them literally — see `contracts`.
+KNOWN_STATUS_IDS: frozenset[str] = frozenset({"зелёный", "жёлтый", "красный"})
 
-#: A defect definition is never `norm`: the ABSENCE of defects is what makes a
-#: criterion norm. This mirrors the `Severity` alias in `contracts`.
-KNOWN_SEVERITIES: frozenset[str] = frozenset({"risk", "defect"})
+#: A defect definition is never «зелёный»: the ABSENCE of defects is what makes a
+#: criterion green. This mirrors the `Severity` alias in `contracts`.
+KNOWN_SEVERITIES: frozenset[str] = frozenset({"жёлтый", "красный"})
+
+#: Where a defect definition came from; mirrors `DefectSource` in `contracts`.
+KNOWN_DEFECT_SOURCES: frozenset[str] = frozenset({"reference", "dataset_only"})
+
+#: The criteria are closed at seven — the ТЗ names them and reference.xlsx lists exactly
+#: these. A dictionary with six or eight is a different product.
+EXPECTED_CRITERIA_COUNT = 7
 
 #: The three score bands, likewise closed.
 KNOWN_BAND_IDS: frozenset[str] = frozenset({"good", "medium", "poor"})
@@ -153,7 +171,16 @@ def _validate_schema_version(dictionary: Dictionary, source: str) -> None:
 
 
 def _validate_criteria(dictionary: Dictionary, source: str) -> None:
+    if len(dictionary.criteria) != EXPECTED_CRITERIA_COUNT:
+        raise DictionaryError(
+            f"Словарь {source}: критериев {len(dictionary.criteria)}, "
+            f"ожидается {EXPECTED_CRITERIA_COUNT} — ровно те, что перечислены в "
+            f"листе «Критерии и веса» справочника."
+        )
+
     seen: set[str] = set()
+    seen_codes: set[str] = set()
+    seen_labels: set[str] = set()
     for criterion in dictionary.criteria:
         if not criterion.id:
             raise DictionaryError(f"Словарь {source}: у критерия пустой id.")
@@ -162,6 +189,31 @@ def _validate_criteria(dictionary: Dictionary, source: str) -> None:
                 f"Словарь {source}: дублирующийся id критерия «{criterion.id}»."
             )
         seen.add(criterion.id)
+
+        if not criterion.code:
+            raise DictionaryError(
+                f"Словарь {source}: у критерия «{criterion.id}» пустой код заказчика."
+            )
+        if criterion.code in seen_codes:
+            raise DictionaryError(
+                f"Словарь {source}: дублирующийся код критерия «{criterion.code}»."
+            )
+        seen_codes.add(criterion.code)
+
+        # The label is not decoration: it is the key under «критерии» in the §6 output
+        # and it is matched literally against the reference labelling. Two criteria
+        # sharing one would collapse into a single key and silently lose a row.
+        if not criterion.label:
+            raise DictionaryError(
+                f"Словарь {source}: у критерия «{criterion.id}» пустое название."
+            )
+        if criterion.label in seen_labels:
+            raise DictionaryError(
+                f"Словарь {source}: дублирующееся название критерия "
+                f"«{criterion.label}» — названия критериев уходят в вывод как ключи "
+                f"и обязаны быть уникальными."
+            )
+        seen_labels.add(criterion.label)
 
         if criterion.weight < 0:
             raise DictionaryError(
@@ -275,16 +327,26 @@ def _validate_bands(dictionary: Dictionary, source: str) -> None:
             f"попадает сразу в {list(matches)}; всего пересечений: {_summarise(values)}."
         )
 
+    # A GAP WARNS, IT DOES NOT RAISE. The ТЗ's ranges are 88-100 / 60-87 / <=58, which
+    # leave 59 uncovered, and the shipped dictionary reproduces them exactly — closing
+    # the hole here would mean quietly deciding a question that belongs to the customer.
+    # `scoring.resolve_band` handles an uncovered total by falling back to the nearest
+    # band; this warning is what makes the gap visible rather than merely survivable.
     if gaps:
-        raise DictionaryError(
-            f"Словарь {source}: в диапазонах оценок разрыв — значения {_summarise(gaps)} "
-            f"не покрыты ни одним band."
+        warnings.warn(
+            f"Словарь {source}: в диапазонах оценок разрыв — значения "
+            f"{_summarise(gaps)} не покрыты ни одним band. Это известный пробел ТЗ "
+            f"(88-100 / 60-87 / <=58), вопрос заказчику открыт; scoring использует для "
+            f"таких баллов ближайший диапазон.",
+            RuntimeWarning,
+            stacklevel=2,
         )
 
 
 def _validate_defects(dictionary: Dictionary, source: str) -> None:
     known_criteria = {c.id for c in dictionary.criteria}
     seen: set[str] = set()
+    seen_labels: dict[str, str] = {}
 
     for defect in dictionary.defects:
         if not defect.code:
@@ -308,10 +370,31 @@ def _validate_defects(dictionary: Dictionary, source: str) -> None:
                 f"{sorted(KNOWN_SEVERITIES)}."
             )
 
+        if defect.source not in KNOWN_DEFECT_SOURCES:
+            raise DictionaryError(
+                f"Словарь {source}: у дефекта «{defect.code}» неизвестный источник "
+                f"(source) «{defect.source}»; допустимы только "
+                f"{sorted(KNOWN_DEFECT_SOURCES)}."
+            )
+
         if not defect.label:
             raise DictionaryError(
                 f"Словарь {source}: у дефекта «{defect.code}» пустая формулировка (label)."
             )
+
+        # The formulation is the identity of a defect in the output: §6 emits it
+        # verbatim and the reference labelling is matched against it as a string. Two
+        # codes sharing one formulation would be indistinguishable downstream — the
+        # report could not say which of them was found, and a duplicate is almost always
+        # a copy-paste that also duplicates the deduction.
+        previous = seen_labels.get(defect.label)
+        if previous is not None:
+            raise DictionaryError(
+                f"Словарь {source}: дефекты «{previous}» и «{defect.code}» имеют "
+                f"одинаковую формулировку «{defect.label}»; формулировка — это "
+                f"идентификатор дефекта в отчёте и обязана быть уникальной."
+            )
+        seen_labels[defect.label] = defect.code
 
     # A criterion with no way to fail can only ever be graded norm, which would make its
     # weight dead points that quietly inflate every score.
@@ -342,7 +425,9 @@ def _summarise(values: list[int]) -> str:
 
 
 __all__ = [
+    "EXPECTED_CRITERIA_COUNT",
     "KNOWN_BAND_IDS",
+    "KNOWN_DEFECT_SOURCES",
     "KNOWN_SEVERITIES",
     "KNOWN_STATUS_IDS",
     "MAX_SCORE",

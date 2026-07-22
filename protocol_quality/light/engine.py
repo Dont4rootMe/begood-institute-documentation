@@ -49,14 +49,16 @@ class StubLightEngine:
         self._checks = checks
 
     def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
-        values: Mapping[str, Any] = protocol.values or {}
         defects: list[Defect] = []
 
         for check in self._checks:
             try:
-                found = check.run(values, dictionary)
+                # The whole document, not just `values`: a check may need the ICD-10 code
+                # to judge the diagnosis text, and passing the bare dict would force each
+                # of them to reach back for the rest.
+                found = check.run(protocol, dictionary)
             except Exception:
-                # One broken check must not cost the user the other nineteen.
+                # One broken check must not cost the user the other four.
                 logger.exception(
                     "light check %r failed on protocol %s", check.name, protocol.id
                 )

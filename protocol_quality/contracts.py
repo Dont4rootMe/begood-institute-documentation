@@ -24,13 +24,29 @@ SCHEMA_VERSION = 1
 # These are closed sets. The engine may not invent members of any of them.
 
 #: Quality verdict for a single criterion, and severity of a single defect.
-StatusId = Literal["norm", "risk", "defect"]
+#:
+#: The members are the RUSSIAN COLOUR WORDS, not latin tokens, because §6 of the ТЗ
+#: fixes the output format down to the literal:
+#:     {"Жалобы": {"статус": "жёлтый", "дефекты": [...]}}
+#: Holding an id here that has to be translated on the way out would put the same fact
+#: in two places and invite them to disagree. `CriterionResult.status` is emitted
+#: verbatim. Note «жёлтый» carries ё — the reference справочник and the labelled
+#: dataset both spell it that way and both are compared literally.
+StatusId = Literal["зелёный", "жёлтый", "красный"]
 
 #: Severity of a defect definition. Deliberately a subset of StatusId: a defect is
-#: never "norm" — the absence of defects is what makes a criterion norm.
-Severity = Literal["risk", "defect"]
+#: never «зелёный» — the absence of defects is what makes a criterion green.
+Severity = Literal["жёлтый", "красный"]
 
-#: Overall score band.
+#: Where a defect definition came from. Everything the customer's reference.xlsx lists
+#: is "reference"; "dataset_only" marks the two formulations that appear in the
+#: labelled dataset but not in that reference — see `_note_dataset_only` in
+#: `dictionary.json`. Scoring treats both identically; the field exists so the
+#: discrepancy stays visible instead of being quietly absorbed.
+DefectSource = Literal["reference", "dataset_only"]
+
+#: Overall score band. Ids stay latin (they are keys, not display text); the human word
+#: the ТЗ requires under «уровень» is the band's `label`.
 BandId = Literal["good", "medium", "poor"]
 
 #: Which of the two engine tiers produced or describes something.
@@ -46,6 +62,11 @@ TierStatus = Literal["fresh", "stale", "error"]
 #:   scalar fields (text/textarea/date/select) -> str
 #:   list fields                               -> list[str]
 #:   table fields                              -> list[dict[column_id, str]]
+#:
+#: The real protocol form is ten scalar fields and nothing else — the source data is
+#: free text, so `list`/`table` are currently unused. They stay in the contract because
+#: the renderer already supports them and removing a capability nobody is misusing buys
+#: nothing.
 FieldValue = "str | list[str] | list[dict[str, str]]"
 
 
@@ -56,12 +77,23 @@ FieldValue = "str | list[str] | list[dict[str, str]]"
 class Criterion:
     """One of the seven weighted quality criteria. The set is closed and fixed at 7.
 
-    `weight` is the maximum number of points this criterion contributes to the total;
-    across all seven criteria the weights sum to exactly 100. `order` is the display
-    order (by descending weight), so the UI never has to sort by weight itself.
+    `weight` is the maximum number of points this criterion can COST the total (see
+    `scoring`); across all seven criteria the weights sum to exactly 100. `order` is the
+    display order (by descending weight), so the UI never has to sort by weight itself.
+
+    Three identifiers, all load-bearing and none derivable from the others:
+      * `id`    — stable latin token, safe in JSON keys, URLs and Python;
+      * `code`  — the customer's own code from reference.xlsx (101-112), which is how
+                  the medical side refers to a criterion in correspondence;
+      * `label` — the Russian name, VERBATIM from reference.xlsx. It is the key under
+                  «критерии» in the §6 output and it is what the labelled dataset is
+                  compared against, so it is data, not decoration. In particular it is
+                  «Анамнез текущего заболевания» — the earlier «Анамнез заболевания»
+                  matched nothing.
     """
 
     id: str
+    code: str
     label: str
     weight: int
     order: int
@@ -69,6 +101,7 @@ class Criterion:
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
+            "code": self.code,
             "label": self.label,
             "weight": self.weight,
             "order": self.order,
@@ -78,6 +111,7 @@ class Criterion:
     def from_dict(cls, raw: Mapping[str, Any]) -> Criterion:
         return cls(
             id=str(raw["id"]),
+            code=str(raw["code"]),
             label=str(raw["label"]),
             weight=int(raw["weight"]),
             order=int(raw["order"]),
@@ -104,9 +138,17 @@ class StatusDef:
 class Band:
     """A score band with an INCLUSIVE integer range: `min <= total <= max`.
 
-    Bands are data precisely so that boundary policy is a one-line edit. The case
-    deck specifies 88-100 / 60-87 / <=58, which leaves 59 undefined; we provisionally
-    assign 59 to `medium`. Changing that decision means editing dictionary.json only.
+    Bands are data precisely so that boundary policy is a one-line edit. The ТЗ
+    specifies 88-100 / 60-87 / <=58 and we encode exactly that, gap included: 59 is
+    covered by no band and is reachable (Лекарственные средства красный -35 plus Осмотр
+    жёлтый -6 lands on it). Inventing coverage in the JSON would hide an open question
+    from the customer; `scoring.resolve_band` therefore carries a documented fallback
+    for uncovered totals, and that fallback becomes dead code the moment the customer
+    answers and someone edits one number here.
+
+    `label` is the word the ТЗ requires under «уровень» — lowercase «хороший» /
+    «средний» / «плохой», matching the dataset's «Оценка СКК» column verbatim. It is
+    emitted as-is, so there is no latin→Russian mapping table anywhere downstream.
     """
 
     id: BandId
@@ -129,17 +171,25 @@ class Band:
 
 @dataclass(frozen=True, slots=True)
 class DefectDef:
-    """An entry in the CLOSED defect dictionary.
+    """An entry in the CLOSED defect dictionary — 64 of them, generated from
+    `data/dataset/reference.xlsx` (62) plus two the dataset uses but the reference omits.
 
     An engine may only emit `Defect`s whose `code` appears here. `severity` and
     `criterion_id` are properties of the definition, not of the finding, so that the
     same code always weighs the same regardless of which engine reported it.
+
+    `label` IS THE CANONICAL FORMULATION, character for character as the customer wrote
+    it, and it is what §6 puts in the «дефекты» array. It is compared literally against
+    the reference labelling, so it must never be reflowed, re-cased, or tidied — D62
+    genuinely reads «Жалобы:Отсутствие…» with no space after the colon, and fixing that
+    typo would cost real F1.
     """
 
     code: str
     criterion_id: str
     severity: Severity
     label: str
+    source: DefectSource = "reference"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -147,6 +197,7 @@ class DefectDef:
             "criterion_id": self.criterion_id,
             "severity": self.severity,
             "label": self.label,
+            "source": self.source,
         }
 
     @classmethod
@@ -156,6 +207,7 @@ class DefectDef:
             criterion_id=str(raw["criterion_id"]),
             severity=raw["severity"],
             label=str(raw["label"]),
+            source=raw.get("source", "reference"),
         )
 
 
@@ -337,11 +389,16 @@ class Defect:
 class CriterionResult:
     """The verdict for one criterion. Produced by scoring, never by an engine.
 
-    All seven criteria always appear in a report, including norm ones with an empty
+    All seven criteria always appear in a report, including green ones with an empty
     `defect_ids` — an empty green row is information ("this was checked and it is
-    fine"), not a missing entry.
+    fine"), not a missing entry. §6 of the ТЗ requires all seven under «критерии»
+    unconditionally.
 
-    `earned` is the points actually awarded out of `weight`. The engine side owns this
+    `status` is the WORST severity among this criterion's defects, «зелёный» when there
+    are none, and it is emitted verbatim as §6's «статус».
+
+    `earned` is `weight` minus this criterion's single deduction (see `scoring`: at most
+    one deduction per criterion, never a sum over defects). The engine side owns this
     arithmetic; the frontend must never recompute it.
     """
 
@@ -376,8 +433,11 @@ class CriterionResult:
 
 @dataclass(frozen=True, slots=True)
 class Score:
-    """Total score 0-100 and the band it falls into. Band is resolved from the
-    dictionary's band ranges, so band policy stays data-driven."""
+    """Total score 0-100 and the band it falls into.
+
+    `total` is §6's «балл»; the band's `label` is §6's «уровень». Band is resolved from
+    the dictionary's ranges, so band policy stays data-driven.
+    """
 
     total: int
     band: BandId
@@ -527,6 +587,7 @@ __all__ = [
     "CriterionResult",
     "Defect",
     "DefectDef",
+    "DefectSource",
     "Dictionary",
     "FieldValue",
     "ProtocolDoc",

@@ -4,35 +4,56 @@ An engine produces DEFECTS ONLY. This module turns those defects into one
 `CriterionResult` per criterion plus a total `Score`, and nothing else in the system —
 least of all the frontend — is allowed to recompute any part of it. One owner per fact.
 
-THE SCORING RULE (provisional until the ТЗ lands; deliberately kept to a few lines so
-swapping it is a small, reviewable diff):
+THE SCORING RULE
+================
 
-  1. Every criterion starts at its full `weight`. The seven weights sum to exactly 100,
-     so the total is literally "points out of 100".
-  2. Findings subtract from their criterion, as a share of its weight (see
-     `SEVERITY_COST_SHARE`):
-       * a `defect`-severity finding costs HALF the weight, ROUNDED UP
-         (a criterion worth 35 keeps 17; two defects zero it);
-       * a `risk`-severity finding costs a QUARTER, ROUNDED UP.
-     Costs accumulate, and `earned` is floored at 0 — ten missing dosages are one broken
-     criterion, not a negative score.
-  3. A criterion's status is the WORST severity among its findings, and `norm` when it
-     has none.
-  4. `total` is the sum of `earned`, clamped to 0..100.
-  5. `band` is the band from the dictionary whose inclusive `[min, max]` contains the
-     total. Band policy is data, never a constant here: the case deck's 88-100 / 60-87 /
-     <=58 leaves 59 undefined and we resolve it in `dictionary.json`, so changing that
-     decision is a one-line edit to a JSON file rather than a code change.
+    балл = 100 − Σ по критериям, где ЕСТЬ дефект:
+             красный → полный вес критерия
+             жёлтый  → ceil(вес / 2)
+
+AT MOST ONE DEDUCTION PER CRITERION. A criterion is charged for its WORST defect and
+nothing more: five missing dosages and one missing dosage cost Лекарственные средства
+the same 18 points. Defects do NOT accumulate.
+
+THIS IS NOT A HYPOTHESIS — IT IS CONFIRMED, 420/420
+---------------------------------------------------
+The ТЗ states the criteria and the weights but never writes the arithmetic down, so the
+rule was recovered numerically from the labelled data: for each of the 420 train
+protocols, take the customer's own «Статусы (эталон)», apply the rule above, and compare
+against the customer's own «Балл СКК». All 420 match exactly. Three roundings were
+tried on the жёлтый half-weight:
+
+    floor(вес/2)              115 / 420   ← wrong
+    ceil(вес/2)               420 / 420   ← the rule
+    round-half-to-even        420 / 420   ← indistinguishable HERE, see below
+
+`round` is not evidence for anything: every one of the seven weights halves to either an
+integer or an exact .5 whose nearest even neighbour happens to lie upward (35→17.5→18,
+11→5.5→6, 7→3.5→4), so on THIS weight vector it cannot disagree with `ceil`. Change a
+weight to 9 and the two part ways. `ceil` is the rule because it is the one that is
+determined by the data rather than by a coincidence of it; `research/` re-derives this
+and `tests/test_scoring.py` re-checks all 420 rows.
+
+The earlier implementation — fractional shares (½ for defect, ¼ for risk) accumulating
+across findings — is gone. It reproduced 0 of the 420 protocols.
+
+REMAINING STEPS
+---------------
+  * A criterion's `status` is the WORST severity among its defects, «зелёный» when it
+    has none. `earned` is `weight` minus that criterion's single deduction.
+  * `total` is the sum of `earned`, i.e. 100 minus the deductions, clamped to 0..100.
+  * `band` is the band from the dictionary whose inclusive `[min, max]` contains the
+    total. Band policy is data, never a constant here.
 
 ALL SEVEN criteria are always returned, in dictionary `order`, including untouched ones
-at full weight. An empty green row is information — "this was checked and it is fine" —
-and a report that omitted norm criteria would leave the specialist unable to tell
-"checked, fine" from "not checked".
+at full weight — §6 of the ТЗ requires it, and a report that omitted green criteria would
+leave the specialist unable to tell "checked, fine" from "not checked".
 """
 
 from __future__ import annotations
 
 import math
+import warnings
 from typing import Iterable, Mapping, Sequence
 
 from protocol_quality.contracts import (
@@ -44,46 +65,31 @@ from protocol_quality.contracts import (
     StatusId,
 )
 
-#: Severity ranking, worst first. Used to pick a criterion's status: the status is the
-#: worst finding present, not the first or the last one seen.
-_SEVERITY_RANK: Mapping[str, int] = {"defect": 2, "risk": 1, "norm": 0}
+#: Severity ranking, worst first. Used to pick a criterion's status AND its deduction:
+#: both are decided by the worst defect present, not the first or the last one seen.
+_SEVERITY_RANK: Mapping[str, int] = {"красный": 2, "жёлтый": 1, "зелёный": 0}
 
-
-# Share of a criterion's weight that one finding of each severity costs. Deductions
-# accumulate, so two defects on the same criterion zero it while one leaves half the
-# points standing.
-#
-# PROVISIONAL — the ТЗ has not landed and does not yet price individual defect codes.
-# The earlier rule was "one defect zeroes the criterion outright", which saturates: on
-# real protocols a document with five findings and a gutted one with nine both scored
-# 36, so the number stopped discriminating and every protocol landed in «Плохой». The
-# case needs the score spread across 0..100 with three populated bands (the dataset is
-# 600 examples split evenly across Хороший / Средний / Плохой), so a single finding must
-# cost real points without exhausting the criterion.
-#
-# When the ТЗ prices defects individually, give each dictionary entry its own cost and
-# read it here — that is the only change this module should need.
-SEVERITY_COST_SHARE: dict[str, float] = {
-    "defect": 0.5,
-    "risk": 0.25,
-}
+#: Status of a criterion with no defects.
+_CLEAN: StatusId = "зелёный"
 
 
 def deduction_for(severity: str, weight: int) -> int:
-    """Points a single finding of `severity` costs a criterion worth `weight`.
+    """Points a criterion worth `weight` loses when its worst defect is `severity`.
 
-    The one place the severity → points rule is expressed. An unknown severity costs
-    nothing rather than guessing — a finding the vocabulary does not describe must not
-    silently move a number the user will argue about.
+    The one place the severity → points rule is expressed:
+        красный → the whole weight;
+        жёлтый  → ceil(weight / 2)  — rounded UP, confirmed on 420/420 train protocols
+                  (floor reproduces only 115 of them);
+        зелёный / anything unrecognised → nothing.
 
-    Rounds up, so a finding always costs at least one point even on the lightest
-    criterion (Жалобы, weight 4): a defect the reviewer can see but that moves no number
-    reads as a bug.
+    An unknown severity costs zero rather than guessing. A finding the vocabulary does
+    not describe must not silently move a number the user will argue about.
     """
-    share = SEVERITY_COST_SHARE.get(severity)
-    if share is None:
-        return 0
-    return min(weight, math.ceil(weight * share))
+    if severity == "красный":
+        return weight
+    if severity == "жёлтый":
+        return math.ceil(weight / 2)
+    return 0
 
 
 def score_criteria(
@@ -95,6 +101,10 @@ def score_criteria(
     the dictionary so the UI needs no second lookup to render a row, and `defect_ids`
     preserves the order the defects arrived in, so the flat `defects` list and the nested
     rows tell the same story in the same sequence.
+
+    Every defect on a criterion is REPORTED; only the worst one is CHARGED. The
+    specialist sees all four problems with the prescription and is docked for one — which
+    is what the customer's own labelling does.
     """
     grouped: dict[str, list[Defect]] = {c.id: [] for c in dictionary.criteria}
     for defect in defects:
@@ -110,12 +120,13 @@ def score_criteria(
     for criterion in dictionary.criteria:
         found = grouped[criterion.id]
 
-        earned = criterion.weight
-        status: StatusId = "norm"
+        status: StatusId = _CLEAN
         for defect in found:
-            earned -= deduction_for(defect.severity, criterion.weight)
             if _SEVERITY_RANK.get(defect.severity, 0) > _SEVERITY_RANK[status]:
                 status = defect.severity
+
+        # ONE deduction, for the worst severity present. Not a sum over `found`.
+        earned = criterion.weight - deduction_for(status, criterion.weight)
 
         results.append(
             CriterionResult(
@@ -134,18 +145,39 @@ def score_criteria(
 def resolve_band(total: int, dictionary: Dictionary) -> BandId:
     """Find the band whose inclusive range contains `total`.
 
-    The dictionary loader proves at startup that the bands cover 0..100 with no gap and
-    no overlap, so exactly one band always matches. A `ValueError` here therefore means
-    scoring was handed a dictionary that never went through `load_dictionary` — worth
-    failing on rather than papering over with a default band.
+    The ТЗ's ranges (88-100 / 60-87 / <=58) leave 59 covered by nothing, and 59 is
+    reachable — Лекарственные средства красный (-35) plus Осмотр жёлтый (-6) hits it
+    exactly. The question is open with the customer, so `dictionary.json` keeps the ТЗ's
+    ranges verbatim rather than inventing coverage that would hide the gap.
+
+    Something still has to be returned for such a total: refusing to grade a protocol the
+    engine successfully analysed is a worse answer than grading it conservatively. So an
+    uncovered total falls back to the NEAREST band, ties going to the LOWER one — a QC
+    tool that guesses should guess against the document, never in its favour. 59 is one
+    point from both 58 and 60 and therefore lands in «плохой». The fallback warns, so the
+    case shows up in logs instead of passing silently.
+
+    When the customer answers, edit one number in `dictionary.json`; this branch becomes
+    dead code and no scoring logic changes.
     """
     for band in dictionary.bands:
         if band.min <= total <= band.max:
             return band.id
-    raise ValueError(
-        f"Оценка {total} не попадает ни в один диапазон словаря: "
-        f"{[(b.id, b.min, b.max) for b in dictionary.bands]}"
+
+    def distance(band: object) -> tuple[int, int]:
+        lo, hi = band.min, band.max  # type: ignore[attr-defined]
+        return (lo - total if total < lo else total - hi, lo)
+
+    nearest = min(dictionary.bands, key=distance)
+    warnings.warn(
+        f"Балл {total} не покрыт ни одним диапазоном словаря "
+        f"{[(b.id, b.min, b.max) for b in dictionary.bands]}; "
+        f"использован ближайший диапазон «{nearest.id}». Это известный пробел ТЗ "
+        f"(88-100 / 60-87 / <=58 оставляют 59 без диапазона), вопрос заказчику открыт.",
+        RuntimeWarning,
+        stacklevel=2,
     )
+    return nearest.id
 
 
 def compute_score(defects: Iterable[Defect], dictionary: Dictionary) -> Score:

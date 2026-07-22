@@ -9,6 +9,9 @@ dependencies = [
     "python-multipart",
     "pydantic>=2",
     "openpyxl>=3.1",
+    "razdel>=0.5.0",
+    "pymorphy3>=2.0.6",
+    "pyahocorasick>=2.3.1",
 ]
 
 [project.scripts]

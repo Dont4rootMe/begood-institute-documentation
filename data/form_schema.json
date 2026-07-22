@@ -1,48 +1,25 @@
 {
   "schema_version": 1,
+  "_note": "Форма повторяет РЕАЛЬНУЮ структуру протокола из data/dataset/dataset.xlsx: три метаданных и семь текстовых разделов, названных ровно как критерии из справочника. Данные обезличены — ни ФИО, ни дат, ни номеров в исходных протоколах нет, поэтому их нет и здесь. Все семь разделов — сплошной текст: в датасете терапия записана строкой вида «Рабепразол (Париет) таблетки 20 мг 1 раз в день ... 4 недели; ...», а не таблицей, и разбор этой строки — работа движка, а не формы.",
   "sections": [
     {
-      "id": "header",
+      "id": "meta",
       "title": "Общие сведения",
       "fields": [
         {
-          "id": "protocol_number",
+          "id": "sex",
           "type": "text",
-          "label": "Номер протокола"
+          "label": "Пол"
         },
         {
-          "id": "visit_date",
-          "type": "date",
-          "label": "Дата приёма"
-        },
-        {
-          "id": "patient_fio",
+          "id": "age",
           "type": "text",
-          "label": "ФИО пациента"
+          "label": "Возраст"
         },
         {
-          "id": "patient_birth_date",
-          "type": "date",
-          "label": "Дата рождения пациента"
-        },
-        {
-          "id": "doctor_fio",
+          "id": "icd10",
           "type": "text",
-          "label": "ФИО врача"
-        },
-        {
-          "id": "specialty",
-          "type": "select",
-          "label": "Специальность",
-          "options": [
-            { "value": "therapist", "label": "Терапевт" },
-            { "value": "cardiologist", "label": "Кардиолог" },
-            { "value": "neurologist", "label": "Невролог" },
-            { "value": "surgeon", "label": "Хирург" },
-            { "value": "endocrinologist", "label": "Эндокринолог" },
-            { "value": "otolaryngologist", "label": "Оториноларинголог" },
-            { "value": "gastroenterologist", "label": "Гастроэнтеролог" }
-          ]
+          "label": "МКБ-10 (код и наименование)"
         }
       ]
     },
@@ -51,9 +28,9 @@
       "title": "Жалобы",
       "fields": [
         {
-          "id": "complaints_text",
+          "id": "complaints",
           "type": "textarea",
-          "label": "Жалобы пациента",
+          "label": "Жалобы",
           "criterion_id": "complaints",
           "rows": 5
         }
@@ -61,21 +38,14 @@
     },
     {
       "id": "anamnesis",
-      "title": "Анамнез заболевания",
+      "title": "Анамнез текущего заболевания",
       "fields": [
         {
-          "id": "anamnesis_text",
+          "id": "anamnesis",
           "type": "textarea",
-          "label": "Анамнез заболевания",
+          "label": "Анамнез текущего заболевания",
           "criterion_id": "anamnesis",
-          "rows": 7
-        },
-        {
-          "id": "allergies",
-          "type": "list",
-          "label": "Аллергологический анамнез",
-          "criterion_id": "anamnesis",
-          "item_label": "Аллерген / реакция"
+          "rows": 8
         }
       ]
     },
@@ -84,21 +54,11 @@
       "title": "Осмотр",
       "fields": [
         {
-          "id": "objective_status",
+          "id": "examination",
           "type": "textarea",
-          "label": "Объективный статус",
+          "label": "Осмотр",
           "criterion_id": "examination",
-          "rows": 8
-        },
-        {
-          "id": "vitals",
-          "type": "table",
-          "label": "Витальные показатели",
-          "criterion_id": "examination",
-          "columns": [
-            { "id": "indicator", "label": "Показатель", "type": "text" },
-            { "id": "value", "label": "Значение", "type": "text" }
-          ]
+          "rows": 10
         }
       ]
     },
@@ -107,28 +67,11 @@
       "title": "Основной диагноз",
       "fields": [
         {
-          "id": "icd10_code",
-          "type": "text",
-          "label": "Код МКБ-10",
-          "criterion_id": "main_diagnosis"
-        },
-        {
-          "id": "diagnosis_text",
+          "id": "main_diagnosis",
           "type": "textarea",
-          "label": "Формулировка диагноза",
+          "label": "Основной диагноз",
           "criterion_id": "main_diagnosis",
-          "rows": 4
-        },
-        {
-          "id": "diagnosis_kind",
-          "type": "select",
-          "label": "Вид диагноза",
-          "criterion_id": "main_diagnosis",
-          "options": [
-            { "value": "main", "label": "Основной" },
-            { "value": "concomitant", "label": "Сопутствующий" },
-            { "value": "complication", "label": "Осложнение" }
-          ]
+          "rows": 3
         }
       ]
     },
@@ -137,14 +80,11 @@
       "title": "Лабораторные исследования",
       "fields": [
         {
-          "id": "lab_tests",
-          "type": "table",
-          "label": "Назначенные лабораторные исследования",
+          "id": "lab",
+          "type": "textarea",
+          "label": "Лабораторные исследования",
           "criterion_id": "lab",
-          "columns": [
-            { "id": "test", "label": "Исследование", "type": "text" },
-            { "id": "rationale", "label": "Обоснование", "type": "text" }
-          ]
+          "rows": 4
         }
       ]
     },
@@ -153,14 +93,11 @@
       "title": "Инструментальные исследования",
       "fields": [
         {
-          "id": "instrumental_tests",
-          "type": "table",
-          "label": "Назначенные инструментальные исследования",
+          "id": "instrumental",
+          "type": "textarea",
+          "label": "Инструментальные исследования",
           "criterion_id": "instrumental",
-          "columns": [
-            { "id": "test", "label": "Исследование", "type": "text" },
-            { "id": "rationale", "label": "Обоснование", "type": "text" }
-          ]
+          "rows": 4
         }
       ]
     },
@@ -169,42 +106,11 @@
       "title": "Лекарственные средства",
       "fields": [
         {
-          "id": "medications_list",
-          "type": "table",
-          "label": "Назначенные препараты",
-          "criterion_id": "medications",
-          "columns": [
-            { "id": "drug", "label": "Препарат", "type": "text" },
-            { "id": "dose", "label": "Дозировка", "type": "text" },
-            { "id": "frequency", "label": "Кратность", "type": "text" },
-            { "id": "duration", "label": "Длительность", "type": "text" },
-            {
-              "id": "route",
-              "label": "Путь введения",
-              "type": "select",
-              "options": [
-                { "value": "oral", "label": "Внутрь" },
-                { "value": "im", "label": "Внутримышечно" },
-                { "value": "iv", "label": "Внутривенно" },
-                { "value": "topical", "label": "Местно" },
-                { "value": "inhalation", "label": "Ингаляционно" }
-              ]
-            },
-            { "id": "start_date", "label": "Начало приёма", "type": "date" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "recommendations",
-      "title": "Рекомендации",
-      "fields": [
-        {
-          "id": "recommendations_text",
+          "id": "medications",
           "type": "textarea",
-          "label": "Рекомендации пациенту",
+          "label": "Лекарственные средства",
           "criterion_id": "medications",
-          "rows": 6
+          "rows": 8
         }
       ]
     }

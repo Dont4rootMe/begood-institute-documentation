@@ -77,9 +77,9 @@ export interface HighlightedTextareaProps {
   onBlur?: (() => void) | undefined;
 }
 
-/** `defect` outranks `risk`: a fragment carrying both is shown at its worst. */
+/** «красный» outranks «жёлтый»: a fragment carrying both is shown at its worst. */
 function worstSeverity(spans: readonly HighlightSpan[]): Severity {
-  return spans.some((s) => s.severity === 'defect') ? 'defect' : 'risk';
+  return spans.some((s) => s.severity === 'красный') ? 'красный' : 'жёлтый';
 }
 
 export const HighlightedTextarea = forwardRef<HighlightedTextareaHandle, HighlightedTextareaProps>(

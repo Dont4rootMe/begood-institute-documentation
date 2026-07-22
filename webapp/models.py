@@ -1,10 +1,18 @@
 """Pydantic v2 models for every request and response body in the HTTP API.
 
-With no ТЗ yet, these models are the specification. They mirror the JSON contract
-exactly: field names on the wire equal attribute names here, and optionality is
-meaningful (`None` and "absent" are distinguished where the contract distinguishes
-them). The TypeScript interfaces in `webapp/frontend/src/types/index.ts` are the
-mirror image of this file and must be changed in lockstep.
+These models mirror the JSON contract exactly: field names on the wire equal attribute
+names here, and optionality is meaningful (`None` and "absent" are distinguished where
+the contract distinguishes them). The TypeScript interfaces in
+`webapp/frontend/src/types/index.ts` are the mirror image of this file and must be
+changed in lockstep.
+
+The vocabularies below mirror `protocol_quality.contracts`, which is where the reasoning
+for each of them lives. This file only restates them so that a request body is rejected
+at the HTTP boundary rather than deep inside the engine.
+
+The §6 output the ТЗ specifies («критерии»/«балл»/«уровень», Russian keys) is NOT a model
+here: it is a rendering of `ReportModel`, produced by `webapp.tz_format`. Declaring it
+twice would let the two drift.
 
 Endpoint map:
     GET    /api/bootstrap            -> BootstrapResponse
@@ -25,11 +33,27 @@ from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 # --- Shared vocabularies (closed sets, mirroring protocol_quality.contracts) ---
 
-StatusId = Literal["norm", "risk", "defect"]
-Severity = Literal["risk", "defect"]
+#: The Russian colour words, not latin tokens — §6 of the ТЗ emits them literally, so
+#: translating on the way out would duplicate the fact. See `protocol_quality.contracts`,
+#: which this mirrors, for the full reasoning. «жёлтый» carries ё.
+StatusId = Literal["зелёный", "жёлтый", "красный"]
+Severity = Literal["жёлтый", "красный"]
+DefectSource = Literal["reference", "dataset_only"]
 BandId = Literal["good", "medium", "poor"]
+
+#: The word the ТЗ prints under «уровень», and the exact vocabulary of the dataset's own
+#: «Оценка СКК» column. It is a `Band`'s `label`, so typing it here means an edit to the
+#: band ranges in `dictionary.json` cannot accidentally invent a fourth grade — only move
+#: the boundaries between these three.
+Level = Literal["хороший", "средний", "плохой"]
+
 TierId = Literal["light", "heavy"]
 TierStatus = Literal["fresh", "stale", "error"]
+
+#: The form the app actually ships is ten scalar fields — three `text` and seven
+#: `textarea`. The remaining four types stay in the contract because the renderer
+#: supports them and the source data (free-text sections) could grow structure later;
+#: they are unused today, not deprecated.
 FieldType = Literal["text", "textarea", "date", "select", "list", "table"]
 ColumnType = Literal["text", "date", "select"]
 
@@ -69,9 +93,15 @@ class _OmitNoneModel(_Model):
 
 class CriterionModel(_Model):
     """One of the seven weighted criteria. Weights sum to exactly 100; `order` is the
-    display order so the client never sorts by weight itself."""
+    display order so the client never sorts by weight itself.
+
+    `code` is the customer's own criterion code from reference.xlsx (101-112); `label`
+    is the Russian name verbatim from that file and doubles as the key under «критерии»
+    in the §6 output.
+    """
 
     id: str
+    code: str
     label: str
     weight: Annotated[int, Field(ge=0, le=100)]
     order: int
@@ -79,7 +109,12 @@ class CriterionModel(_Model):
 
 class StatusDefModel(_Model):
     """Display definition of a status. Colours are NOT here — statuses are semantic
-    and are styled by id from the design tokens."""
+    and are styled by id from the design tokens.
+
+    `label` is the capitalised form for chips and legends («Жёлтый»); `id` is the
+    lowercase word §6 prints verbatim. They differ only in case, and deliberately so:
+    the UI must never uppercase `id` itself and ship that to the output.
+    """
 
     id: StatusId
     label: str
@@ -88,27 +123,38 @@ class StatusDefModel(_Model):
 class BandModel(_Model):
     """A score band with an INCLUSIVE range (`min <= total <= max`).
 
-    Kept as data so band policy is a one-line edit: the case deck's 88-100 / 60-87 /
-    <=58 leaves 59 undefined, and we provisionally assign it to `medium`.
+    Kept as data so band policy is a one-line edit. The ТЗ's 88-100 / 60-87 / <=58 is
+    encoded verbatim, gap included: 59 belongs to no band and the question is open with
+    the customer. `label` is the lowercase word the ТЗ requires under «уровень».
     """
 
     id: BandId
-    label: str
+    label: Level
     min: Annotated[int, Field(ge=0, le=100)]
     max: Annotated[int, Field(ge=0, le=100)]
 
 
 class DefectDefModel(_Model):
-    """An entry in the CLOSED defect dictionary. Engines may only emit these codes."""
+    """An entry in the CLOSED defect dictionary (64 entries). Engines may only emit
+    these codes, and `label` is the canonical formulation, verbatim."""
 
     code: str
     criterion_id: str
     severity: Severity
     label: str
+    source: DefectSource = "reference"
 
 
 class DictionaryModel(_Model):
-    """The full reference vocabulary sent to the client once, at bootstrap."""
+    """The full reference vocabulary sent to the client once, at bootstrap.
+
+    `data/dictionary.json` also carries `_note*` keys — editorial comments explaining
+    that the file is generated from reference.xlsx, that two formulations exist only in
+    the dataset, and that the ТЗ leaves 59 without a band. They do NOT appear here: they
+    are notes to whoever edits the file, not vocabulary, and the app builds this model
+    from `Dictionary.to_dict()`, which carries only the vocabulary. Nothing is lost —
+    the client has no use for them and never rendered them.
+    """
 
     schema_version: int
     criteria: list[CriterionModel]
@@ -174,10 +220,19 @@ class FormSectionModel(_Model):
 
 
 class FormSchemaModel(_Model):
-    """The whole protocol form definition."""
+    """The whole protocol form definition: three metadata fields plus the seven text
+    sections named exactly after the criteria.
+
+    `_note` is an editorial comment carried in `data/form_schema.json`; declared for the
+    same reason as `DictionaryModel._note` — the file is served verbatim and the base
+    model forbids unknown keys.
+    """
 
     schema_version: int
+    note: str | None = Field(default=None, alias="_note")
     sections: list[FormSectionModel]
+
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
 # --- Protocol -----------------------------------------------------------------
@@ -222,8 +277,9 @@ class ProtocolCard(_Model):
 class AnchorModel(_Model):
     """Pointer to the exact fragment a defect is about.
 
-    `field_id` uses a dotted/bracket path for nested values:
-        "complaints_text" | "allergies[0]" | "medications_list[1].dose"
+    `field_id` is a form field id — "complaints", "medications", "main_diagnosis". The
+    path syntax also covers nested values, unused by today's all-scalar form:
+        "allergies[0]" | "medications_list[1].dose"
     `start`/`end` are half-open character offsets into that value's string, and `quote`
     is the verbatim substring at analysis time.
 
@@ -260,10 +316,13 @@ class DefectModel(_Model):
 class CriterionResultModel(_Model):
     """The verdict for one criterion.
 
-    All seven always appear, including norm ones with empty `defect_ids` — an empty
-    green row is information ("checked, and it is fine"). `earned` is points awarded
-    out of `weight`; the engine owns this arithmetic and the frontend must never
-    recompute it.
+    All seven always appear, including «зелёный» ones with empty `defect_ids` — an empty
+    green row is information ("checked, and it is fine"), and §6 of the ТЗ requires all
+    seven unconditionally.
+
+    `status` is the WORST severity among this criterion's defects. `earned` is `weight`
+    minus this criterion's SINGLE deduction (never a sum over defects); the engine owns
+    that arithmetic and the frontend must never recompute it.
     """
 
     id: str
@@ -458,10 +517,12 @@ __all__ = [
     "ColumnType",
     "CreateProtocolRequest",
     "CreateProtocolResponse",
+    "BandId",
     "CriterionModel",
     "CriterionResultModel",
     "DefectDefModel",
     "DefectModel",
+    "DefectSource",
     "DeleteResponse",
     "DictionaryModel",
     "ErrorResponse",
@@ -470,6 +531,7 @@ __all__ = [
     "FormFieldValue",
     "FormSchemaModel",
     "FormSectionModel",
+    "Level",
     "ProtocolCard",
     "ProtocolDetailResponse",
     "ProtocolListResponse",
@@ -479,6 +541,10 @@ __all__ = [
     "SaveProtocolRequest",
     "SaveProtocolResponse",
     "ScoreModel",
+    "Severity",
     "StatusDefModel",
+    "StatusId",
+    "TierId",
     "TierInfoModel",
+    "TierStatus",
 ]

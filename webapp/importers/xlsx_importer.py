@@ -21,21 +21,70 @@ read as `None`; that is reported as a warning rather than silently importing bla
 `openpyxl` raises on a file that is not a real workbook — a `.xls`, a renamed PDF, a
 truncated upload. Per the package contract an importer NEVER raises, so every one of
 those becomes a Russian warning instead.
+
+**And one workbook in particular.** The customer shipped `data/dataset/dataset.xlsx`:
+609 protocols as a header row plus one row each, alongside their own grading. §10 of the
+ТЗ requires the prototype to process a protocol from that file live, including a held-out
+one, so reading it is a product feature and not a test fixture. Three things about it are
+not generic grid-reading, and each is handled below where it is explained:
+
+  * `МКБ10` is the only column whose name does not match a form field (`_COLUMN_ALIASES`);
+  * eight columns are the customer's own grading, not protocol content (`_GROUND_TRUTH`);
+  * the sheet holds 609 protocols and the form holds one (`_first_record`).
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import io
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping, Sequence
 
-from webapp.importers import ParseResult, collect_values
-from webapp.importers.grid import items_from_grid
+from webapp.importers import (
+    ParseResult,
+    build_field_lookup,
+    collect_values,
+    resolve_field,
+)
+from webapp.importers.grid import header_items, items_from_grid, key_value_items, score
 
 #: Guard against a decompression bomb: a small .xlsx can expand into an enormous sheet.
 #: The reference implementation had no such bound anywhere on the upload path.
 MAX_ROWS = 5_000
 MAX_COLUMNS = 200
+
+#: Dataset column -> form field id, for the columns whose spelling differs.
+#:
+#: Only one entry, and that is the point: the form's field labels were written to match
+#: the dataset's column names exactly, so `Пол`, `Возраст` and all seven section columns
+#: resolve through the ordinary label lookup with nothing special here. `МКБ10` is the
+#: single exception — the form spells it `МКБ-10 (код и наименование)`, because a doctor
+#: reading the form needs to know both parts go in one box.
+#:
+#: Keys are matched case-insensitively with `ё`/`е` folded, like every other incoming key.
+_COLUMN_ALIASES: Mapping[str, str] = {
+    "мкб10": "icd10",
+    "мкб-10": "icd10",
+}
+
+#: Dataset columns that are the customer's GRADING, not the protocol.
+#:
+#: These carry the answer key: which defects an expert found, what they scored it, and
+#: which split the row belongs to. Importing them would put the answers into the form the
+#: engine is supposed to grade. Listing them here does two jobs — it keeps them out of
+#: `values`, and it keeps them out of the "unknown fields" warning, which otherwise reads
+#: like the parse went wrong when in fact it went exactly right.
+_GROUND_TRUTH: frozenset[str] = frozenset(
+    {
+        "№",
+        "оценка скк",
+        "балл скк",
+        "кол-во дефектов",
+        "источник",
+        "дефекты (эталон)",
+        "статусы (эталон)",
+        "split",
+    }
+)
 
 
 def _cell_text(value: Any) -> str:

@@ -107,19 +107,19 @@ export function bandLabel(band: BandId): string {
  *  dictionary when one is at hand. */
 export function statusLabel(status: StatusId): string {
   switch (status) {
-    case 'norm':
-      return 'Норма';
-    case 'risk':
-      return 'Риск';
-    case 'defect':
-      return 'Дефект';
+    case 'зелёный':
+      return 'Зелёный';
+    case 'жёлтый':
+      return 'Жёлтый';
+    case 'красный':
+      return 'Красный';
   }
 }
 
-/** Russian label for a defect's severity. A defect is never `norm`, so the two cases
- *  here are the whole vocabulary. */
+/** Russian label for a defect's severity. A defect is never «зелёный» — the absence of
+ *  defects is what makes a criterion green — so these two cases are the whole vocabulary. */
 export function severityLabel(severity: Severity): string {
-  return severity === 'defect' ? 'Дефект' : 'Риск';
+  return severity === 'красный' ? 'Красный' : 'Жёлтый';
 }
 
 /* --- Colour tokens -------------------------------------------------------- */

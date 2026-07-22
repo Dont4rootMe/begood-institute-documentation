@@ -48,33 +48,33 @@ def test_key_value_layout(form_schema: dict[str, Any]) -> None:
     raw = workbook_bytes(
         {
             "Протокол": [
-                ["Жалобы пациента", "Головная боль в затылочной области."],
-                ["Код МКБ-10", "I10"],
-                ["ФИО пациента", "Морозова Елена Викторовна"],
+                ["Жалобы", "Головная боль в затылочной области."],
+                ["МКБ-10 (код и наименование)", "I10"],
+                ["Пол", "Морозова Елена Викторовна"],
             ]
         }
     )
     values, _ = parse(raw, "p.xlsx", form_schema)
 
-    assert values["complaints_text"] == "Головная боль в затылочной области."
-    assert values["icd10_code"] == "I10"
-    assert values["patient_fio"] == "Морозова Елена Викторовна"
+    assert values["complaints"] == "Головная боль в затылочной области."
+    assert values["icd10"] == "I10"
+    assert values["sex"] == "Морозова Елена Викторовна"
 
 
 def test_header_and_row_layout(form_schema: dict[str, Any]) -> None:
     raw = workbook_bytes(
         {
             "Лист1": [
-                ["ФИО пациента", "Код МКБ-10", "Жалобы пациента"],
+                ["Пол", "МКБ-10 (код и наименование)", "Жалобы"],
                 ["Петров Сергей Иванович", "J06.9", "Боль в горле, кашель."],
             ]
         }
     )
     values, _ = parse(raw, "p.xlsx", form_schema)
 
-    assert values["patient_fio"] == "Петров Сергей Иванович"
-    assert values["icd10_code"] == "J06.9"
-    assert values["complaints_text"] == "Боль в горле, кашель."
+    assert values["sex"] == "Петров Сергей Иванович"
+    assert values["icd10"] == "J06.9"
+    assert values["complaints"] == "Боль в горле, кашель."
 
 
 def test_a_date_cell_reaches_a_date_field_as_iso(form_schema: dict[str, Any]) -> None:
@@ -84,24 +84,33 @@ def test_a_date_cell_reaches_a_date_field_as_iso(form_schema: dict[str, Any]) ->
     but `YYYY-MM-DD`, so a value that WAS in the file would silently vanish.
     """
     raw = workbook_bytes(
-        {"S": [["Дата приёма", dt.datetime(2026, 7, 14)], ["Дата рождения пациента", dt.date(1979, 3, 22)]]}
+        {"S": [["МКБ-10 (код и наименование)", dt.datetime(2026, 7, 14)], ["Возраст", dt.date(1979, 3, 22)]]}
     )
     values, _ = parse(raw, "p.xlsx", form_schema)
 
-    assert values["visit_date"] == "2026-07-14"
-    assert values["patient_birth_date"] == "1979-03-22"
+    assert values["icd10"] == "2026-07-14"
+    assert values["age"] == "1979-03-22"
 
 
 def test_numeric_and_boolean_cells_do_not_leak_python_repr(
     form_schema: dict[str, Any],
 ) -> None:
-    """A count typed as 2 arrives from a float-backed cell as 2.0, and `True` would
-    render as "True" — neither is something to show a doctor."""
-    raw = workbook_bytes({"S": [["Номер протокола", 4871], ["ФИО врача", 2.5]]})
+    """Возраст в датасете — целое число, и Excel отдаёт его как float.
+
+    Без приведения «41» приехало бы в форму как «41.0», а булево — как «True». Ни то,
+    ни другое врачу показывать нельзя.
+    """
+    raw = workbook_bytes({"S": [["Возраст", 41], ["Пол", "М"]]})
     values, _ = parse(raw, "p.xlsx", form_schema)
 
-    assert values["protocol_number"] == "4871"
-    assert values["doctor_fio"] == "2.5"
+    assert values["age"] == "41"
+    assert values["sex"] == "М"
+
+    # Дробное значение сохраняется как дробное — округлять за врача мы не вправе.
+    fractional, _ = parse(
+        workbook_bytes({"S": [["Возраст", 2.5]]}), "p.xlsx", form_schema
+    )
+    assert fractional["age"] == "2.5"
 
 
 def test_the_best_scoring_sheet_wins_regardless_of_name(
@@ -113,15 +122,15 @@ def test_the_best_scoring_sheet_wins_regardless_of_name(
         {
             "Протокол": [["Примечание", "это не поля протокола"], ["Прочее", "мусор"]],
             "Sheet1": [
-                ["Жалобы пациента", "Головная боль."],
-                ["Код МКБ-10", "I10"],
-                ["ФИО пациента", "Иванова А. П."],
+                ["Жалобы", "Головная боль."],
+                ["МКБ-10 (код и наименование)", "I10"],
+                ["Пол", "Иванова А. П."],
             ],
         }
     )
     values, warnings = parse(raw, "p.xlsx", form_schema)
 
-    assert values["icd10_code"] == "I10"
+    assert values["icd10"] == "I10"
     assert any("Sheet1" in w for w in warnings)
 
 
@@ -159,7 +168,7 @@ def test_a_sheet_matching_nothing_says_so(form_schema: dict[str, Any]) -> None:
 def test_parse_upload_dispatches_xlsx(form_schema: dict[str, Any]) -> None:
     """The registry, not just the module: an .xlsx reaches this parser through the same
     entry point the HTTP layer uses."""
-    raw = workbook_bytes({"S": [["Код МКБ-10", "I10"]]})
+    raw = workbook_bytes({"S": [["МКБ-10 (код и наименование)", "I10"]]})
     values, _ = parse_upload(raw, "выгрузка.XLSX", form_schema)
 
-    assert values["icd10_code"] == "I10"
+    assert values["icd10"] == "I10"

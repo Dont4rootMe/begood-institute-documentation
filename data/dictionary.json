@@ -1,216 +1,541 @@
 {
   "schema_version": 1,
+  "_note": "СГЕНЕРИРОВАНО скриптом data/build_dictionary.py из data/dataset/reference.xlsx — не редактировать вручную, правка будет затёрта при следующей генерации. Формулировки дефектов сравниваются с эталонной разметкой ПОСИМВОЛЬНО, поэтому любая правка строки (включая отсутствующий пробел после двоеточия в D62) ломает сравнение.",
+  "_note_dataset_only": "Две формулировки с source=dataset_only встречаются в размеченном датасете (54 строки train), но ОТСУТСТВУЮТ в справочнике reference.xlsx, который заказчик выдал вместе с ним. Это расхождение двух выданных заказчиком файлов; вопрос заказчику открыт. Тяжесть «жёлтый» установлена по данным: во всех 54 строках статус критерия «Лекарственные средства» — жёлтый. Без этих двух записей движок не может воспроизвести эталон.",
+  "_note_bands": "Диапазоны заданы ровно так, как в ТЗ: 88-100 / 60-87 / 0-58. Балл 59 НЕ ПОКРЫТ ни одним диапазоном и при этом достижим (например, «Лекарственные средства» красный -35 и «Осмотр» жёлтый -6 дают ровно 59). Вопрос заказчику не задан. Диапазоны держим данными: когда ответ придёт, правка — одно число в этом файле, без изменений в коде.",
   "criteria": [
-    { "id": "medications", "label": "Лекарственные средства", "weight": 35, "order": 1 },
-    { "id": "main_diagnosis", "label": "Основной диагноз", "weight": 28, "order": 2 },
-    { "id": "examination", "label": "Осмотр", "weight": 11, "order": 3 },
-    { "id": "anamnesis", "label": "Анамнез заболевания", "weight": 8, "order": 4 },
-    { "id": "lab", "label": "Лабораторные", "weight": 7, "order": 5 },
-    { "id": "instrumental", "label": "Инструментальные", "weight": 7, "order": 6 },
-    { "id": "complaints", "label": "Жалобы", "weight": 4, "order": 7 }
+    {
+      "id": "medications",
+      "code": "112",
+      "label": "Лекарственные средства",
+      "weight": 35,
+      "order": 1
+    },
+    {
+      "id": "main_diagnosis",
+      "code": "107",
+      "label": "Основной диагноз",
+      "weight": 28,
+      "order": 2
+    },
+    {
+      "id": "examination",
+      "code": "106",
+      "label": "Осмотр",
+      "weight": 11,
+      "order": 3
+    },
+    {
+      "id": "anamnesis",
+      "code": "102",
+      "label": "Анамнез текущего заболевания",
+      "weight": 8,
+      "order": 4
+    },
+    {
+      "id": "lab",
+      "code": "109",
+      "label": "Лабораторные исследования",
+      "weight": 7,
+      "order": 5
+    },
+    {
+      "id": "instrumental",
+      "code": "110",
+      "label": "Инструментальные исследования",
+      "weight": 7,
+      "order": 6
+    },
+    {
+      "id": "complaints",
+      "code": "101",
+      "label": "Жалобы",
+      "weight": 4,
+      "order": 7
+    }
   ],
   "statuses": [
-    { "id": "norm", "label": "Норма" },
-    { "id": "risk", "label": "Риск" },
-    { "id": "defect", "label": "Дефект" }
+    {
+      "id": "зелёный",
+      "label": "Зелёный"
+    },
+    {
+      "id": "жёлтый",
+      "label": "Жёлтый"
+    },
+    {
+      "id": "красный",
+      "label": "Красный"
+    }
   ],
   "bands": [
-    { "id": "good", "label": "Хороший", "min": 88, "max": 100 },
-    { "id": "medium", "label": "Средний", "min": 59, "max": 87 },
-    { "id": "poor", "label": "Плохой", "min": 0, "max": 58 }
+    {
+      "id": "good",
+      "label": "хороший",
+      "min": 88,
+      "max": 100
+    },
+    {
+      "id": "medium",
+      "label": "средний",
+      "min": 60,
+      "max": 87
+    },
+    {
+      "id": "poor",
+      "label": "плохой",
+      "min": 0,
+      "max": 58
+    }
   ],
   "defects": [
     {
-      "code": "MED-001",
-      "criterion_id": "medications",
-      "severity": "defect",
-      "label": "Не указана дозировка препарата"
-    },
-    {
-      "code": "MED-002",
-      "criterion_id": "medications",
-      "severity": "defect",
-      "label": "Не указана длительность курса"
-    },
-    {
-      "code": "MED-003",
-      "criterion_id": "medications",
-      "severity": "defect",
-      "label": "Не указана кратность приёма"
-    },
-    {
-      "code": "MED-004",
-      "criterion_id": "medications",
-      "severity": "defect",
-      "label": "Не назначена терапия при установленном диагнозе"
-    },
-    {
-      "code": "MED-005",
-      "criterion_id": "medications",
-      "severity": "defect",
-      "label": "Назначенный препарат не соответствует диагнозу"
-    },
-    {
-      "code": "MED-006",
-      "criterion_id": "medications",
-      "severity": "risk",
-      "label": "Возможное лекарственное взаимодействие назначенных препаратов"
-    },
-    {
-      "code": "DIA-001",
+      "code": "D01",
       "criterion_id": "main_diagnosis",
-      "severity": "defect",
-      "label": "Отсутствует код МКБ-10"
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Основной диагноз сформулирован некорректно.",
+      "source": "reference"
     },
     {
-      "code": "DIA-002",
+      "code": "D02",
       "criterion_id": "main_diagnosis",
-      "severity": "defect",
-      "label": "Код МКБ-10 не соответствует формулировке диагноза"
+      "severity": "красный",
+      "label": "Основной диагноз: Основной диагноз не обоснован данными жалоб, анамнеза и осмотра.",
+      "source": "reference"
     },
     {
-      "code": "DIA-003",
+      "code": "D03",
       "criterion_id": "main_diagnosis",
-      "severity": "defect",
-      "label": "Диагноз не соответствует жалобам"
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Некорректная кодировка диагноза по МКБ-10",
+      "source": "reference"
     },
     {
-      "code": "DIA-004",
+      "code": "D04",
       "criterion_id": "main_diagnosis",
-      "severity": "defect",
-      "label": "Основной диагноз не сформулирован"
+      "severity": "жёлтый",
+      "label": "Основной диагноз: В клиническом диагнозе не указана клинико-анатомическая форма, тип течения, степень, стадия",
+      "source": "reference"
     },
     {
-      "code": "DIA-005",
+      "code": "D05",
       "criterion_id": "main_diagnosis",
-      "severity": "risk",
-      "label": "Диагноз не детализирован (не указана стадия, степень или форма)"
+      "severity": "жёлтый",
+      "label": "Основной диагноз: В основном диагнозе не допускаются сокращения.",
+      "source": "reference"
     },
     {
-      "code": "EXM-001",
+      "code": "D06",
+      "criterion_id": "main_diagnosis",
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Основной диагноз не формулируется под вопросом.",
+      "source": "reference"
+    },
+    {
+      "code": "D07",
+      "criterion_id": "main_diagnosis",
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Основной диагноз содержит непрофильную информацию.",
+      "source": "reference"
+    },
+    {
+      "code": "D08",
+      "criterion_id": "main_diagnosis",
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Некорректная рубрификация диагноза.",
+      "source": "reference"
+    },
+    {
+      "code": "D09",
+      "criterion_id": "main_diagnosis",
+      "severity": "красный",
+      "label": "Основной диагноз: Основной диагноз не установлен.",
+      "source": "reference"
+    },
+    {
+      "code": "D10",
+      "criterion_id": "main_diagnosis",
+      "severity": "жёлтый",
+      "label": "Основной диагноз: Основной диагноз обоснован частично.",
+      "source": "reference"
+    },
+    {
+      "code": "D11",
+      "criterion_id": "medications",
+      "severity": "красный",
+      "label": "Лекарственные средства: Не назначена терапия.",
+      "source": "reference"
+    },
+    {
+      "code": "D12",
+      "criterion_id": "medications",
+      "severity": "красный",
+      "label": "Лекарственные средства: Назначенная терапия не обоснована.",
+      "source": "reference"
+    },
+    {
+      "code": "D13",
+      "criterion_id": "medications",
+      "severity": "красный",
+      "label": "Лекарственные средства: Назначена потенциально опасная комбинация препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D14",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Нецелесообразно одновременное применение 2 препаратов с одинаковым действием.",
+      "source": "reference"
+    },
+    {
+      "code": "D15",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Современные стандарты лечения не предполагают назначения гомеопатических препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D16",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Часть необходимых препаратов не назначена.",
+      "source": "reference"
+    },
+    {
+      "code": "D17",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Часть препаратов назначена необоснованно.",
+      "source": "reference"
+    },
+    {
+      "code": "D18",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Назначен противопоказанный пациенту препарат/группа препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D19",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Назначенная терапия не отражена.",
+      "source": "reference"
+    },
+    {
+      "code": "D20",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Доза указана некорректно/не указана для всех препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D21",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Не указана максимальная суточная доза препарата для ситуационного приема.",
+      "source": "reference"
+    },
+    {
+      "code": "D22",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Не указаны доза, способ и кратность приема назначенной терапии приказ МЗ РФ от 14,1.19 №4н, приложение 1, раздел I, пункт 3 и 18.",
+      "source": "reference"
+    },
+    {
+      "code": "D23",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Некорректно указана/не указана форма всей терапии.",
+      "source": "reference"
+    },
+    {
+      "code": "D24",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Доза указана некорректно/не указана для части препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D25",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Не указаны/некорректно указаны условия ситуационного приема препарата.",
+      "source": "reference"
+    },
+    {
+      "code": "D26",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Кратность терапии указана некорректно/не указана для всех препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D27",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Кратность терапии указана некорректно/не указана для части препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D28",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Некорректно указана/не указана форма части препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D29",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: При назначении лекарственных препаратов необходимо указать их МНН.",
+      "source": "reference"
+    },
+    {
+      "code": "D30",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Предполагаемый курс лечения указан не для всех препаратов.",
+      "source": "reference"
+    },
+    {
+      "code": "D31",
+      "criterion_id": "medications",
+      "severity": "красный",
+      "label": "Лекарственные средства: Не указана продолжительность терапии ни для одного препарата.",
+      "source": "reference"
+    },
+    {
+      "code": "D32",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Некорректна рекомендованная длительность всей терапии.",
+      "source": "reference"
+    },
+    {
+      "code": "D33",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Некорректна рекомендованная длительность приема части терапии.",
+      "source": "reference"
+    },
+    {
+      "code": "D34",
       "criterion_id": "examination",
-      "severity": "defect",
-      "label": "Осмотр проведён частично"
+      "severity": "красный",
+      "label": "Осмотр: Осмотр не проведен.",
+      "source": "reference"
     },
     {
-      "code": "EXM-002",
+      "code": "D35",
       "criterion_id": "examination",
-      "severity": "defect",
-      "label": "Не описан локальный статус по профилю жалоб"
+      "severity": "жёлтый",
+      "label": "Осмотр: Осмотр проведен частично.",
+      "source": "reference"
     },
     {
-      "code": "EXM-003",
+      "code": "D36",
       "criterion_id": "examination",
-      "severity": "defect",
-      "label": "Не зафиксированы витальные показатели"
+      "severity": "жёлтый",
+      "label": "Осмотр: Дефект описания ряда органов и систем.",
+      "source": "reference"
     },
     {
-      "code": "EXM-004",
+      "code": "D37",
       "criterion_id": "examination",
-      "severity": "risk",
-      "label": "Описание осмотра шаблонно и не отражает состояние пациента"
+      "severity": "жёлтый",
+      "label": "Осмотр: \"Слепое\" копирование данных объективного/местного статуса из предыдущего осмотра",
+      "source": "reference"
     },
     {
-      "code": "ANM-001",
+      "code": "D38",
+      "criterion_id": "examination",
+      "severity": "жёлтый",
+      "label": "Осмотр: Недостаточно информативное описание/динамика местного статуса, отсутствие местного статуса",
+      "source": "reference"
+    },
+    {
+      "code": "D39",
+      "criterion_id": "examination",
+      "severity": "жёлтый",
+      "label": "Осмотр: В разделе данные осмотра присутствуют сокращения.",
+      "source": "reference"
+    },
+    {
+      "code": "D40",
+      "criterion_id": "examination",
+      "severity": "жёлтый",
+      "label": "Осмотр: В разделе данные осмотра присутствует противоречивая информация.",
+      "source": "reference"
+    },
+    {
+      "code": "D41",
       "criterion_id": "anamnesis",
-      "severity": "defect",
-      "label": "Не указана давность заболевания"
+      "severity": "красный",
+      "label": "Анамнез текущего заболевания: Не собран анамнез заболевания.",
+      "source": "reference"
     },
     {
-      "code": "ANM-002",
+      "code": "D42",
       "criterion_id": "anamnesis",
-      "severity": "defect",
-      "label": "Отсутствуют сведения об аллергологическом анамнезе"
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: Не отражена назначенная ранее терапия или самостоятельный прием, не описан эффект (если терапия была)",
+      "source": "reference"
     },
     {
-      "code": "ANM-003",
+      "code": "D43",
       "criterion_id": "anamnesis",
-      "severity": "defect",
-      "label": "Не описано предшествующее лечение и его результат"
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: При повторном приеме не отражена динамика заболевания",
+      "source": "reference"
     },
     {
-      "code": "ANM-004",
+      "code": "D44",
       "criterion_id": "anamnesis",
-      "severity": "risk",
-      "label": "Анамнез заболевания собран поверхностно"
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: Нет интерпретации исследований (если они были проведены)",
+      "source": "reference"
     },
     {
-      "code": "LAB-001",
+      "code": "D45",
+      "criterion_id": "anamnesis",
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: Анамнез заболевания содержит сокращения.",
+      "source": "reference"
+    },
+    {
+      "code": "D46",
+      "criterion_id": "anamnesis",
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: Анамнез заболевания собран частично.",
+      "source": "reference"
+    },
+    {
+      "code": "D47",
+      "criterion_id": "anamnesis",
+      "severity": "жёлтый",
+      "label": "Анамнез текущего заболевания: Анамнез заболевания содержит противоречивую информацию.",
+      "source": "reference"
+    },
+    {
+      "code": "D48",
       "criterion_id": "lab",
-      "severity": "defect",
-      "label": "Не назначено необходимое лабораторное исследование"
+      "severity": "красный",
+      "label": "Лабораторные исследования: Не назначены необходимые лабораторные исследования.",
+      "source": "reference"
     },
     {
-      "code": "LAB-002",
+      "code": "D49",
       "criterion_id": "lab",
-      "severity": "defect",
-      "label": "Исследование назначено необоснованно"
+      "severity": "красный",
+      "label": "Лабораторные исследования: Лабораторные исследования назначены необоснованно.",
+      "source": "reference"
     },
     {
-      "code": "LAB-003",
+      "code": "D50",
       "criterion_id": "lab",
-      "severity": "defect",
-      "label": "Не указано обоснование лабораторного исследования"
+      "severity": "жёлтый",
+      "label": "Лабораторные исследования: Сокращения в разделе «Лабораторные исследования».",
+      "source": "reference"
     },
     {
-      "code": "LAB-004",
+      "code": "D51",
       "criterion_id": "lab",
-      "severity": "risk",
-      "label": "Результаты лабораторных исследований не интерпретированы"
+      "severity": "жёлтый",
+      "label": "Лабораторные исследования: Не все необходимые лабораторные исследования назначены.",
+      "source": "reference"
     },
     {
-      "code": "INS-001",
+      "code": "D52",
+      "criterion_id": "lab",
+      "severity": "жёлтый",
+      "label": "Лабораторные исследования: Часть лабораторных исследований назначена необоснованно.",
+      "source": "reference"
+    },
+    {
+      "code": "D53",
       "criterion_id": "instrumental",
-      "severity": "defect",
-      "label": "Не назначено необходимое инструментальное исследование"
+      "severity": "красный",
+      "label": "Инструментальные исследования: Не назначены необходимые инструментальные исследования.",
+      "source": "reference"
     },
     {
-      "code": "INS-002",
+      "code": "D54",
       "criterion_id": "instrumental",
-      "severity": "defect",
-      "label": "Инструментальное исследование назначено необоснованно"
+      "severity": "красный",
+      "label": "Инструментальные исследования: Инструментальные исследования назначены необоснованно.",
+      "source": "reference"
     },
     {
-      "code": "INS-003",
+      "code": "D55",
       "criterion_id": "instrumental",
-      "severity": "defect",
-      "label": "Не указана область исследования"
+      "severity": "жёлтый",
+      "label": "Инструментальные исследования: Сокращения в разделе «Инструментальные исследования».",
+      "source": "reference"
     },
     {
-      "code": "INS-004",
+      "code": "D56",
       "criterion_id": "instrumental",
-      "severity": "risk",
-      "label": "Дублирование ранее выполненного инструментального исследования"
+      "severity": "жёлтый",
+      "label": "Инструментальные исследования: Не все необходимые инструментальные исследования назначены.",
+      "source": "reference"
     },
     {
-      "code": "CMP-001",
-      "criterion_id": "complaints",
-      "severity": "defect",
-      "label": "Жалобы не зафиксированы"
+      "code": "D57",
+      "criterion_id": "instrumental",
+      "severity": "жёлтый",
+      "label": "Инструментальные исследования: Часть инструментальных исследований назначена необоснованно.",
+      "source": "reference"
     },
     {
-      "code": "CMP-002",
+      "code": "D58",
       "criterion_id": "complaints",
-      "severity": "defect",
-      "label": "Жалобы описаны формально, без детализации"
+      "severity": "красный",
+      "label": "Жалобы: Не собраны жалобы.",
+      "source": "reference"
     },
     {
-      "code": "CMP-003",
+      "code": "D59",
       "criterion_id": "complaints",
-      "severity": "defect",
-      "label": "Не указана длительность и динамика симптомов"
+      "severity": "жёлтый",
+      "label": "Жалобы: Раздел жалобы содержит непрофильную информацию.",
+      "source": "reference"
     },
     {
-      "code": "CMP-004",
+      "code": "D60",
       "criterion_id": "complaints",
-      "severity": "risk",
-      "label": "Жалобы не согласуются с данными осмотра"
+      "severity": "жёлтый",
+      "label": "Жалобы: Жалобы требуют детализации.",
+      "source": "reference"
     },
     {
-      "code": "CMP-005",
+      "code": "D61",
       "criterion_id": "complaints",
-      "severity": "risk",
-      "label": "Использованы немедицинские формулировки без уточнения"
+      "severity": "жёлтый",
+      "label": "Жалобы: В разделе жалобы присутствуют сокращения.",
+      "source": "reference"
+    },
+    {
+      "code": "D62",
+      "criterion_id": "complaints",
+      "severity": "жёлтый",
+      "label": "Жалобы:Отсутствие, либо скудное описание жалоб/анамнеза, нет детализации, не указана длительность заболевания",
+      "source": "reference"
+    },
+    {
+      "code": "DS01",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Продолжительность курса указана не для всех препаратов.",
+      "source": "dataset_only"
+    },
+    {
+      "code": "DS02",
+      "criterion_id": "medications",
+      "severity": "жёлтый",
+      "label": "Лекарственные средства: Кратность приёма указана некорректно/не указана для части препаратов.",
+      "source": "dataset_only"
     }
   ]
 }

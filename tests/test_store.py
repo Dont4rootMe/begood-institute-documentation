@@ -65,7 +65,7 @@ def make_report(protocol_id: str, values: dict[str, Any], defects: int = 0) -> A
     comparing it against the store's own hash of the protocol.
     """
     dictionary = real_dictionary()
-    definition = next(d for d in dictionary.defects if d.severity == "defect")
+    definition = next(d for d in dictionary.defects if d.severity == "красный")
     findings = tuple(
         Defect(
             id=f"d-{i}",

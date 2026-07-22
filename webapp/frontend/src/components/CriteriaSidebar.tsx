@@ -72,8 +72,8 @@ const TIER_SHORT: Record<TierId, string> = {
 /** Severity is a StatusId, so its wording belongs to the dictionary. This is only the
  *  fallback for a vocabulary that somehow arrived without it. */
 const SEVERITY_FALLBACK: Record<Severity, string> = {
-  risk: 'Риск',
-  defect: 'Дефект',
+  'жёлтый': 'Жёлтый',
+  'красный': 'Красный',
 };
 
 export function CriteriaSidebar({

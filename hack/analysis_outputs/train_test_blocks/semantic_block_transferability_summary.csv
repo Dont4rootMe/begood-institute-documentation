@@ -1,0 +1,6 @@
+field,extractor,train_unique_blocks,test_unique_blocks,shared_unique_blocks,train_only_unique_blocks,test_only_unique_blocks,test_rows,test_rows_with_any_unseen_block,test_rows_all_blocks_seen_in_train,test_unseen_row_share,test_block_instances,test_unseen_block_instances,test_unseen_instance_share
+Основной диагноз,semantic,51.0,43.0,39.0,12.0,4.0,180.0,6.0,174.0,0.03333333333333333,859.0,6.0,0.006984866123399301
+МКБ10,semantic,7.0,7.0,7.0,0.0,0.0,180.0,0.0,180.0,0.0,180.0,0.0,0.0
+Жалобы,semantic,11.0,11.0,11.0,0.0,0.0,180.0,0.0,180.0,0.0,437.0,0.0,0.0
+Анамнез текущего заболевания,semantic,28.0,28.0,28.0,0.0,0.0,180.0,0.0,180.0,0.0,667.0,0.0,0.0
+Осмотр,semantic,12.0,12.0,12.0,0.0,0.0,180.0,0.0,180.0,0.0,750.0,0.0,0.0

@@ -1,0 +1,2 @@
+stage,rows,exact_defect_set_accuracy,tp,fp,fn,micro_precision,micro_recall,micro_f1,macro_f1,status_exact_accuracy,score_exact_accuracy,score_mae,grade_exact_accuracy,defect_count_exact_accuracy,exact_rows,mismatch_rows
+portable_rules,420,0.7452380952380953,1072,0,112,1.0,0.9054054054054054,0.950354609929078,0.9210423757498262,0.7452380952380953,0.7452380952380953,2.2,0.969047619047619,0.7452380952380953,313,107

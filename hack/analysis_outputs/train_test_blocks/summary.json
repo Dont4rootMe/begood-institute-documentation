@@ -1,0 +1,143 @@
+{
+  "rows": {
+    "train": 420,
+    "test": 180
+  },
+  "most_exact_unseen_fields": [
+    {
+      "field": "Анамнез текущего заболевания",
+      "test_only_unique_blocks": 88.0,
+      "test_rows_with_any_unseen_block": 91.0,
+      "test_unseen_row_share": 0.5055555555555555
+    },
+    {
+      "field": "Лекарственные средства",
+      "test_only_unique_blocks": 15.0,
+      "test_rows_with_any_unseen_block": 18.0,
+      "test_unseen_row_share": 0.1
+    },
+    {
+      "field": "Основной диагноз",
+      "test_only_unique_blocks": 5.0,
+      "test_rows_with_any_unseen_block": 5.0,
+      "test_unseen_row_share": 0.027777777777777776
+    },
+    {
+      "field": "Осмотр",
+      "test_only_unique_blocks": 2.0,
+      "test_rows_with_any_unseen_block": 4.0,
+      "test_unseen_row_share": 0.022222222222222223
+    },
+    {
+      "field": "Жалобы",
+      "test_only_unique_blocks": 1.0,
+      "test_rows_with_any_unseen_block": 1.0,
+      "test_unseen_row_share": 0.005555555555555556
+    },
+    {
+      "field": "МКБ10",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Лабораторные исследования",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Инструментальные исследования",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    }
+  ],
+  "most_block_unseen_extractors": [
+    {
+      "field": "Анамнез текущего заболевания",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 88.0,
+      "test_rows_with_any_unseen_block": 91.0,
+      "test_unseen_row_share": 0.5055555555555555
+    },
+    {
+      "field": "Лекарственные средства",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 15.0,
+      "test_rows_with_any_unseen_block": 18.0,
+      "test_unseen_row_share": 0.1
+    },
+    {
+      "field": "Основной диагноз",
+      "extractor": "semantic",
+      "test_only_unique_blocks": 4.0,
+      "test_rows_with_any_unseen_block": 6.0,
+      "test_unseen_row_share": 0.03333333333333333
+    },
+    {
+      "field": "Основной диагноз",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 5.0,
+      "test_rows_with_any_unseen_block": 5.0,
+      "test_unseen_row_share": 0.027777777777777776
+    },
+    {
+      "field": "Осмотр",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 2.0,
+      "test_rows_with_any_unseen_block": 4.0,
+      "test_unseen_row_share": 0.022222222222222223
+    },
+    {
+      "field": "Жалобы",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 1.0,
+      "test_rows_with_any_unseen_block": 1.0,
+      "test_unseen_row_share": 0.005555555555555556
+    },
+    {
+      "field": "Анамнез текущего заболевания",
+      "extractor": "semantic",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Анамнез текущего заболевания",
+      "extractor": "sentence",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Жалобы",
+      "extractor": "complaint_item",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Жалобы",
+      "extractor": "semantic",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Инструментальные исследования",
+      "extractor": "exact_value",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    },
+    {
+      "field": "Инструментальные исследования",
+      "extractor": "semicolon_item",
+      "test_only_unique_blocks": 0.0,
+      "test_rows_with_any_unseen_block": 0.0,
+      "test_unseen_row_share": 0.0
+    }
+  ],
+  "portable_precision100_blocks": 238
+}

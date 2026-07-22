@@ -1,0 +1,13 @@
+﻿field,mode,bad_signature_count,rows_without_bad_signatures,rows_with_remaining_field_defects
+Основной диагноз,top_defect_100,13,283,58
+Основной диагноз,any_defect_100,13,283,58
+Осмотр,top_defect_100,3,311,94
+Осмотр,any_defect_100,5,217,0
+Анамнез текущего заболевания,top_defect_100,10,283,0
+Анамнез текущего заболевания,any_defect_100,10,283,0
+Лабораторные исследования,top_defect_100,2,318,0
+Лабораторные исследования,any_defect_100,2,318,0
+Инструментальные исследования,top_defect_100,1,374,104
+Инструментальные исследования,any_defect_100,5,270,0
+Жалобы,top_defect_100,37,257,5
+Жалобы,any_defect_100,37,257,5

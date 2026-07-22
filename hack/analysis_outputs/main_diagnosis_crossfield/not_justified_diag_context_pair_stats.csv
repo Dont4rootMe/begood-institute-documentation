@@ -1,0 +1,1511 @@
+﻿target,left_feature,right_feature,support_rows,target_rows,target_share
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_EXACT=На изжога,3,3,1.0
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,2,1.0
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_OMEPRAZOLE,2,2,1.0
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,2,1.0
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",AN|AN_EMPTY,2,2,1.0
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_EXACT=На боли в верхних отделах живота,2,2,1.0
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,2,2,1.0
+not_justified,DIAG|DIAG_KIND=gastritis,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",2,2,1.0
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_EXACT=На тяжесть в эпигастрии,2,2,1.0
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_NIGHT,2,2,1.0
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_EXACT=На чувство раннего насыщения,2,2,1.0
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EXACT=На чувство раннего насыщения,2,2,1.0
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_EXACT=На чувство раннего насыщения,2,2,1.0
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_EXACT=На чувство раннего насыщения,2,2,1.0
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_EXACT=На тяжесть в эпигастрии,2,2,1.0
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,2,1.0
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",AN|AN_EMPTY,2,2,1.0
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",2,2,1.0
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_EROSIVE,2,2,1.0
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_OMEPRAZOLE,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_EXACT=На чувство раннего насыщения,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_EXACT=На тяжесть в эпигастрии,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,CMP|CMP_NIGHT,2,2,1.0
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,AN|AN_EMPTY,2,2,1.0
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,4,3,0.75
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SHORT_GENERIC,4,3,0.75
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,4,3,0.75
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,4,3,0.75
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SHORT_GENERIC,4,3,0.75
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EMPTY,9,6,0.6666666666666666
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EMPTY,6,4,0.6666666666666666
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=диском.,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_EXACT=На изжога,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EXACT=На боли в верхних отделах живота,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EXACT=На изжога,3,2,0.6666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",3,2,0.6666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",EX|EX_ABBR,3,2,0.6666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",3,2,0.6666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,2,0.6666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_REFLUX,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",3,2,0.6666666666666666
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_EXACT=На изжога,3,2,0.6666666666666666
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,3,2,0.6666666666666666
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_EXACT=На изжога,3,2,0.6666666666666666
+not_justified,DIAG|MKB_CODE=K29.7,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",3,2,0.6666666666666666
+not_justified,DIAG|MKB_CODE=K29.7,CMP|CMP_NIGHT,3,2,0.6666666666666666
+not_justified,DIAG|MKB_CODE=K29.9,AN|AN_EMPTY,3,2,0.6666666666666666
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,2,0.6666666666666666
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_REFLUX,3,2,0.6666666666666666
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,3,2,0.6666666666666666
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_EMPTY,3,2,0.6666666666666666
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_EXACT=На изжога,3,2,0.6666666666666666
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=жив.,5,3,0.6
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,5,3,0.6
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,3,0.6
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_METEORISM,5,3,0.6
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_EMPTY,5,3,0.6
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,18,9,0.5
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_SHORT_GENERIC,18,9,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,12,6,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,EX|EX_SHORT_GENERIC,12,6,0.5
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EMPTY,6,3,0.5
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=жив.,6,3,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EMPTY,6,3,0.5
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=верх.,4,2,0.5
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=отд.,4,2,0.5
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,2,0.5
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_EMPTY,4,2,0.5
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,4,2,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,4,2,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_EROSIVE,4,2,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINFUL,4,2,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_ABBR,4,2,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=верх.,4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=жив.,4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=отд.,4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=период.,4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,2,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",4,2,0.5
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,4,2,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_EMPTY,4,2,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,4,2,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=диском.,4,2,0.5
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,4,2,0.5
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,4,2,0.5
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_ABBR=верх.,4,2,0.5
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_ABBR=жив.,4,2,0.5
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_ABBR=отд.,4,2,0.5
+not_justified,DIAG|DIAG_SUBSIDING,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,2,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=диском.,4,2,0.5
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=диском.,4,2,0.5
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_EARLY_SATIETY,4,2,0.5
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,4,2,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINFUL,4,2,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_ABBR,4,2,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",4,2,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=диском.,4,2,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_EARLY_SATIETY,4,2,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,4,2,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_EMPTY,4,2,0.5
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",4,2,0.5
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EXACT=Жалобы около недели,2,1,0.5
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",2,1,0.5
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",2,1,0.5
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EXACT=Жалобы около недели,2,1,0.5
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,DIAG|DIAG_EROSIVE,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",2,1,0.5
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_FASTING,2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EXACT=Жалобы около 3 дней,2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=диском.,2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации болезненный в эпигастрии. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_EXACERBATION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 26.6 — избыточная масса. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_REBAMIPID_ITOPRIDE,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_REFLUX,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии","AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PYLORODUODENAL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SLIGHTLY_PAINFUL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_ERAD_NO_CONTROL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_ONSET=Симптомы беспокоят около месяца,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии","CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_METEORISM,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_ABBR,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_PYLORODUODENAL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_SLIGHTLY_PAINFUL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения","AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_HP_POS,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_OMEPRAZOLE,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_BLOATED,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_DUODENAL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии","AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_SURFACE,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_EMPTY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_NAUSEA,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",EX|EX_EPIGASTRIC,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят около месяца,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=период.,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=эпигастр.,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_FASTING,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_NAUSEA,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=без существенной патологии,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии","CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_ABBR=эпигастр.,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",AN|AN_ERAD_NO_CONTROL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_HP_POS,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_NO_PRIOR_EXAM_TREATMENT,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят около недели,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_BLOATED,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_EMPTY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=диском.,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ACID,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_RETROSTERNAL,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_PARTIAL_COMPLAINTS_ONLY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят около недели,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии ремиссии",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_BODY_ANTRUM,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_CARDIA,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_EROSIVE,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_REFLUX,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",EX|EX_EMPTY,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=тошн.,2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На тошн., особенно после жирной пищи, слабость",2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации болезненный в эпигастрии. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Жалобы в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Жалобы около недели,2,1,0.5
+not_justified,DIAG|DIAG_HP_NONASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 26.6 — избыточная масса. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EXACT=Жалобы около недели,2,1,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",2,1,0.5
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_FASTING,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,"AN|AN_EXACT=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней. Обратился(лась) для обследования",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_ABBR=период.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 22.3 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastritis,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_ABBR=период.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_ABBR=тошн.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",2,1,0.5
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"CMP|CMP_EXACT=На тошн., особенно после жирной пищи, слабость",2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=взд.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На изжога, взд. жив., неоформленный стул до 4-5 раз в день",2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На изжога, кислый привкус во рту, диском. за грудиной после еды",2,1,0.5
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",2,1,0.5
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EXACT=На изжога,2,1,0.5
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EXACT=На тяжесть в эпигастрии,2,1,0.5
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_EXACT=На изжога,2,1,0.5
+not_justified,DIAG|DIAG_SUBSIDING,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации болезненный в эпигастрии. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=взд.,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На изжога, взд. жив., неоформленный стул до 4-5 раз в день",2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На изжога, кислый привкус во рту, диском. за грудиной после еды",2,1,0.5
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На изжога, кислый привкус во рту, диском. за грудиной после еды",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_ABBR=период.,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.5,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 22.3 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.6,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.6,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_EMPTY,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.7,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.7,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.9,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_CODE=K29.9,CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_ABBR=эпигастр.,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",AN|AN_ERAD_NO_CONTROL,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_HP_POS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_NO_PRIOR_EXAM_TREATMENT,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят около недели,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_BLOATED,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_EMPTY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=диском.,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_ACID,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_RETROSTERNAL,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_SHORT_GENERIC,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_REBAMIPID_ITOPRIDE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_EROSIVE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный антральный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят около недели,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_BODY_ANTRUM,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_CARDIA,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_EROSIVE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_REFLUX,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",EX|EX_EMPTY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в фазе обострения","AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии","CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_METEORISM,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_ABBR,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения","AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_HP_POS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_OMEPRAZOLE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=деформация желчного пузыря,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_DUODENAL,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии","AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии","AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_REBAMIPID_ITOPRIDE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_SURFACE,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения","CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_NAUSEA,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят несколько недель,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_PPI_EFFECT,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_US_OBP=без существенной патологии,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",EX|EX_ABBR,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINLESS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINLESS,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии","CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_HEAVY,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_ABBR,2,1,0.5
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=взд.,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=сниж.,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На изжога, взд. жив., неоформленный стул до 4-5 раз в день",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На изжога, кислый привкус во рту, диском. за грудиной после еды",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_ABBR=эпигастр.,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_EXACT=На боли в верхних отделах живота,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 22.3 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_ABBR=жив.,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_EARLY_SATIETY,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_FASTING,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_EMPTY,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",2,1,0.5
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",2,1,0.5
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,24,11,0.4583333333333333
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_SHORT_GENERIC,24,11,0.4583333333333333
+not_justified,DIAG|DIAG_EROSIVE,EX|EX_EMPTY,9,4,0.4444444444444444
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,EX|EX_EMPTY,9,4,0.4444444444444444
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,EX|EX_EMPTY,9,4,0.4444444444444444
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_NO_PRIOR_THERAPY_EFFECT,21,9,0.42857142857142855
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EMPTY,14,6,0.42857142857142855
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EMPTY,7,3,0.42857142857142855
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,7,3,0.42857142857142855
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,19,8,0.42105263157894735
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_SHORT_GENERIC,19,8,0.42105263157894735
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,20,8,0.4
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_SHORT_GENERIC,20,8,0.4
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,20,8,0.4
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_SHORT_GENERIC,20,8,0.4
+not_justified,DIAG|DIAG_EROSIVE,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,15,6,0.4
+not_justified,DIAG|DIAG_EROSIVE,EX|EX_SHORT_GENERIC,15,6,0.4
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,15,6,0.4
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,EX|EX_SHORT_GENERIC,15,6,0.4
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EMPTY,10,4,0.4
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_NO_PRIOR_THERAPY_EFFECT,10,4,0.4
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EMPTY,10,4,0.4
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EMPTY,10,4,0.4
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=отр.,5,2,0.4
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_EMPTY,5,2,0.4
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=верх.,5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=отд.,5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=период.,5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",5,2,0.4
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,5,2,0.4
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINLESS,5,2,0.4
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,5,2,0.4
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=отр.,5,2,0.4
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=тяж.,5,2,0.4
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,5,2,0.4
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_EMPTY,5,2,0.4
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_EMPTY,5,2,0.4
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",5,2,0.4
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_EARLY_SATIETY,5,2,0.4
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,5,2,0.4
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,5,2,0.4
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_ABBR=отр.,5,2,0.4
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_EARLY_SATIETY,5,2,0.4
+not_justified,DIAG|MKB_CODE=K29.9,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",5,2,0.4
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,5,2,0.4
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_OMEPRAZOLE,5,2,0.4
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",5,2,0.4
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,2,0.4
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EMPTY,13,5,0.38461538461538464
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,13,5,0.38461538461538464
+not_justified,DIAG|DIAG_REMISSION,AN|AN_NO_PRIOR_THERAPY_EFFECT,24,9,0.375
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_NO_PRIOR_THERAPY_EFFECT,11,4,0.36363636363636365
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_EMPTY,11,4,0.36363636363636365
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EARLY_SATIETY,11,4,0.36363636363636365
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,28,10,0.35714285714285715
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_SHORT_GENERIC,28,10,0.35714285714285715
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_EMPTY,14,5,0.35714285714285715
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_EARLY_SATIETY,14,5,0.35714285714285715
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EMPTY,14,5,0.35714285714285715
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,24,8,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_SHORT_GENERIC,24,8,0.3333333333333333
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_EMPTY,18,6,0.3333333333333333
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_NO_PRIOR_THERAPY_EFFECT,15,5,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,15,5,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_NO_PRIOR_THERAPY_EFFECT,15,5,0.3333333333333333
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_NO_PRIOR_EXAM_TREATMENT,9,3,0.3333333333333333
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_NO_PRIOR_THERAPY_EFFECT,9,3,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,9,3,0.3333333333333333
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_EMPTY,9,3,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_NO_PRIOR_THERAPY_EFFECT,9,3,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_NO_PRIOR_EXAM_TREATMENT,9,3,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",9,3,0.3333333333333333
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_METEORISM,6,2,0.3333333333333333
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=отр.,6,2,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_EMPTY,6,2,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=жив.,6,2,0.3333333333333333
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_NO_PRIOR_EXAM_TREATMENT,6,2,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=жив.,6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_NO_PRIOR_THERAPY_EFFECT,6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_PARTIAL_COMPLAINTS_ONLY,6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_OMEPRAZOLE,6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.8,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.9,EX|EX_ABBR,6,2,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.9,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=жив.,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_PYLORODUODENAL,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_SHORT_GENERIC,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_SLIGHTLY_PAINFUL,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_OMEPRAZOLE,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_SHORT_GENERIC,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,EX|EX_ABBR,6,2,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",6,2,0.3333333333333333
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_DUODENAL,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_ATROPHIC,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_SURFACE,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_ABBR=отр.,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_EROSIVE,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",EX|EX_ABBR,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в фазе обострения","AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_ONSET=Симптомы беспокоят несколько недель,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_US_OBP=без существенной патологии,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_SHORT_GENERIC,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии","AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в стадии ремиссии",AN|AN_REBAMIPID_ITOPRIDE,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",EX|EX_EPIGASTRIC,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_ONSET=Симптомы беспокоят несколько недель,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_PPI_EFFECT,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_ABBR,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_SHORT_GENERIC,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, не ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_OMEPRAZOLE,3,1,0.3333333333333333
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=диском.,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_ASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 26.6 — избыточная масса. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации чувствительный в эпигастрии и правом подреберье. Печень у края рёберной дуги, безболезненная. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=хар-ра,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На боли в эпигастр. ноющего хар-ра после еды, оценка по ВАШ 4-5",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_DUODENAL,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_SURFACE,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_ABBR=отр.,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Жалобы около 3 дней,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Симптомы беспокоят в течение 2 недель. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=период.,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На чувство раннего насыщения, тяж. после обычных порций пищи",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 19.4 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_REMISSION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации болезненный в эпигастрии. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",3,1,0.3333333333333333
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_EARLY_SATIETY,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Жалобы около 3 дней,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Жалобы около 3 дней,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Симптомы беспокоят около месяца. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=взд.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На изжога, взд. жив., неоформленный стул до 4-5 раз в день",3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_DUODENAL,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.4,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_SURFACE,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.4,CMP|CMP_ABBR=тяж.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.4,CMP|CMP_EARLY_SATIETY,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EXACT=Жалобы около месяца,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_ABBR=отр.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_EARLY_SATIETY,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.7,CMP|CMP_METEORISM,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.8,CMP|CMP_ABBR=эпигастр.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_CODE=K29.8,CMP|CMP_FASTING,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, стихающее обострение",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_SHORT_GENERIC,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",EX|EX_ABBR,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения","EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_ONSET=Симптомы беспокоят несколько недель,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.5|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_PAINFUL,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный антральный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",AN|AN_OMEPRAZOLE,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PYLORODUODENAL,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SLIGHTLY_PAINFUL,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_EROSIVE,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.8|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_EROSIVE,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINLESS,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_HEAVY,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,3,1,0.3333333333333333
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.9|Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_SHORT_GENERIC,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EXACT=Жалобы около 3 дней,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_DUODENAL,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_SURFACE,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,CMP|CMP_EARLY_SATIETY,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_EMPTY,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_FASTING,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_ABBR=отр.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,CMP|CMP_METEORISM,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,CMP|CMP_ABBR=эпигастр.,3,1,0.3333333333333333
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,CMP|CMP_FASTING,3,1,0.3333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EMPTY,16,5,0.3125
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,13,4,0.3076923076923077
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_SHORT_GENERIC,13,4,0.3076923076923077
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EMPTY,13,4,0.3076923076923077
+not_justified,DIAG|DIAG_REMISSION,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,36,11,0.3055555555555556
+not_justified,DIAG|DIAG_REMISSION,EX|EX_SHORT_GENERIC,36,11,0.3055555555555556
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,33,10,0.30303030303030304
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_SHORT_GENERIC,33,10,0.30303030303030304
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,20,6,0.3
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_SHORT_GENERIC,20,6,0.3
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_METEORISM,10,3,0.3
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_PARTIAL_COMPLAINTS_ONLY,10,3,0.3
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_EMPTY,10,3,0.3
+not_justified,DIAG|MKB_CODE=K29.8,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",10,3,0.3
+not_justified,DIAG|MKB_CODE=K29.6,EX|EX_EMPTY,14,4,0.2857142857142857
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_EMPTY,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",7,2,0.2857142857142857
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",7,2,0.2857142857142857
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",7,2,0.2857142857142857
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_OMEPRAZOLE,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят несколько недель,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_METEORISM,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят несколько недель,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_PARTIAL_COMPLAINTS_ONLY,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_METEORISM,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=жив.,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_METEORISM,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_EMPTY,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_PYLORODUODENAL,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_SLIGHTLY_PAINFUL,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_OMEPRAZOLE,7,2,0.2857142857142857
+not_justified,DIAG|MKB_CODE=K29.9,AN|AN_NO_PRIOR_THERAPY_EFFECT,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят несколько недель,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_METEORISM,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_NAUSEA,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,CMP|CMP_EARLY_SATIETY,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,7,2,0.2857142857142857
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,EX|EX_SHORT_GENERIC,7,2,0.2857142857142857
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_OMEPRAZOLE,18,5,0.2777777777777778
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_NO_PRIOR_THERAPY_EFFECT,18,5,0.2777777777777778
+not_justified,DIAG|MKB_CODE=K29.6,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,22,6,0.2727272727272727
+not_justified,DIAG|MKB_CODE=K29.6,EX|EX_SHORT_GENERIC,22,6,0.2727272727272727
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_PARTIAL_COMPLAINTS_ONLY,11,3,0.2727272727272727
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_NO_PRIOR_EXAM_TREATMENT,11,3,0.2727272727272727
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_NO_PRIOR_EXAM_TREATMENT,11,3,0.2727272727272727
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_EROSIVE,11,3,0.2727272727272727
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_NO_PRIOR_THERAPY_EFFECT,19,5,0.2631578947368421
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_NAUSEA,16,4,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_ABBR,12,3,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",12,3,0.25
+not_justified,DIAG|DIAG_REMISSION,AN|AN_PARTIAL_COMPLAINTS_ONLY,12,3,0.25
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_ONSET=Симптомы беспокоят несколько недель,12,3,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_ABBR,12,3,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",12,3,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_ABBR,12,3,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",12,3,0.25
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_PAINFUL,12,3,0.25
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,12,3,0.25
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_NAUSEA,8,2,0.25
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_PARTIAL_COMPLAINTS_ONLY,8,2,0.25
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_PARTIAL_COMPLAINTS_ONLY,8,2,0.25
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_OMEPRAZOLE,8,2,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,8,2,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_NAUSEA,8,2,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,8,2,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_NAUSEA,8,2,0.25
+not_justified,DIAG|MKB_CODE=K29.9,CMP|CMP_EARLY_SATIETY,8,2,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,8,2,0.25
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_RIGHT_HYPOCHONDRIUM,8,2,0.25
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,4,1,0.25
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,4,1,0.25
+not_justified,DIAG|DIAG_ATROPHIC,CMP|CMP_EARLY_SATIETY,4,1,0.25
+not_justified,DIAG|DIAG_ATROPHIC,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,DIAG|DIAG_ATROPHIC,EX|EX_ABBR,4,1,0.25
+not_justified,DIAG|DIAG_ATROPHIC,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",4,1,0.25
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_ONSET=Симптомы беспокоят около месяца,4,1,0.25
+not_justified,DIAG|DIAG_EROSIVE,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",4,1,0.25
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=хар-ра,4,1,0.25
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На боли в эпигастр. ноющего хар-ра после еды, оценка по ВАШ 4-5",4,1,0.25
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EXACT=На тяжесть в эпигастрии,4,1,0.25
+not_justified,DIAG|DIAG_EXACERBATION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 22.3 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения","CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_NAUSEA,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PYLORODUODENAL,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_SLIGHTLY_PAINFUL,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии","AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_PAINLESS,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINFUL,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",EX|EX_PAINLESS,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, ассоциированный с H. pylori, стихающее обострение",AN|AN_EROSIVE,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",EX|EX_SHORT_GENERIC,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_PARTIAL_COMPLAINTS_ONLY,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный антральный гастрит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EPIGASTRIC,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,4,1,0.25
+not_justified,"DIAG|DIAG_EXACT=Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,4,1,0.25
+not_justified,DIAG|DIAG_HP_ASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации болезненный в эпигастрии. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",4,1,0.25
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=диском.,4,1,0.25
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=период.,4,1,0.25
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На период. боли в эпигастр. натощак, уменьшаются после приёма пищи",4,1,0.25
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_EXACT=На чувство раннего насыщения,4,1,0.25
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,4,1,0.25
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,CMP|CMP_EARLY_SATIETY,4,1,0.25
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,EX|EX_ABBR,4,1,0.25
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",4,1,0.25
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,4,1,0.25
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",4,1,0.25
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_ABBR=эпигастр.,4,1,0.25
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_EMPTY,4,1,0.25
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_ABBR=эпигастр.,4,1,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=верх.,4,1,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=отд.,4,1,0.25
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,1,0.25
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EXACT=Жалобы около недели,4,1,0.25
+not_justified,DIAG|DIAG_REMISSION,"AN|AN_EXACT=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней. Обратился(лась) для обследования",4,1,0.25
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=сниж.,4,1,0.25
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На диском. и ноющие боли в эпигастр., сниж. аппет",4,1,0.25
+not_justified,DIAG|DIAG_SUBSIDING,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",4,1,0.25
+not_justified,DIAG|DIAG_SUBSIDING,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",4,1,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=верх.,4,1,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=отд.,4,1,0.25
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EXACT=Симптомы беспокоят несколько недель. Обратился(лась) для обследования,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=верх.,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=отд.,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.4,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.5,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_ABBR=эпигастр.,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_FASTING,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_ABBR=тяж.,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.6,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_ONSET=Симптомы беспокоят около месяца,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.8,CMP|CMP_EMPTY,4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.8,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",4,1,0.25
+not_justified,DIAG|MKB_CODE=K29.9,CMP|CMP_NAUSEA,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",AN|AN_PARTIAL_COMPLAINTS_ONLY,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит, не ассоциированный с H. pylori, в фазе обострения",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения","CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.4|Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_NAUSEA,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный антральный гастрит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_EPIGASTRIC,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINFUL,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.6|Хронический эрозивный гастрит, ассоциированный с H. pylori, стихающее обострение",CMP|CMP_PAIN,4,1,0.25
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят около недели,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_BODY_ANTRUM,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_CARDIA,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=верх.,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=отд.,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На боли в верх. отд. жив., отр. воздухом, метеоризм",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,EX|EX_ABBR,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_ABBR=тяж.,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_METEORISM,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_PPI_EFFECT,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,CMP|CMP_EMPTY,4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",4,1,0.25
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,CMP|CMP_NAUSEA,4,1,0.25
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_ONSET=Симптомы беспокоят около недели,13,3,0.23076923076923078
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_PARTIAL_COMPLAINTS_ONLY,13,3,0.23076923076923078
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_ABBR=эпигастр.,13,3,0.23076923076923078
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят несколько недель,13,3,0.23076923076923078
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,13,3,0.23076923076923078
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_NO_PRIOR_EXAM_TREATMENT,13,3,0.23076923076923078
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_EROSIVE,13,3,0.23076923076923078
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",27,6,0.2222222222222222
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_ABBR,27,6,0.2222222222222222
+not_justified,DIAG|DIAG_EXACERBATION,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",27,6,0.2222222222222222
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_OMEPRAZOLE,18,4,0.2222222222222222
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ONSET=Симптомы беспокоят около недели,18,4,0.2222222222222222
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_ABBR,9,2,0.2222222222222222
+not_justified,DIAG|DIAG_ANTRAL,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",9,2,0.2222222222222222
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_EMPTY,9,2,0.2222222222222222
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_METEORISM,9,2,0.2222222222222222
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_EARLY_SATIETY,9,2,0.2222222222222222
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_RIGHT_HYPOCHONDRIUM,9,2,0.2222222222222222
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,9,2,0.2222222222222222
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_SHORT_GENERIC,9,2,0.2222222222222222
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_RIGHT_HYPOCHONDRIUM,9,2,0.2222222222222222
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_EMPTY,9,2,0.2222222222222222
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_HEAVY,9,2,0.2222222222222222
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_PARTIAL_COMPLAINTS_ONLY,14,3,0.21428571428571427
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_PYLORODUODENAL,14,3,0.21428571428571427
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_SLIGHTLY_PAINFUL,14,3,0.21428571428571427
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_ONSET=Симптомы беспокоят около недели,14,3,0.21428571428571427
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,19,4,0.21052631578947367
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_PAIN,43,9,0.20930232558139536
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_PAIN,39,8,0.20512820512820512
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_NO_PRIOR_EXAM_TREATMENT,15,3,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",15,3,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_ABBR,15,3,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",15,3,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,15,3,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_SHORT_GENERIC,15,3,0.2
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_METEORISM,10,2,0.2
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_NO_PRIOR_THERAPY_EFFECT,10,2,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_EMPTY,10,2,0.2
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_ONSET=Симптомы беспокоят около недели,10,2,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_EMPTY,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят несколько недель,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_NAUSEA,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_SHORT_GENERIC,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_PARTIAL_COMPLAINTS_ONLY,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.9,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.9,EX|EX_PAINLESS,10,2,0.2
+not_justified,DIAG|MKB_CODE=K29.9,EX|EX_SHORT_GENERIC,10,2,0.2
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,EX|EX_PAINLESS,10,2,0.2
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,5,1,0.2
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_RETROSTERNAL,5,1,0.2
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,1,0.2
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,5,1,0.2
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_REBAMIPID_ITOPRIDE,5,1,0.2
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_OMEPRAZOLE,5,1,0.2
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_ABBR=тяж.,5,1,0.2
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_METEORISM,5,1,0.2
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=тяж.,5,1,0.2
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",5,1,0.2
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",5,1,0.2
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",5,1,0.2
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический атрофический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",AN|AN_EROSIVE,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, ассоциированный с H. pylori, в фазе обострения",CMP|CMP_HEAVY,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_HEAVY,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_PAIN,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в фазе обострения",AN|AN_ONSET=Симптомы беспокоят около недели,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, в стадии неполной ремиссии",EX|EX_PAINLESS,5,1,0.2
+not_justified,"DIAG|DIAG_EXACT=Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,5,1,0.2
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,5,1,0.2
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_EXACT=На тяжесть в эпигастрии,5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EXACT=Симптомы беспокоят около недели. Обратился(лась) для обследования,5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=взд.,5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На изжога, взд. жив., неоформленный стул до 4-5 раз в день",5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",5,1,0.2
+not_justified,DIAG|DIAG_HP_NONASSOC,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 22.3 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, слегка обложен беловатым налётом. Живот мягкий, умеренно вздут, безболезненный при пальпации. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",5,1,0.2
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,1,0.2
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,5,1,0.2
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_REBAMIPID_ITOPRIDE,5,1,0.2
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_OMEPRAZOLE,5,1,0.2
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_ABBR=тяж.,5,1,0.2
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_METEORISM,5,1,0.2
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,5,1,0.2
+not_justified,DIAG|DIAG_KIND=gastritis,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",5,1,0.2
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_FASTING,5,1,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_BODY_ANTRUM,5,1,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_CARDIA,5,1,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",5,1,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=отр.,5,1,0.2
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=диском.,5,1,0.2
+not_justified,DIAG|DIAG_REMISSION,"EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Нормостеник. ИМТ 24.1 — норма. Кожные покровы чистые, обычной окраски. Периферических отёков нет. Язык влажный, обложен белым налётом у корня. Живот мягкий, при пальпации слабоболезненный в пилородуоденальной области. Печень перкуторно не увеличена, не пальпируется. Симптомы Кера, Мёрфи отрицательные. Стул регулярный",5,1,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_BODY_ANTRUM,5,1,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_CARDIA,5,1,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",5,1,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=отр.,5,1,0.2
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=отр.,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_REBAMIPID_ITOPRIDE,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.4,EX|EX_ABBR,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.4,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_EMPTY,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_ERAD_NO_CONTROL,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.5,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_OMEPRAZOLE,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_NO_PRIOR_THERAPY_EFFECT,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_US_OBP=деформация желчного пузыря,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_PPI_EFFECT,5,1,0.2
+not_justified,DIAG|MKB_CODE=K29.8,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.3|Хронический поверхностный гастрит антрального отдела, ассоциированный с H. pylori, в стадии неполной ремиссии",CMP|CMP_PAIN,5,1,0.2
+not_justified,"DIAG|MKB_DIAG_EXACT=K29.7|Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",CMP|CMP_PAIN,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=отр.,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_REBAMIPID_ITOPRIDE,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_ERAD_NO_CONTROL,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_BLOATED,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_EROSIVE_2025,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_OMEPRAZOLE,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_US_OBP=деформация желчного пузыря,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят несколько недель,5,1,0.2
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",5,1,0.2
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_US_OBP=деформация желчного пузыря,31,6,0.1935483870967742
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_ABBR,26,5,0.19230769230769232
+not_justified,DIAG|DIAG_HP_NONASSOC,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",26,5,0.19230769230769232
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_US_OBP=деформация желчного пузыря,37,7,0.1891891891891892
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_ABBR,16,3,0.1875
+not_justified,DIAG|MKB_CODE=K29.3,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",16,3,0.1875
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,27,5,0.18518518518518517
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EARLY_SATIETY,11,2,0.18181818181818182
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",11,2,0.18181818181818182
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",11,2,0.18181818181818182
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",11,2,0.18181818181818182
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_ABBR,11,2,0.18181818181818182
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_EMPTY,11,2,0.18181818181818182
+not_justified,DIAG|DIAG_SUBSIDING,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",11,2,0.18181818181818182
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_HEAVY,11,2,0.18181818181818182
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_HEAVY,17,3,0.17647058823529413
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,CMP|CMP_PAIN,17,3,0.17647058823529413
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_PAIN,40,7,0.175
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",29,5,0.1724137931034483
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_PAIN,41,7,0.17073170731707318
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_PAIN,41,7,0.17073170731707318
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,18,3,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_PAINFUL,18,3,0.16666666666666666
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят около недели,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_REFLUX,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",12,2,0.16666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_FASTING,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_REFLUX,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",12,2,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят несколько недель,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ABBR=эпигастр.,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=эпигастр.,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_BODY_ANTRUM,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_CARDIA,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_SUBSIDING,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",12,2,0.16666666666666666
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ABBR=эпигастр.,12,2,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_PARTIAL_COMPLAINTS_ONLY,12,2,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_EMPTY,12,2,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ABBR=эпигастр.,12,2,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_REFLUX,12,2,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_EPIGASTRIC,12,2,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,CMP|CMP_HEAVY,12,2,0.16666666666666666
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят около 3 дней,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_ANTRAL,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_US_OBP=деформация желчного пузыря,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EROSIVE_2025,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EXACT=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю. Обратился(лась) для обследования,6,1,0.16666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",AN|AN_EROSIVE,6,1,0.16666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастрит, не ассоциированный с H. pylori, в стадии ремиссии",EX|EX_PAINFUL,6,1,0.16666666666666666
+not_justified,"DIAG|DIAG_EXACT=Хронический гастродуоденит, не ассоциированный с H. pylori, стихающее обострение",CMP|CMP_HEAVY,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_EARLY_SATIETY,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_US_OBP=деформация желчного пузыря,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EROSIVE_2025,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_METEORISM,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_EMPTY,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_RETROSTERNAL,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=тошн.,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_ABBR=тяж.,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На тошн., особенно после жирной пищи, слабость",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На чувство раннего насыщения, тяжесть после обычных порций пищи",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_SUBSIDING,"CMP|CMP_EXACT=На схваткообразные боли в эпигастрии ВАШ 5, тяжесть, подташнивание к вечеру",6,1,0.16666666666666666
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_EMPTY,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_RETROSTERNAL,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_BODY_ANTRUM,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_CARDIA,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.3,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_ONSET=Симптомы беспокоят около месяца,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_FASTING,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_METEORISM,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_ABBR,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.7,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_ONSET=Симптомы беспокоят несколько недель,6,1,0.16666666666666666
+not_justified,DIAG|MKB_CODE=K29.9,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_EMPTY,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_RETROSTERNAL,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_US_OBP=деформация желчного пузыря,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_ABBR,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят около месяца,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_REBAMIPID_ITOPRIDE,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_SHORT_GENERIC,6,1,0.16666666666666666
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,6,1,0.16666666666666666
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_PAIN,91,15,0.16483516483516483
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_PAIN,31,5,0.16129032258064516
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_HEAVY,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ABBR=эпигастр.,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_REBAMIPID_ITOPRIDE,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_ABBR,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_HP_ASSOC,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",19,3,0.15789473684210525
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_HEAVY,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_EROSIVE,19,3,0.15789473684210525
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_HEAVY,19,3,0.15789473684210525
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_HEAVY,45,7,0.15555555555555556
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_PAINLESS,26,4,0.15384615384615385
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_PAINLESS,26,4,0.15384615384615385
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_PAINLESS,26,4,0.15384615384615385
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_US_OBP=деформация желчного пузыря,13,2,0.15384615384615385
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_FASTING,13,2,0.15384615384615385
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_US_OBP=деформация желчного пузыря,13,2,0.15384615384615385
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_NAUSEA,13,2,0.15384615384615385
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_US_OBP=деформация желчного пузыря,13,2,0.15384615384615385
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_US_OBP=деформация желчного пузыря,13,2,0.15384615384615385
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_PAIN,33,5,0.15151515151515152
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_HEAVY,20,3,0.15
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_NAUSEA,20,3,0.15
+not_justified,DIAG|MKB_CODE=K29.7,CMP|CMP_PAIN,20,3,0.15
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят около недели,27,4,0.14814814814814814
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EROSIVE,42,6,0.14285714285714285
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят несколько недель,21,3,0.14285714285714285
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ONSET=Симптомы беспокоят около месяца,21,3,0.14285714285714285
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,14,2,0.14285714285714285
+not_justified,DIAG|DIAG_REMISSION,EX|EX_EMPTY,14,2,0.14285714285714285
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,14,2,0.14285714285714285
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,14,2,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,14,2,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_REFLUX,14,2,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_EPIGASTRIC,14,2,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,14,2,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,CMP|CMP_PAIN,14,2,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_BODY_ANTRUM,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_CARDIA,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EGDS=эритематозная гастропатия антрального отдела,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ERYTHEMATOUS,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ATROPHIC,CMP|CMP_NAUSEA,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_ATROPHIC,EX|EX_EMPTY,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На боли и жжение в эпигастрии, усиливаются при погрешностях в диете",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На тяжесть в эпигастрии, тошнота, неприятный привкус во рту",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=жив.,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_HP_NONASSOC,"CMP|CMP_EXACT=На боли в эпигастрии ноющего характера после еды, оценка по ВАШ 4-5",7,1,0.14285714285714285
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,CMP|CMP_NAUSEA,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,EX|EX_EMPTY,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_FASTING,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_NIGHT,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_EMPTY,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_FASTING,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_RETROSTERNAL,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_ONSET=Симптомы беспокоят около недели,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.4,AN|AN_US_OBP=деформация желчного пузыря,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_EROSIVE,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_BLOATED,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EROSIVE_2025,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_ABBR=эпигастр.,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.7,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_ONSET=Симптомы беспокоят около месяца,7,1,0.14285714285714285
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_REBAMIPID_ITOPRIDE,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,CMP|CMP_NAUSEA,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,EX|EX_EMPTY,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_EROSIVE,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_US_OBP=без существенной патологии,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,CMP|CMP_ABBR=эпигастр.,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_HP_POS,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,7,1,0.14285714285714285
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят несколько недель,7,1,0.14285714285714285
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_PAIN,78,11,0.14102564102564102
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_PAIN,50,7,0.14
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_PAINLESS,58,8,0.13793103448275862
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_PAINLESS,22,3,0.13636363636363635
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_DUODENAL,22,3,0.13636363636363635
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",22,3,0.13636363636363635
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_SURFACE,22,3,0.13636363636363635
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_PAIN,37,5,0.13513513513513514
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_PAIN,37,5,0.13513513513513514
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_US_OBP=деформация желчного пузыря,15,2,0.13333333333333333
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_REFLUX,15,2,0.13333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_US_OBP=деформация желчного пузыря,15,2,0.13333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_US_OBP=деформация желчного пузыря,15,2,0.13333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ABBR=эпигастр.,15,2,0.13333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_EMPTY,15,2,0.13333333333333333
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_US_OBP=деформация желчного пузыря,15,2,0.13333333333333333
+not_justified,DIAG|MKB_CODE=K29.9,CMP|CMP_HEAVY,15,2,0.13333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_US_OBP=деформация желчного пузыря,15,2,0.13333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_PAIN,68,9,0.1323529411764706
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_HEAVY,23,3,0.13043478260869565
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_HEAVY,54,7,0.12962962962962962
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_PAINFUL,31,4,0.12903225806451613
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_PAINLESS,31,4,0.12903225806451613
+not_justified,DIAG|MKB_CODE=K29.6,CMP|CMP_PAIN,39,5,0.1282051282051282
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",16,2,0.125
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_NO_PRIOR_EXAM_TREATMENT,16,2,0.125
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ABBR=эпигастр.,16,2,0.125
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_US_OBP=деформация желчного пузыря,16,2,0.125
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_US_OBP=деформация желчного пузыря,16,2,0.125
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят несколько недель,8,1,0.125
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ONSET=Симптомы беспокоят около месяца,8,1,0.125
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ACID,8,1,0.125
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",8,1,0.125
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_NIGHT,8,1,0.125
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ERAD_NO_CONTROL,8,1,0.125
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_EMPTY,8,1,0.125
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_EROSIVE_2025,8,1,0.125
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,8,1,0.125
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_ABBR=эпигастр.,8,1,0.125
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,8,1,0.125
+not_justified,DIAG|MKB_CODE=K29.7,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",8,1,0.125
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_HP_POS,8,1,0.125
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_ONSET=Симптомы беспокоят около недели,8,1,0.125
+not_justified,DIAG|MKB_CODE=K29.9,AN|AN_ONSET=Симптомы беспокоят несколько недель,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,EX|EX_PAINLESS,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_PYLORODUODENAL,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_SLIGHTLY_PAINFUL,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_DUODENAL,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_SURFACE,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,AN|AN_US_OBP=без существенной патологии,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_ABBR,8,1,0.125
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",8,1,0.125
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_PAINLESS,25,3,0.12
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EROSIVE,42,5,0.11904761904761904
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_PAINLESS,51,6,0.11764705882352941
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_REFLUX,34,4,0.11764705882352941
+not_justified,DIAG|DIAG_HP_NONASSOC,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",17,2,0.11764705882352941
+not_justified,DIAG|DIAG_SUBSIDING,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",17,2,0.11764705882352941
+not_justified,DIAG|MKB_CODE=K29.5,CMP|CMP_PAIN,17,2,0.11764705882352941
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_HEAVY,26,3,0.11538461538461539
+not_justified,DIAG|DIAG_REMISSION,EX|EX_PYLORODUODENAL,26,3,0.11538461538461539
+not_justified,DIAG|DIAG_REMISSION,EX|EX_SLIGHTLY_PAINFUL,26,3,0.11538461538461539
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_PAINLESS,26,3,0.11538461538461539
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_HEAVY,26,3,0.11538461538461539
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_HEAVY,26,3,0.11538461538461539
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_US_OBP=деформация желчного пузыря,18,2,0.1111111111111111
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ONSET=Симптомы беспокоят около месяца,18,2,0.1111111111111111
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_US_OBP=без существенной патологии,18,2,0.1111111111111111
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,18,2,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.4|atrophic_gastritis,CMP|CMP_HEAVY,18,2,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,CMP|CMP_PAIN,18,2,0.1111111111111111
+not_justified,DIAG|DIAG_ATROPHIC,AN|AN_ONSET=Симптомы беспокоят около недели,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_ATROPHIC,EX|EX_PAINLESS,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_EROSIVE,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",9,1,0.1111111111111111
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_REBAMIPID_ITOPRIDE,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_EROSIVE,CMP|CMP_ABBR=эпигастр.,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_EMPTY,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_FASTING,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,EX|EX_PAINLESS,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_REBAMIPID_ITOPRIDE,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,CMP|CMP_ABBR=эпигастр.,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=gastritis,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_PPI_EFFECT,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",9,1,0.1111111111111111
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_OMEPRAZOLE,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_SUPERFICIAL,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.3,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.4,EX|EX_PAINLESS,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_US_OBP=без существенной патологии,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.8,CMP|CMP_NAUSEA,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_ABBR,9,1,0.1111111111111111
+not_justified,DIAG|MKB_CODE=K29.8,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EGDS=эритематозная гастропатия антрального отдела,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ERYTHEMATOUS,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,AN|AN_ONSET=Симптомы беспокоят несколько недель,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_BODY_ANTRUM,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_CARDIA,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_REBAMIPID_ITOPRIDE,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,"AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",9,1,0.1111111111111111
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,CMP|CMP_NAUSEA,9,1,0.1111111111111111
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_HEAVY,47,5,0.10638297872340426
+not_justified,DIAG|DIAG_ATROPHIC,CMP|CMP_HEAVY,19,2,0.10526315789473684
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,19,2,0.10526315789473684
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят около месяца,19,2,0.10526315789473684
+not_justified,DIAG|DIAG_KIND=atrophic_gastritis,CMP|CMP_HEAVY,19,2,0.10526315789473684
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_NAUSEA,19,2,0.10526315789473684
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_REFLUX,29,3,0.10344827586206896
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_HEAVY,49,5,0.10204081632653061
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,30,3,0.1
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,20,2,0.1
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ONSET=Симптомы беспокоят несколько недель,20,2,0.1
+not_justified,DIAG|MKB_CODE=K29.4,CMP|CMP_HEAVY,20,2,0.1
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_BODY_ANTRUM,10,1,0.1
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_CARDIA,10,1,0.1
+not_justified,DIAG|DIAG_EROSIVE,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",10,1,0.1
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,10,1,0.1
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,10,1,0.1
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На жгучая боль в эпигастрии, больше по ночам, ВАШ 6-7",10,1,0.1
+not_justified,DIAG|DIAG_HP_ASSOC,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",10,1,0.1
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_EXACT=На чувство тяжести и переполнения в эпигастрии после еды,10,1,0.1
+not_justified,DIAG|DIAG_HP_ASSOC,CMP|CMP_NIGHT,10,1,0.1
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_OMEPRAZOLE,10,1,0.1
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_BODY_ANTRUM,10,1,0.1
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_CARDIA,10,1,0.1
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",10,1,0.1
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,10,1,0.1
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,10,1,0.1
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят около месяца,10,1,0.1
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_REBAMIPID_ITOPRIDE,10,1,0.1
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около 3 дней,10,1,0.1
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На боли в верхних отделах живота, отрыжка воздухом, метеоризм",10,1,0.1
+not_justified,DIAG|DIAG_REMISSION,"CMP|CMP_EXACT=На тошнота, особенно после жирной пищи, слабость",10,1,0.1
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят около 3 дней,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_EMPTY,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.4,CMP|CMP_NAUSEA,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.4,EX|EX_EMPTY,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.5,AN|AN_ONSET=Симптомы беспокоят несколько недель,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_REBAMIPID_ITOPRIDE,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.7,"AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_PYLORODUODENAL,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_SLIGHTLY_PAINFUL,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_DUODENAL,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.8,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_SURFACE,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_EXACT=Состояние удовлетворительное. Сознание ясное. Положение активное. Кожные покровы обычной окраски,10,1,0.1
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_SHORT_GENERIC,10,1,0.1
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около 3 дней,10,1,0.1
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,10,1,0.1
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,CMP|CMP_REFLUX,10,1,0.1
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_PAINLESS,42,4,0.09523809523809523
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_PYLORODUODENAL,21,2,0.09523809523809523
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_SLIGHTLY_PAINFUL,21,2,0.09523809523809523
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_EROSIVE,21,2,0.09523809523809523
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,EX|EX_EPIGASTRIC,21,2,0.09523809523809523
+not_justified,DIAG|DIAG_REMISSION,EX|EX_ABBR,21,2,0.09523809523809523
+not_justified,DIAG|DIAG_REMISSION,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",21,2,0.09523809523809523
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_BODY_ANTRUM,22,2,0.09090909090909091
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_CARDIA,22,2,0.09090909090909091
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",22,2,0.09090909090909091
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ONSET=Симптомы беспокоят несколько недель,22,2,0.09090909090909091
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_RIGHT_HYPOCHONDRIUM,22,2,0.09090909090909091
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,22,2,0.09090909090909091
+not_justified,DIAG|DIAG_ANTRAL,CMP|CMP_ABBR=эпигастр.,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_KIND=gastritis,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",11,1,0.09090909090909091
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_HP_POS,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_US_OBP=деформация желчного пузыря,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EGDS=эритематозная гастропатия антрального отдела,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ERYTHEMATOUS,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_FASTING,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EGDS=эритематозная гастропатия антрального отдела,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ERYTHEMATOUS,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EGDS=эритематозная гастропатия антрального отдела,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ERAD_NO_CONTROL,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ERYTHEMATOUS,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят около 3 дней,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_BODY_ANTRUM,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_CARDIA,11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.6,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",11,1,0.09090909090909091
+not_justified,DIAG|MKB_CODE=K29.7,CMP|CMP_REFLUX,11,1,0.09090909090909091
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ERAD_NO_CONTROL,11,1,0.09090909090909091
+not_justified,DIAG|MKB_KIND=K29.5|gastritis,EX|EX_PAINLESS,11,1,0.09090909090909091
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_DUODENAL,11,1,0.09090909090909091
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",11,1,0.09090909090909091
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_SURFACE,11,1,0.09090909090909091
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_REBAMIPID_ITOPRIDE,23,2,0.08695652173913043
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_HEAVY,23,2,0.08695652173913043
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ONSET=Симптомы беспокоят около недели,23,2,0.08695652173913043
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_EROSIVE,23,2,0.08695652173913043
+not_justified,DIAG|MKB_CODE=K29.8,CMP|CMP_PAIN,23,2,0.08695652173913043
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_REFLUX,23,2,0.08695652173913043
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_EPIGASTRIC,47,4,0.0851063829787234
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,36,3,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,CMP|CMP_PAIN,36,3,0.08333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_EROSIVE,24,2,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_HEAVY,24,2,0.08333333333333333
+not_justified,DIAG|DIAG_REMISSION,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",24,2,0.08333333333333333
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_ERAD_NO_CONTROL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_DUODENAL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_EROSIVE,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",12,1,0.08333333333333333
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_SURFACE,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_RETROSTERNAL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_DUODENAL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_SURFACE,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_DUODENAL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_SURFACE,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ERAD_NO_CONTROL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около недели,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_METEORISM,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_ONSET=Симптомы беспокоят около месяца,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ERAD_NO_CONTROL,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят около недели,12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят около недели,12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_DUODENAL,12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_SURFACE,12,1,0.08333333333333333
+not_justified,DIAG|MKB_CODE=K29.8,AN|AN_US_OBP=без существенной патологии,12,1,0.08333333333333333
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",12,1,0.08333333333333333
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,AN|AN_EROSIVE,12,1,0.08333333333333333
+not_justified,DIAG|MKB_KIND=K29.8|gastroduodenitis,EX|EX_PAINLESS,12,1,0.08333333333333333
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят около недели,25,2,0.08
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_US_OBP=деформация желчного пузыря,25,2,0.08
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_REFLUX,25,2,0.08
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_HEAVY,25,2,0.08
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_REFLUX,25,2,0.08
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_REFLUX,25,2,0.08
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_PAINLESS,26,2,0.07692307692307693
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_EROSIVE,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_BLOATED,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_NO_PRIOR_EXAM_TREATMENT,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_RETROSTERNAL,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_ABBR,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=gastritis,EX|EX_BLOATED,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=gastritis,"EX|EX_EXACT=Сост. удовл. Созн. ясн. Полож. активн. Норм. ПЖК разв. умер. Язык влажн., обл. бел. налётом. Живот мягк., б/б. Печень у края реб. дуги",13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_US_OBP=без существенной патологии,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",13,1,0.07692307692307693
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ONSET=Симптомы беспокоят в течение 2 недель,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_PPI_EFFECT,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_SUPERFICIAL,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",13,1,0.07692307692307693
+not_justified,DIAG|MKB_CODE=K29.3,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",13,1,0.07692307692307693
+not_justified,DIAG|MKB_CODE=K29.7,AN|AN_EROSIVE,13,1,0.07692307692307693
+not_justified,DIAG|MKB_CODE=K29.8,EX|EX_PAINLESS,13,1,0.07692307692307693
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,13,1,0.07692307692307693
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,AN|AN_EROSIVE,13,1,0.07692307692307693
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_PAINLESS,13,1,0.07692307692307693
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_PAIN,68,5,0.07352941176470588
+not_justified,DIAG|DIAG_EROSIVE,AN|AN_EROSIVE,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_NIGHT,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,AN|AN_EROSIVE,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_ONSET=Симптомы беспокоят несколько недель,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_ONSET=Симптомы беспокоят около месяца,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_BLOATED,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_REMISSION,AN|AN_REBAMIPID_ITOPRIDE,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_SUBSIDING,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",14,1,0.07142857142857142
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_HP_POS,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_ONSET=Симптомы беспокоят около месяца,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_BLOATED,14,1,0.07142857142857142
+not_justified,DIAG|MKB_CODE=K29.5,EX|EX_PAINLESS,14,1,0.07142857142857142
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_PAINLESS,14,1,0.07142857142857142
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_EROSIVE,14,1,0.07142857142857142
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,CMP|CMP_ACID,14,1,0.07142857142857142
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_BLOATED,14,1,0.07142857142857142
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,EX|EX_EPIGASTRIC,14,1,0.07142857142857142
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_DUODENAL,30,2,0.06666666666666667
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",30,2,0.06666666666666667
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",30,2,0.06666666666666667
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_HP_POS,30,2,0.06666666666666667
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_SURFACE,30,2,0.06666666666666667
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_US_OBP=без существенной патологии,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_EROSIVE,EX|EX_EPIGASTRIC,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят около месяца,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_NAUSEA,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,EX|EX_EPIGASTRIC,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_KIND=gastritis,"AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",15,1,0.06666666666666667
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_EROSIVE,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,CMP|CMP_ACID,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_BLOATED,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_EROSIVE,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_SUPERFICIAL,CMP|CMP_ACID,15,1,0.06666666666666667
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_ONSET=Симптомы беспокоят около месяца,15,1,0.06666666666666667
+not_justified,DIAG|MKB_CODE=K29.3,CMP|CMP_ACID,15,1,0.06666666666666667
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_BLOATED,15,1,0.06666666666666667
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_US_OBP=без существенной патологии,15,1,0.06666666666666667
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,15,1,0.06666666666666667
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_BLOATED,31,2,0.06451612903225806
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_US_OBP=без существенной патологии,32,2,0.0625
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",16,1,0.0625
+not_justified,DIAG|DIAG_EXACERBATION,"CMP|CMP_EXACT=На дискомфорт и ноющие боли в эпигастрии, снижение аппетита",16,1,0.0625
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ERAD_NO_CONTROL,16,1,0.0625
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EROSIVE_2025,16,1,0.0625
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ONSET=Симптомы беспокоят около 3 дней,16,1,0.0625
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_EROSIVE,16,1,0.0625
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,16,1,0.0625
+not_justified,DIAG|MKB_CODE=K29.6,EX|EX_EPIGASTRIC,16,1,0.0625
+not_justified,DIAG|MKB_KIND=K29.9|gastroduodenitis,CMP|CMP_PAIN,16,1,0.0625
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_REFLUX,34,2,0.058823529411764705
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_PAINFUL,34,2,0.058823529411764705
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EROSIVE_2025,17,1,0.058823529411764705
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_BODY_ANTRUM,17,1,0.058823529411764705
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_CARDIA,17,1,0.058823529411764705
+not_justified,DIAG|DIAG_HP_NONASSOC,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",17,1,0.058823529411764705
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_ERAD_NO_CONTROL,17,1,0.058823529411764705
+not_justified,DIAG|MKB_CODE=K29.6,AN|AN_EROSIVE,17,1,0.058823529411764705
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_US_OBP=без существенной патологии,35,2,0.05714285714285714
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_PAINFUL,36,2,0.05555555555555555
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ERAD_NO_CONTROL,18,1,0.05555555555555555
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_PPI_EFFECT,18,1,0.05555555555555555
+not_justified,DIAG|DIAG_HP_NONASSOC,"AN|AN_ONSET=Симптомы беспокоят периодически в течение года, ухудшение около 10 дней",18,1,0.05555555555555555
+not_justified,DIAG|DIAG_REMISSION,AN|AN_ERAD_NO_CONTROL,18,1,0.05555555555555555
+not_justified,DIAG|DIAG_REMISSION,EX|EX_RIGHT_HYPOCHONDRIUM,18,1,0.05555555555555555
+not_justified,DIAG|DIAG_SUBSIDING,AN|AN_US_OBP=деформация желчного пузыря,18,1,0.05555555555555555
+not_justified,DIAG|MKB_KIND=K29.7|gastritis,EX|EX_PAINFUL,18,1,0.05555555555555555
+not_justified,DIAG|DIAG_REMISSION,EX|EX_PAINFUL,73,4,0.0547945205479452
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_PAINFUL,37,2,0.05405405405405406
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_PAINFUL,37,2,0.05405405405405406
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_PAINFUL,37,2,0.05405405405405406
+not_justified,DIAG|DIAG_ANTRAL,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",19,1,0.05263157894736842
+not_justified,DIAG|DIAG_ANTRAL,AN|AN_HP_POS,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_PPI_EFFECT,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ONSET=Симптомы беспокоят в течение полугода с ухудшением последнюю неделю,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_KIND=gastritis,AN|AN_US_OBP=без существенной патологии,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_KIND=gastritis,CMP|CMP_REFLUX,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_KIND=gastroduodenitis,AN|AN_US_OBP=диффузные изменения паренхимы поджелудочной железы,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_US_OBP=без существенной патологии,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_EPIGASTRIC,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_US_OBP=без существенной патологии,19,1,0.05263157894736842
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_US_OBP=без существенной патологии,19,1,0.05263157894736842
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_PAINFUL,77,4,0.05194805194805195
+not_justified,DIAG|DIAG_SUBSIDING,EX|EX_PAINFUL,39,2,0.05128205128205128
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",20,1,0.05
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,AN|AN_HP_POS,20,1,0.05
+not_justified,DIAG|DIAG_SUBSIDING,CMP|CMP_REFLUX,20,1,0.05
+not_justified,DIAG|DIAG_SUPERFICIAL,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",20,1,0.05
+not_justified,DIAG|DIAG_SUPERFICIAL,AN|AN_HP_POS,20,1,0.05
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",20,1,0.05
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,AN|AN_HP_POS,20,1,0.05
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_EPIGASTRIC,42,2,0.047619047619047616
+not_justified,DIAG|DIAG_REMISSION,EX|EX_PAINLESS,42,2,0.047619047619047616
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ONSET=Симптомы беспокоят около 3 дней,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_EXACERBATION,CMP|CMP_ACID,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_EGDS=эритематозная гастропатия антрального отдела,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_ERYTHEMATOUS,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_REMISSION,AN|AN_DUODENAL,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_REMISSION,"AN|AN_EGDS=поверхностный гастрит, дуоденогастральный рефлюкс",21,1,0.047619047619047616
+not_justified,DIAG|DIAG_REMISSION,AN|AN_SURFACE,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_REMISSION,AN|AN_US_OBP=деформация желчного пузыря,21,1,0.047619047619047616
+not_justified,DIAG|MKB_CODE=K29.3,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",21,1,0.047619047619047616
+not_justified,DIAG|MKB_CODE=K29.3,AN|AN_HP_POS,21,1,0.047619047619047616
+not_justified,DIAG|MKB_CODE=K29.9,CMP|CMP_PAIN,21,1,0.047619047619047616
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_PAINFUL,64,3,0.046875
+not_justified,DIAG|DIAG_REMISSION,EX|EX_EPIGASTRIC,44,2,0.045454545454545456
+not_justified,DIAG|DIAG_ANTRAL,EX|EX_EPIGASTRIC,22,1,0.045454545454545456
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_EGDS=эритематозная гастропатия антрального отдела,22,1,0.045454545454545456
+not_justified,DIAG|DIAG_EXACERBATION,AN|AN_ERYTHEMATOUS,22,1,0.045454545454545456
+not_justified,DIAG|MKB_CODE=K29.7,EX|EX_PAINFUL,22,1,0.045454545454545456
+not_justified,DIAG|DIAG_EXACERBATION,"AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",23,1,0.043478260869565216
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_RIGHT_HYPOCHONDRIUM,23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_BODY_ANTRUM,23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_CARDIA,23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_EGDS=гастрит тела и антрума, недостаточность кардии",23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_BLOATED,23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_NONASSOC,CMP|CMP_ACID,23,1,0.043478260869565216
+not_justified,DIAG|MKB_KIND=K29.3|superficial_gastritis,EX|EX_EPIGASTRIC,23,1,0.043478260869565216
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",24,1,0.041666666666666664
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_HP_POS,24,1,0.041666666666666664
+not_justified,DIAG|DIAG_REMISSION,"AN|AN_EGDS=эрозивный гастрит антрального отдела, единичные эрозии",24,1,0.041666666666666664
+not_justified,DIAG|DIAG_HP_NONASSOC,EX|EX_BLOATED,25,1,0.04
+not_justified,DIAG|DIAG_KIND=superficial_gastritis,EX|EX_EPIGASTRIC,25,1,0.04
+not_justified,DIAG|DIAG_SUPERFICIAL,EX|EX_EPIGASTRIC,25,1,0.04
+not_justified,DIAG|DIAG_HP_ASSOC,"AN|AN_US_OBP=перегиб желчного пузыря, признаки билиарного сладжа",26,1,0.038461538461538464
+not_justified,DIAG|DIAG_EXACERBATION,EX|EX_PAINFUL,81,3,0.037037037037037035
+not_justified,DIAG|MKB_CODE=K29.3,EX|EX_EPIGASTRIC,27,1,0.037037037037037035
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_PYLORODUODENAL,29,1,0.034482758620689655
+not_justified,DIAG|DIAG_HP_ASSOC,EX|EX_SLIGHTLY_PAINFUL,29,1,0.034482758620689655
+not_justified,DIAG|DIAG_HP_NONASSOC,"AN|AN_EGDS=признаки хронического гастрита, Hp быстрый тест положительный",29,1,0.034482758620689655
+not_justified,DIAG|DIAG_HP_NONASSOC,AN|AN_HP_POS,29,1,0.034482758620689655
+not_justified,DIAG|DIAG_REMISSION,AN|AN_EROSIVE,31,1,0.03225806451612903
+not_justified,DIAG|MKB_KIND=K29.6|erosive_gastritis,EX|EX_PAINFUL,31,1,0.03225806451612903
+not_justified,DIAG|DIAG_HP_ASSOC,AN|AN_US_OBP=без существенной патологии,32,1,0.03125
+not_justified,DIAG|MKB_CODE=K29.6,EX|EX_PAINFUL,33,1,0.030303030303030304
+not_justified,DIAG|DIAG_REMISSION,CMP|CMP_REFLUX,35,1,0.02857142857142857
+not_justified,DIAG|DIAG_EROSIVE,EX|EX_PAINFUL,36,1,0.027777777777777776
+not_justified,DIAG|DIAG_KIND=erosive_gastritis,EX|EX_PAINFUL,36,1,0.027777777777777776
+not_justified,DIAG|DIAG_REMISSION,AN|AN_US_OBP=без существенной патологии,36,1,0.027777777777777776

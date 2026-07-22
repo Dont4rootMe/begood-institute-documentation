@@ -1,0 +1,5 @@
+field,extractor,block,instance_count_test,instance_count_train,row_count_test,row_count_train,status
+Основной диагноз,semantic,MKB_CODE_X_DIAG_KIND::K29.9::gastritis,2,0,2,0,test_only
+Основной диагноз,semantic,MKB_CODE_X_DIAG_KIND::K29.9::superficial_gastritis,2,0,2,0,test_only
+Основной диагноз,semantic,MKB_CODE_X_DIAG_KIND::K29.4::gastroduodenitis,1,0,1,0,test_only
+Основной диагноз,semantic,MKB_CODE_X_DIAG_KIND::K29.5::superficial_gastritis,1,0,1,0,test_only

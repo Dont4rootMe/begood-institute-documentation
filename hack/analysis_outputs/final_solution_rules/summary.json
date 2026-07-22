@@ -1,0 +1,10 @@
+{
+  "notebook": "/Users/justyful/begood-institute-documentation/hack/final_solution_rules.ipynb",
+  "out_dir": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules",
+  "train_predictions": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/portable_train_predictions.csv",
+  "test_predictions": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/portable_test_predictions.csv",
+  "overall_metrics": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/overall_train_metrics.csv",
+  "field_metrics": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/field_train_metrics.csv",
+  "ambiguous_exact_values": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/ambiguous_exact_values.csv",
+  "ambiguous_blocks_by_extractor": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/final_solution_rules/ambiguous_blocks_by_extractor.csv"
+}

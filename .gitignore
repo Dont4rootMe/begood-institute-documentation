@@ -35,3 +35,6 @@ data/protocols/
 # там десятки гигабайт весов моделей.
 .ollama/
 .ollama.nosync/
+
+# RAG-индекс — пересобирается из data/knowledge/, коммитить не нужно
+data/knowledge/index/

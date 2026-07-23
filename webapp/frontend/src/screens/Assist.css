@@ -1,0 +1,75 @@
+/**
+ * «Ассистент врача» screen — deltas over the shared report shell.
+ *
+ * The screen reuses Report.css wholesale (`.report`, `.report__bar`, `.report__body`,
+ * `.report__sidebar`, `.report__main`); only two things differ and they live here:
+ *
+ *   1. Column order is mirrored. The supervisor puts its narrow findings rail on the LEFT
+ *      and the form on the right. The assistant is the doctor's working surface, so the
+ *      form is the wide LEFT column and the clinical-path stepper the narrow RIGHT rail —
+ *      exactly the layout of the МИС the customer showed us.
+ *   2. The top-right holds a mode label and a switch to the supervisor view instead of the
+ *      score chip and «Проверить».
+ */
+
+/* Form left (wide), pathway right (narrow) — the reverse of the supervisor grid. */
+.assist .report__body {
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 26vw, 30rem);
+}
+
+/* The stepper rail is tall; give it the same sticky, self-scrolling treatment the
+   supervisor sidebar gets, so the form never scrolls out from under a step being read. */
+.assist__sidebar {
+  padding-right: 0;
+  padding-left: var(--space-2);
+}
+
+.assist__mode {
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+/* A secondary action, so it stays quiet: outlined, no hard shadow — the primary verb on
+   this screen is the doctor's own typing, not a button. */
+.assist__switch {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-foreground);
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.assist__switch:hover {
+  color: var(--color-brand);
+  border-color: var(--color-foreground);
+}
+
+@media (max-width: 64rem) {
+  /* Stacked: form first, stepper below — the same single-column collapse the report uses,
+     but the DOM order already puts the form on top so nothing else is needed. */
+  .assist .report__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .assist__sidebar {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assist__switch {
+    transition: none;
+  }
+}

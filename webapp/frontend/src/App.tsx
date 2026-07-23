@@ -43,6 +43,7 @@ import {
 import { canRedo, canUndo, createHistory, pushHistory, redo, undo } from './lib/history';
 import { useAutosave } from './lib/useAutosave';
 import { useDebouncedAnalysis } from './lib/useDebouncedAnalysis';
+import { Assist as AssistScreen } from './screens/Assist';
 import { Landing } from './screens/Landing';
 import { Report as ReportScreen } from './screens/Report';
 import type {
@@ -58,20 +59,29 @@ import './App.css';
 
 type Values = Record<string, FormFieldValue>;
 
-/** The two screens. The protocol id is part of the route, not separate state, so the
- *  URL and the rendered screen can never disagree. */
-type Route = { name: 'landing' } | { name: 'report'; id: string };
+/** The three screens. The protocol id is part of the route, not separate state, so the
+ *  URL and the rendered screen can never disagree. `report` is the supervisor view (defect
+ *  highlighting), `assist` is «Ассистент врача» (the clinical-path stepper) — two products
+ *  over the same protocol, told apart by the URL prefix (`/p/` vs `/a/`). */
+type Route =
+  | { name: 'landing' }
+  | { name: 'report'; id: string }
+  | { name: 'assist'; id: string };
 
 const LANDING: Route = { name: 'landing' };
 
 function parseRoute(pathname: string): Route {
-  const match = /^\/p\/([^/]+)\/?$/.exec(pathname);
-  if (!match) return LANDING;
-  return { name: 'report', id: decodeURIComponent(match[1]) };
+  const report = /^\/p\/([^/]+)\/?$/.exec(pathname);
+  if (report) return { name: 'report', id: decodeURIComponent(report[1]) };
+  const assist = /^\/a\/([^/]+)\/?$/.exec(pathname);
+  if (assist) return { name: 'assist', id: decodeURIComponent(assist[1]) };
+  return LANDING;
 }
 
 function routeToPath(route: Route): string {
-  return route.name === 'report' ? `/p/${encodeURIComponent(route.id)}` : '/';
+  if (route.name === 'report') return `/p/${encodeURIComponent(route.id)}`;
+  if (route.name === 'assist') return `/a/${encodeURIComponent(route.id)}`;
+  return '/';
 }
 
 /**
@@ -104,7 +114,10 @@ export default function App() {
 
   // --- The current screen ----------------------------------------------------
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
-  const protocolId = route.name === 'report' ? route.id : null;
+  // Both the supervisor and the assistant open a concrete protocol; only the landing has
+  // none. Deriving the id from either screen keeps autosave, analysis and the loader
+  // working identically in both modes.
+  const protocolId = route.name === 'landing' ? null : route.id;
 
   // --- The open protocol -----------------------------------------------------
   const [protocol, setProtocol] = useState<ProtocolDoc | null>(null);
@@ -417,6 +430,27 @@ export default function App() {
     analysis.runFull(valuesRef.current);
   }, [analysis]);
 
+  /** Switch between the two products over the same protocol. Both flush a pending save
+   *  first (same protocol id, so the loader does not refetch and the on-screen values are
+   *  carried across untouched) and swap only the view. */
+  const handleOpenAssistant = useCallback(
+    async (id: string) => {
+      setError(null);
+      await leaveProtocol();
+      navigate({ name: 'assist', id });
+    },
+    [leaveProtocol, navigate],
+  );
+
+  const handleOpenReport = useCallback(
+    async (id: string) => {
+      setError(null);
+      await leaveProtocol();
+      navigate({ name: 'report', id });
+    },
+    [leaveProtocol, navigate],
+  );
+
   /**
    * The title is editable but local-only.
    *
@@ -516,6 +550,26 @@ export default function App() {
     );
   }
 
+  if (route.name === 'assist') {
+    return (
+      <div className="app">
+        {banner}
+        <AssistScreen
+          dictionary={dictionary}
+          formSchema={formSchema}
+          protocol={protocol}
+          title={titleOverride ?? protocol.title}
+          values={values}
+          onChange={handleChange}
+          onTitleChange={handleTitleChange}
+          onBack={handleBack}
+          onOpenReport={() => handleOpenReport(protocol.id)}
+          onError={(err) => reportError(err, 'Не удалось обновить клинический путь.')}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       {banner}
@@ -533,6 +587,7 @@ export default function App() {
         onRunHeavy={handleRunHeavy}
         onTitleChange={handleTitleChange}
         onBack={handleBack}
+        onOpenAssistant={() => handleOpenAssistant(protocol.id)}
       />
     </div>
   );

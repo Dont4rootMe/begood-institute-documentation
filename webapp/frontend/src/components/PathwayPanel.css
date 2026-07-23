@@ -1,0 +1,377 @@
+/**
+ * The «Ассистент врача» panel — a vertical stepper of clinical-path nodes.
+ *
+ * Same visual language as CriteriaSidebar: monospace chrome, 1px lines doing the work,
+ * square corners, micro-caps labels, colours only from tokens.css. The status ramp is
+ * reused so a "done" marker here is the exact green of a "norm" criterion there, an
+ * "attention" node the exact amber of "risk". Nothing shouts: a filled section that could
+ * be richer is amber, not red, and the copy says «можно дополнить», not «ошибка».
+ */
+
+.pathway {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+}
+
+/* --- Header ----------------------------------------------------------------- */
+
+.pathway__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.pathway__header-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pathway__eyebrow {
+  margin: 0;
+}
+
+/* A quiet "a recompute is running" note — never a spinner competing with the stepper. */
+.pathway__updating {
+  color: var(--color-muted-foreground);
+  font-style: italic;
+}
+
+/* --- Progress --------------------------------------------------------------- */
+
+.pathway__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pathway__progress-track {
+  flex: 1 1 auto;
+  height: 6px;
+  background: var(--color-muted);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.pathway__progress-fill {
+  height: 100%;
+  background: var(--status-norm-solid);
+  transition: width var(--duration-base) var(--ease);
+}
+
+.pathway__progress-label {
+  flex-shrink: 0;
+  font-size: var(--text-micro);
+  color: var(--color-muted-foreground);
+}
+
+/* --- Placeholder / completion ----------------------------------------------- */
+
+.pathway__placeholder {
+  margin: 0;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-muted-foreground);
+  font-style: italic;
+}
+
+.pathway__done-note {
+  margin: 0;
+  font-size: var(--text-micro);
+  color: var(--status-norm-ink);
+}
+
+/* --- The stepper list ------------------------------------------------------- */
+
+.pathway__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- The gate banner (shown before the first locked step) ------------------- */
+
+.pathway__gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.pathway__gate-label {
+  color: var(--color-brand);
+}
+
+.pathway__gate-text {
+  margin: 0;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* --- One node --------------------------------------------------------------- */
+
+.pw-node {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.pw-node[data-status='locked'] {
+  opacity: 0.55;
+}
+
+/* The rail: a 1px line down the gutter connecting marker centres. It starts just below
+   this node's marker and reaches into the gap to meet the next marker; the last node has
+   no line below it. */
+.pw-node__gutter {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+.pw-node__gutter::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: calc(-1 * var(--space-2));
+  left: 50%;
+  width: var(--border-width);
+  background: var(--color-divider);
+  transform: translateX(-50%);
+}
+
+.pathway__steps > .pw-node:last-child .pw-node__gutter::before {
+  display: none;
+}
+
+.pw-node__marker {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-card);
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-tan);
+  border-radius: 50%;
+}
+
+.pw-node__marker[data-status='done'] {
+  background: var(--status-norm-solid);
+  border-color: var(--status-norm-ink);
+}
+
+.pw-node__marker[data-status='attention'] {
+  background: var(--status-risk-solid);
+  border-color: var(--status-risk-ink);
+}
+
+.pw-node__marker[data-status='pending'] {
+  background: var(--color-card);
+  border-color: var(--color-tan);
+}
+
+.pw-node__marker[data-status='locked'] {
+  background: transparent;
+  border-color: var(--color-divider);
+}
+
+/* The active step gets a brand ring on its marker — the one place the eye should land. */
+.pw-node[data-active='true'] .pw-node__marker {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand) 45%, transparent);
+}
+
+/* --- Node head (title row, the disclosure button) --------------------------- */
+
+.pw-node__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pw-node__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 20px;
+  padding: 0;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  text-align: left;
+  color: var(--color-foreground);
+
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.pw-node__head:disabled {
+  cursor: default;
+}
+
+.pw-node__caret {
+  flex-shrink: 0;
+  font-size: 8px;
+  color: var(--color-muted-foreground);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.pw-node[data-open='true'] .pw-node__caret {
+  transform: rotate(90deg);
+}
+
+.pw-node__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.pw-node[data-status='done'] .pw-node__title {
+  color: var(--status-norm-ink);
+}
+
+.pw-node[data-status='locked'] .pw-node__title {
+  color: var(--color-muted-foreground);
+  font-weight: 400;
+}
+
+.pw-node__order {
+  flex-shrink: 0;
+}
+
+/* --- Node panel (expanded content) ------------------------------------------ */
+
+.pw-node__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) 0 var(--space-3);
+}
+
+/* The neutral "what this step is about" line. */
+.pw-node__expects {
+  margin: 0;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-sans);
+}
+
+/* The attention suggestion — the detector's message, framed softly. Amber left edge, not
+   the red of a supervisor defect. */
+.pw-node__suggest {
+  border-left: 2px solid var(--status-risk-solid);
+  padding-left: var(--space-2);
+}
+
+.pw-node__suggest-label {
+  color: var(--status-risk-ink);
+}
+
+.pw-node__suggest-text {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* --- Insert groups (templates / options) ------------------------------------ */
+
+.pw-node__inserts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pw-node__inserts-label {
+  color: var(--color-muted-foreground);
+}
+
+.pw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pw-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  max-width: 100%;
+
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  text-align: left;
+  color: var(--color-foreground);
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  transition:
+    box-shadow var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+
+.pw-chip:hover {
+  background: var(--color-background-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.pw-chip__plus {
+  flex-shrink: 0;
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.pw-chip__text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pw-node__free {
+  margin: 0;
+  font-size: var(--text-caps-size);
+  line-height: var(--leading-normal);
+  color: var(--color-tan);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pathway__progress-fill,
+  .pw-node__caret,
+  .pw-chip {
+    transition: none;
+  }
+}

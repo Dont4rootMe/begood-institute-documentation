@@ -157,6 +157,41 @@
   background: var(--status-defect-solid);
 }
 
+/* --- «Ассистент врача» link -------------------------------------------------- */
+
+/* Secondary, quiet: an outlined chip that hands the doctor off to the other product.
+   Not the primary verb here, so no hard shadow — that belongs to «Проверить». */
+.report__assistant {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  color: var(--color-foreground);
+
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.report__assistant:hover {
+  color: var(--color-brand);
+  border-color: var(--color-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report__assistant {
+    transition: none;
+  }
+}
+
 /* --- «Проверить» ------------------------------------------------------------ */
 
 /* The one primary action on the screen, so it gets the full PI treatment: black border,

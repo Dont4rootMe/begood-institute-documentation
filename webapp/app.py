@@ -55,6 +55,7 @@ from protocol_quality.contracts import (
 )
 from protocol_quality.dictionary import load_dictionary
 from webapp import importers, settings
+from webapp.pathway_api import router as pathway_router
 from webapp.models import (
     AnalyzeRequest,
     AnalyzeResponse,
@@ -628,6 +629,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
     app.include_router(api)
+    app.include_router(pathway_router)
     _mount_spa(app)
     return app
 

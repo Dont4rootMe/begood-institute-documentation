@@ -85,6 +85,9 @@ export interface ReportProps {
   onRunHeavy: () => void;
   onTitleChange: (title: string) => void;
   onBack: () => void | Promise<void>;
+  /** Open the same protocol in «Ассистент врача» (the clinical-path stepper). Optional so
+   *  the report screen still stands alone in a caller that ships only the supervisor. */
+  onOpenAssistant?: (() => void | Promise<void>) | undefined;
 }
 
 export function Report({
@@ -101,6 +104,7 @@ export function Report({
   onRunHeavy,
   onTitleChange,
   onBack,
+  onOpenAssistant,
 }: ReportProps) {
   /** Which defect the user last asked to see. `seq` makes a repeat click a fresh event
    *  — otherwise clicking the same defect twice would do nothing the second time. */
@@ -168,6 +172,17 @@ export function Report({
         </div>
 
         <div className="report__bar-right">
+          {onOpenAssistant !== undefined && (
+            <button
+              type="button"
+              className="report__assistant"
+              onClick={() => void onOpenAssistant()}
+              title="Открыть этот протокол в «Ассистенте врача»"
+            >
+              Ассистент врача →
+            </button>
+          )}
+
           {indicator !== null && (
             <span className="report__save" data-tone={indicator.tone} role="status" aria-live="polite">
               <span className="report__save-dot" aria-hidden="true" />

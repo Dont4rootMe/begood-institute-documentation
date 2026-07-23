@@ -24,6 +24,7 @@ import type {
   SaveProtocolResponse,
   TierId,
 } from './types';
+import type { PathwayRequest, PathwayResponse, PathwayState } from './types/pathway';
 
 /** Root of the API. Relative on purpose — see the module docstring. */
 const API_ROOT = '/api';
@@ -254,4 +255,23 @@ export function analyzeFull(
   signal?: AbortSignal,
 ): Promise<Report> {
   return analyze({ values, tiers: ['light', 'heavy'], protocolId }, signal).then((r) => r.report);
+}
+
+/**
+ * POST /api/pathway — lay the K29 clinical-path graph over `values` and return the
+ * per-node statuses («Ассистент врача»).
+ *
+ * STATELESS and debounced, the pathway analogue of {@link analyzeLight}: send the live
+ * form values (unsaved edits included, so the panel tracks the doctor's typing) and get
+ * back the whole `PathwayState`. The `signal` lets a caller abort an in-flight recompute
+ * when the next keystroke supersedes it, so responses cannot land out of order.
+ */
+export function analyzePathway(
+  values: Record<string, FormFieldValue>,
+  signal?: AbortSignal,
+): Promise<PathwayState> {
+  const body: PathwayRequest = { values };
+  return request<PathwayResponse>('/pathway', { method: 'POST', body, signal }).then(
+    (r) => r.pathway,
+  );
 }

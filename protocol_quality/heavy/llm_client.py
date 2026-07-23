@@ -36,7 +36,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,6 +49,10 @@ DEFAULT_OLLAMA_MODELS = str(REPO_ROOT / ".ollama.nosync")
 DEFAULT_HEAVY_MODEL = "qwen3.5:9b"
 #: Лёгкая модель — оставлена для задач, где хватает извлечения, а не суждения.
 DEFAULT_LIGHT_MODEL = "qwen3.5:2b"
+#: Эмбеддер для RAG (модули 3–4). Замер: bge-m3 даёт 1024-мерный вектор, косинус на
+#: релевантной паре 0.604 против 0.357 на нерелевантной — разделяет. Тот же сервер
+#: Ollama, отдельный эндпоинт `/api/embed`, поэтому второй клиент не нужен.
+DEFAULT_EMBED_MODEL = "bge-m3"
 
 DEFAULT_STARTUP_TIMEOUT = 60
 DEFAULT_REQUEST_TIMEOUT = 600
@@ -70,6 +74,11 @@ def heavy_model() -> str:
 
 def light_model() -> str:
     return os.environ.get("BEGOOD_LIGHT_MODEL", DEFAULT_LIGHT_MODEL)
+
+
+def embed_model() -> str:
+    """Модель-эмбеддер для RAG. Читается в момент вызова, как и остальные настройки."""
+    return os.environ.get("BEGOOD_EMBED_MODEL", DEFAULT_EMBED_MODEL)
 
 
 def is_up(host: str | None = None, timeout: float = 2.0) -> bool:
@@ -257,6 +266,49 @@ class Client:
             if salvaged is not None:
                 return salvaged, ms
             raise OllamaError(f"Не JSON в ответе модели: {raw[:200]!r}") from None
+
+    def embed(
+        self,
+        inputs: str | Sequence[str],
+        *,
+        model: str | None = None,
+        timeout: int = DEFAULT_REQUEST_TIMEOUT,
+    ) -> list[list[float]]:
+        """Векторизовать один или несколько текстов через `/api/embed`.
+
+        Всегда возвращает СПИСОК векторов, даже на одну строку — вызывающему не надо
+        разветвлять код на «один/много». Модель-эмбеддер отдельная от генеративной
+        (`bge-m3`), но сервер тот же, поэтому клиент один.
+
+        Пустые строки Ollama не любит (может вернуть меньше векторов, чем прислали), а
+        нам нужна позиционная стыковка вход↔вектор для чанков. Поэтому пустые заменяем
+        на один пробел: вектор выйдет вырожденный, но количество и порядок сохранятся.
+        """
+        items = [inputs] if isinstance(inputs, str) else list(inputs)
+        safe = [text if text.strip() else " " for text in items]
+        body = {"model": model or embed_model(), "input": safe}
+        request = urllib.request.Request(
+            f"{self.host}/api/embed",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                payload = json.load(response)
+        except urllib.error.HTTPError as error:
+            raise OllamaError(
+                f"Ollama /api/embed вернула {error.code}: {error.read()[:300]!r}"
+            ) from error
+        except (urllib.error.URLError, OSError) as error:
+            raise OllamaError(f"Ollama недоступна на {self.host}: {error}") from error
+
+        vectors = payload.get("embeddings")
+        if not isinstance(vectors, list) or len(vectors) != len(safe):
+            raise OllamaError(
+                f"Ожидалось {len(safe)} векторов, пришло "
+                f"{len(vectors) if isinstance(vectors, list) else '?'}"
+            )
+        return [[float(x) for x in vec] for vec in vectors]
 
 
 def _salvage_truncated(raw: str) -> Any | None:

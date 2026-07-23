@@ -43,7 +43,9 @@ from protocol_quality.contracts import (
     TierInfo,
 )
 from protocol_quality.heavy.engine import StubHeavyEngine
+from protocol_quality.heavy.llm_engine import LlmHeavyEngine
 from protocol_quality.light.engine import StubLightEngine
+from protocol_quality.rag.engines import LightPlusEngine, RagHeavyEngine
 
 logger = logging.getLogger(__name__)
 
@@ -56,8 +58,19 @@ DEFAULT_HEAVY_ENGINE = "stub-heavy"
 #: registering an instance here and pointing the matching environment variable at it.
 #: Nothing else in the system needs to change: the web layer asks this module for an
 #: engine and gets whatever is configured.
+#:
+#: `light-plus` и `rag-heavy` — композиты RAG-плана (master + модули 1–4). Они ДОБАВЛЕНЫ,
+#: а базовые `stub-light`/`llm-heavy` оставлены как есть: базовая линия замера не должна
+#: сдвигаться от подключения новых детекторов. Выбор — через `BEGOOD_*_ENGINE`.
 ENGINE_REGISTRY: dict[str, QualityEngine] = {
-    engine.name: engine for engine in (StubLightEngine(), StubHeavyEngine())
+    engine.name: engine
+    for engine in (
+        StubLightEngine(),
+        StubHeavyEngine(),
+        LlmHeavyEngine(),
+        LightPlusEngine(),
+        RagHeavyEngine(),
+    )
 }
 
 

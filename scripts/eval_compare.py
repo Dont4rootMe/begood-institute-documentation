@@ -169,6 +169,7 @@ def main() -> int:
     ap.add_argument("--file", default=str(REPO_ROOT / "data" / "dataset" / "dataset.xlsx"))
     ap.add_argument("--split", default="train")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--every", type=int, default=0, help="взять каждую N-ю строку (равномерная выборка по всему сплиту)")
     ap.add_argument("--light", default="light-plus")
     ap.add_argument("--heavy", default="")
     ap.add_argument("--candidate-light", default="")
@@ -186,6 +187,8 @@ def main() -> int:
         dictionary = load_dictionary(REPO_ROOT / "data" / "dictionary.json")
 
     records = list(rows(file, args.split))
+    if args.every > 1:
+        records = records[:: args.every]
     if args.limit:
         records = records[: args.limit]
 

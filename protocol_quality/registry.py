@@ -43,7 +43,11 @@ from protocol_quality.contracts import (
     TierInfo,
 )
 from protocol_quality.heavy.engine import StubHeavyEngine
-from protocol_quality.heavy.llm_engine import LlmHeavyEngine, LlmHeavyPlusEngine
+from protocol_quality.heavy.llm_engine import (
+    LlmHeavyEngine,
+    LlmHeavyPlusEngine,
+    LlmHeavyRulebookEngine,
+)
 from protocol_quality.light.engine import StubLightEngine
 from protocol_quality.rag.engines import LightCoreEngine, LightPlusEngine, RagHeavyEngine
 
@@ -73,6 +77,7 @@ ENGINE_REGISTRY: dict[str, QualityEngine] = {
         StubHeavyEngine(),
         LlmHeavyEngine(),
         LlmHeavyPlusEngine(),
+        LlmHeavyRulebookEngine(),
         LightPlusEngine(),
         LightCoreEngine(),
         RagHeavyEngine(),

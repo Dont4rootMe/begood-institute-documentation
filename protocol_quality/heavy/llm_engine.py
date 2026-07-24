@@ -47,7 +47,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 from protocol_quality.contracts import (
@@ -58,6 +58,7 @@ from protocol_quality.contracts import (
     ProtocolDoc,
     TierId,
 )
+from protocol_quality.heavy.rulebook import RULEBOOK, RuleEntry
 
 logger = logging.getLogger(__name__)
 
@@ -152,6 +153,22 @@ CRITERION_GUIDANCE: dict[str, str] = {
     ),
 }
 
+#: Запрос к КР для заземления каждого критерия. Формулировка широкая — ретрив сам
+#: подберёт релевантный фрагмент нужной population. В КР есть материал по всем разделам:
+#: 2.1 жалобы/анамнез, 2.2 физикальное обследование, 2.3 лаб, 2.4 инстр, 3. лечение.
+CRITERION_QUERY: dict[str, str] = {
+    "complaints": "жалобы при гастрите диспепсия боль в эпигастрии детализация симптомов",
+    "anamnesis": "анамнез заболевания гастрит ранее проведённое лечение эрадикация ЭГДС",
+    "examination": "физикальное обследование осмотр пальпация живота язык при гастрите",
+    "main_diagnosis": ("критерии установления диагноза гастрит дуоденит морфологический "
+                       "гистология кодирование МКБ K29 рубрификация форма стадия"),
+    "lab": "лабораторные исследования при гастрите общий анализ крови тест H. pylori",
+    "instrumental": "инструментальные исследования ЭГДС эндоскопия биопсия желудка гастрит",
+    "medications": ("лечение гастрита эрадикация H. pylori схема ингибитор протонной помпы "
+                    "антибактериальные препараты доза длительность курса"),
+}
+
+
 #: Ответ модели. `код` ограничен перечислением — Ollama обязана вернуть один из них.
 def _schema(codes: Sequence[str]) -> dict[str, Any]:
     return {
@@ -180,25 +197,45 @@ def _schema(codes: Sequence[str]) -> dict[str, Any]:
     }
 
 
+def _or_absent(value: str) -> str:
+    """Значение поля, либо «отсутствует» для пустого. Универсально для ЛЮБОГО поля."""
+    return value.strip() if value.strip() else "отсутствует"
+
+
 def _prompt(
     criterion_label: str,
     section_text: str,
     context: Mapping[str, str],
     defects: Sequence[DefectDef],
     criterion_id: str = "",
+    kr_fragment: str = "",
 ) -> str:
     catalogue = "\n".join(
         f"  {d.code}. {d.label.split(':', 1)[1].strip()}" for d in defects
     )
+    # УНИВЕРСАЛЬНОЕ правило: ЛЮБОЕ пустое поле показываем модели явно как «отсутствует», а
+    # не прячем. Это касается ВСЕХ полей контекста (не только анамнеза): для оценки
+    # обоснованности важно, что поле НЕ заполнено, а не просто «нет в промпте».
     context_block = "\n".join(
-        f"{FIELD_TITLE.get(key, key)}: {value}" for key, value in context.items() if value
+        f"{FIELD_TITLE.get(key, key)}: {_or_absent(value)}"
+        for key, value in context.items()
     )
     guidance = CRITERION_GUIDANCE.get(criterion_id, "")
+
+    # ВАЖНО: код МКБ-10 в промпт LLM СПЕЦИАЛЬНО не выносится в проверяемый раздел.
+    # Корректность кодировки (D03) и форма/течение (D04) — ДЕТЕРМИНИРОВАННЫЕ правила
+    # (`diagnosis.py`, `cr_rules`), они и владеют полем `icd10`. Класть код в промпт,
+    # когда LLM эти коды не проверяет, — та самая непоследовательность (см.
+    # docs/defect_detection_audit.md). Код остаётся лишь в КОНТЕКСТЕ для судительных кодов.
+    section = section_text
+
     return (
         f"КРИТЕРИЙ: {criterion_label}\n"
         + (f"ЧТО РАЗДЕЛ ОБЯЗАН СОДЕРЖАТЬ: {guidance}\n" if guidance else "")
+        + (f"\nФРАГМЕНТ КЛИНИЧЕСКИХ РЕКОМЕНДАЦИЙ (основание для оценки, не проверяется):\n{kr_fragment}\n"
+           if kr_fragment.strip() else "")
         + "\n"
-        f"ПРОВЕРЯЕМЫЙ РАЗДЕЛ:\n{section_text}\n\n"
+        f"ПРОВЕРЯЕМЫЙ РАЗДЕЛ:\n{section}\n\n"
         + (f"КОНТЕКСТ ПРОТОКОЛА (для оценки обоснованности, не проверяется):\n{context_block}\n\n"
            if context_block else "")
         + f"ЗАКРЫТЫЙ СПИСОК ВОЗМОЖНЫХ НАРУШЕНИЙ:\n{catalogue}\n\n"
@@ -262,6 +299,13 @@ class LlmHeavyEngine:
     #: держится на уверенности модели, а её у нас пока нет. Оставлено точкой роста.
     is_absent: AbsenceGate = _blank
     max_criteria: int | None = None
+    #: Коды, которые НЕ отдаём модели: их надёжно (и точнее) ловят детерминированные
+    #: детекторы лёгкого уровня (кодировка МКБ, форма/течение диагноза, сокращения…).
+    #: Модель на них ошибается и дублирует правило — композит передаёт сюда этот набор.
+    exclude_codes: frozenset[str] = frozenset()
+    #: Ретривер для заземления КАЖДОГО критерия фрагментом КР. Инжектится композитом
+    #: (чтобы не тянуть зависимость heavy→rag на уровне модуля). None — без заземления.
+    retriever: Any = None
 
     def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
         """Один протокол с поднятием сервера на время вызова.
@@ -275,9 +319,33 @@ class LlmHeavyEngine:
         with llm_client.session(model=self.model) as client:
             return self.analyze_with_client(protocol, dictionary, client)
 
+    def _ground(self, criterion_id: str, values: Mapping[str, Any]) -> str:
+        """Фрагмент КР для заземления критерия. Пусто, если ретривера нет или он упал."""
+        if self.retriever is None:
+            return ""
+        query = CRITERION_QUERY.get(criterion_id)
+        if not query:
+            return ""
+        age = str(values.get("age") or "").lower()
+        import re as _re
+
+        m = _re.search(r"\d+", age)
+        population = "children" if (m and int(m.group()) < 18) or "мес" in age else "adults"
+        try:
+            hits = self.retriever.retrieve(query, doc_type="кр", population=population, k=2)
+        except Exception:
+            logger.warning("heavy: заземление критерия %s не удалось", criterion_id, exc_info=True)
+            return ""
+        return "\n---\n".join(h.chunk.text for h in hits)
+
     def analyze_with_client(
-        self, protocol: ProtocolDoc, dictionary: Dictionary, client: Any
+        self, protocol: ProtocolDoc, dictionary: Dictionary, client: Any,
+        retriever: Any = None,
     ) -> list[Defect]:
+        # Ретривер приходит от композита на КАЖДЫЙ запрос (он завязан на клиента сессии),
+        # поэтому глобальное состояние не трогаем — переопределяем на время вызова.
+        if retriever is not None:
+            self = replace(self, retriever=retriever)
         values: Mapping[str, Any] = protocol.values or {}
         by_criterion: dict[str, list[DefectDef]] = {}
         for definition in dictionary.defects:
@@ -285,6 +353,9 @@ class LlmHeavyEngine:
 
         known = {d.code: d for d in dictionary.defects}
         found: list[Defect] = []
+        #: Один код — одна находка (эталон трактует дефекты как МНОЖЕСТВО). Модель иногда
+        #: возвращает один код дважды с разными обоснованиями — второе отбрасываем.
+        seen_codes: set[str] = set()
 
         criteria = list(dictionary.criteria)
         if self.max_criteria:
@@ -293,6 +364,9 @@ class LlmHeavyEngine:
         for criterion in criteria:
             field = CRITERION_FIELD.get(criterion.id)
             catalogue = by_criterion.get(criterion.id) or []
+            # Отдаём модели только те формулировки, которых НЕ закрывает детерминированный
+            # детектор: остальное правило ловит точнее, а модель на нём галлюцинирует.
+            catalogue = [d for d in catalogue if d.code not in self.exclude_codes]
             if not field or not catalogue:
                 continue
             raw = values.get(field)
@@ -308,7 +382,11 @@ class LlmHeavyEngine:
                 key: str(values.get(key) or "")
                 for key in CONTEXT_FIELDS.get(criterion.id, ())
             }
-            prompt = _prompt(criterion.label, text, context, catalogue, criterion.id)
+            kr_fragment = self._ground(criterion.id, values)
+            prompt = _prompt(
+                criterion.label, text, context, catalogue, criterion.id,
+                kr_fragment=kr_fragment,
+            )
             codes = [d.code for d in catalogue]
 
             try:
@@ -345,6 +423,9 @@ class LlmHeavyEngine:
                         code, definition.criterion_id, criterion.id,
                     )
                     continue
+                if code in seen_codes:
+                    continue  # тот же код второй раз — дубликат, не второй дефект
+                seen_codes.add(code)
                 found.append(
                     _defect(definition, item, text, field, protocol)
                 )
@@ -386,4 +467,246 @@ def _defect(
     )
 
 
-__all__ = ["CONTEXT_FIELDS", "CRITERION_FIELD", "LlmHeavyEngine", "SYSTEM", "TIER"]
+#: Коды, надёжно закрытые ДЕТЕРМИНИРОВАННЫМИ детекторами лёгкого уровня (light-plus).
+#: Модели их не отдаём: правило точнее, а генеративный выбор дублирует и галлюцинирует.
+#: Отдельно от completeness-кодов — те принадлежат `CompletenessLlmCheck`, тоже LLM.
+LIGHT_DETERMINISTIC_CODES: frozenset[str] = frozenset({
+    "D03", "D04", "D05", "D06",                              # диагноз / кодировка / форма
+    "D39", "D50", "D61",                                     # сокращения
+    "D09", "D11", "D34", "D41", "D48", "D53", "D58",         # пустые разделы (presence)
+    "D14", "D15", "D24", "D29", "D31", "DS01", "DS02",       # медикаменты
+    "D52", "D54", "D57",                                     # перечень стандарта (модуль 1)
+})
+
+
+@dataclass
+class LlmHeavyPlusEngine:
+    """Тяжёлый уровень БЕЗ RAG: генеративный выбор из словаря + LLM-сверка полноты.
+
+    Это RAG-free тяжёлый движок MVP. RAG (`rag-heavy`) допиливается на отдельной ветке и
+    сюда не входит — ни ретривера, ни заземления, ни модулей `grls_rag`/`clinical_rag`.
+
+    Состав:
+      * `CompletenessLlmCheck` — семантическая полнота (D36/D42/D46/D60), extract-then-rule,
+        выигравшая на независимых бенчмарках. ВЛАДЕЕТ своими кодами.
+      * `LlmHeavyEngine` — выбор остальных дефектов критерия из закрытого словаря; из его
+        вокабуляра исключены и детерминированные light-коды, и completeness-коды выше,
+        чтобы не было двух чипов на один дефект.
+
+    Одна `llm.session` на протокол: сервер и модель поднимаются один раз. Эмбеддер не
+    нужен (RAG нет) — сессия грузит только генеративную модель.
+    """
+
+    name: str = "llm-heavy-plus"
+    version: str = "1.0.0"
+    tier: TierId = TIER
+    model: str | None = None
+
+    def __post_init__(self) -> None:
+        from protocol_quality.heavy.completeness_llm import (
+            OWNED_CODES,
+            CompletenessLlmCheck,
+        )
+
+        self._completeness = CompletenessLlmCheck(is_absent=_presence_gate)
+        self._llm = LlmHeavyEngine(
+            model=self.model,
+            is_absent=_presence_gate,
+            exclude_codes=LIGHT_DETERMINISTIC_CODES | OWNED_CODES,
+        )
+
+    def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
+        from protocol_quality.heavy import llm_client
+
+        with llm_client.session(model=self.model) as client:
+            return self.analyze_with_client(protocol, dictionary, client)
+
+    def analyze_with_client(
+        self, protocol: ProtocolDoc, dictionary: Dictionary, client: Any
+    ) -> list[Defect]:
+        completeness = self._completeness.analyze_with_client(protocol, dictionary, client)
+        owned = {d.code for d in completeness}
+        # Ретривер не передаём — заземления/RAG нет. exclude_codes уже гарантирует, что
+        # generic-проход не тронет completeness-коды, но подстрахуемся и здесь.
+        generic = [
+            d
+            for d in self._llm.analyze_with_client(protocol, dictionary, client)
+            if d.code not in owned
+        ]
+        return [*completeness, *generic]
+
+
+def _presence_gate(criterion: str, text: str) -> bool:
+    """Единый шлюз пустоты — тот же `presence`, что у лёгкого уровня. Один владелец."""
+    from protocol_quality.light import presence
+
+    return presence.detect_absence(criterion, text).absent
+
+
+# --- Рулбук-движок: NL-критерии в промпте вместо хардкод-правил ----------------
+
+def _schema_conf(codes: Sequence[str]) -> dict[str, Any]:
+    """Как `_schema`, но с обязательным полем `уверенность` — порог отсечки в коде."""
+    return {
+        "type": "object",
+        "properties": {
+            "нарушения": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "код": {"type": "string", "enum": list(codes)},
+                        "цитата": {
+                            "type": "string",
+                            "description": "дословный фрагмент раздела; пустая строка, если нарушение в ОТСУТСТВИИ сведений",
+                        },
+                        "обоснование": {
+                            "type": "string",
+                            "description": "КОРОТКО, до 15 слов: в чём НЕДОСТАТОК",
+                        },
+                        "уверенность": {
+                            "type": "number",
+                            "description": "0..1 — насколько уверенно нарушение есть",
+                        },
+                    },
+                    "required": ["код", "цитата", "обоснование", "уверенность"],
+                },
+            }
+        },
+        "required": ["нарушения"],
+    }
+
+
+def _rulebook_prompt(
+    criterion_label: str,
+    section_text: str,
+    context: Mapping[str, str],
+    entries: Sequence[RuleEntry],
+    criterion_id: str = "",
+) -> str:
+    """Промпт критерия: закрытый список кодов, У КАЖДОГО — свой NL-критерий решения."""
+    lines = []
+    for entry in entries:
+        suffix = (
+            "  [СУЖДЕНИЕ — код ставить как ПОДОЗРЕНИЕ только при явных основаниях]"
+            if entry.judgment else ""
+        )
+        lines.append(f"  {entry.code}. {entry.nl}{suffix}")
+    catalogue = "\n".join(lines)
+    context_block = "\n".join(
+        f"{FIELD_TITLE.get(key, key)}: {_or_absent(value)}"
+        for key, value in context.items()
+    )
+    return (
+        f"КРИТЕРИЙ: {criterion_label}\n\n"
+        f"ПРОВЕРЯЕМЫЙ РАЗДЕЛ:\n{section_text}\n\n"
+        + (
+            f"КОНТЕКСТ ПРОТОКОЛА (для оценки обоснованности, не проверяется):\n{context_block}\n\n"
+            if context_block else ""
+        )
+        + f"ЗАКРЫТЫЙ СПИСОК ВОЗМОЖНЫХ НАРУШЕНИЙ (код — когда ставить):\n{catalogue}\n\n"
+        + "ЗАДАЧА: верни коды тех нарушений, которые В ЭТОМ РАЗДЕЛЕ ДЕЙСТВИТЕЛЬНО ЕСТЬ, "
+        "с дословной цитатой, кратким обоснованием НЕДОСТАТКА и уверенностью 0..1. "
+        "Нарушений нет — верни пустой список, это нормальный ответ. Обоснование пиши как "
+        "утверждение о недостатке («доза не указана»), а не о наличии сведений. Для пунктов "
+        "с пометкой [СУЖДЕНИЕ] ставь код только при явных основаниях: ложное обвинение "
+        "дороже пропуска."
+    )
+
+
+@dataclass
+class LlmHeavyRulebookEngine:
+    """Тяжёлый уровень на NL-рулбуке. Реализует `QualityEngine`.
+
+    Детекция всех несводимых к переносимому правилу дефектов управляется рулбуком
+    (`protocol_quality.heavy.rulebook`), инжектируемым в промпт критерия. Хардкод-правил
+    под синтетику здесь нет. Порог уверенности — в коде (тюнится без повторного прогона);
+    судительные коды берут повышенный порог.
+    """
+
+    name: str = "llm-heavy-rulebook"
+    version: str = "1.0.0"
+    tier: TierId = TIER
+    model: str | None = None
+    conf_threshold: float = 0.5
+    judgment_threshold: float = 0.7
+
+    def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
+        from protocol_quality.heavy import llm_client
+
+        with llm_client.session(model=self.model) as client:
+            return self.analyze_with_client(protocol, dictionary, client)
+
+    def analyze_with_client(
+        self, protocol: ProtocolDoc, dictionary: Dictionary, client: Any
+    ) -> list[Defect]:
+        values: Mapping[str, Any] = protocol.values or {}
+        known = {d.code: d for d in dictionary.defects}
+        found: list[Defect] = []
+        seen_codes: set[str] = set()
+
+        for criterion in dictionary.criteria:
+            entries = RULEBOOK.get(criterion.id, ())
+            field = CRITERION_FIELD.get(criterion.id)
+            if not entries or not field:
+                continue
+            raw = values.get(field)
+            text = raw if isinstance(raw, str) else ""
+            # Пустой раздел — ровно один presence-дефект лёгкого уровня. LLM не зовём.
+            if _presence_gate(criterion.id, text):
+                continue
+
+            by_code_entry = {e.code: e for e in entries}
+            context = {
+                key: str(values.get(key) or "")
+                for key in CONTEXT_FIELDS.get(criterion.id, ())
+            }
+            prompt = _rulebook_prompt(criterion.label, text, context, entries, criterion.id)
+            codes = [e.code for e in entries]
+
+            try:
+                answer, _ms = client.json(
+                    prompt, _schema_conf(codes), system=SYSTEM, max_tokens=1600
+                )
+            except Exception:
+                logger.exception(
+                    "rulebook: критерий %s протокола %s не проверен",
+                    criterion.id, protocol.id,
+                )
+                continue
+
+            for item in answer.get("нарушения") or []:
+                code = str(item.get("код", "")).strip()
+                definition = known.get(code)
+                entry = by_code_entry.get(code)
+                # Закрытость словаря И принадлежность коду ИМЕННО этого критерия.
+                if definition is None or entry is None:
+                    logger.warning("rulebook: код вне критерия/словаря: %r", code)
+                    continue
+                try:
+                    confidence = float(item.get("уверенность"))
+                except (TypeError, ValueError):
+                    confidence = 0.0
+                threshold = self.judgment_threshold if entry.judgment else self.conf_threshold
+                if confidence < threshold:
+                    continue
+                if _reads_as_no_violation(str(item.get("обоснование", ""))):
+                    continue
+                if code in seen_codes:
+                    continue
+                seen_codes.add(code)
+                found.append(_defect(definition, item, text, field, protocol))
+
+        return found
+
+
+__all__ = [
+    "CONTEXT_FIELDS",
+    "CRITERION_FIELD",
+    "LIGHT_DETERMINISTIC_CODES",
+    "LlmHeavyEngine",
+    "LlmHeavyPlusEngine",
+    "LlmHeavyRulebookEngine",
+    "SYSTEM",
+    "TIER",
+]

@@ -39,6 +39,7 @@ from typing import Any, Callable, Mapping
 
 from protocol_quality.anchors import make_anchor
 from protocol_quality.contracts import Anchor, Defect, Dictionary, ProtocolDoc, TierId
+from protocol_quality.light import abbreviations
 
 TIER: TierId = "light"
 
@@ -111,4 +112,71 @@ class CrRulesCheck:
         )
 
 
-__all__ = ["CrRulesCheck"]
+#: Раздел → код дефекта «Сокращения в разделе …». master-детектор abbreviations владеет
+#: Жалобами (D61) и Осмотром (D39); здесь добавлены Лаборатория (D50) и Диагноз (D05) —
+#: короткие/структурные тексты, где усечения («иссл.», «Хр.») однозначны (на аугментации
+#: D05 даёт P/R = 1.0, D50 — P0.79).
+#:
+#: НАМЕРЕННО не трогаем:
+#:  * Инструментальные (D55) — плотный список СТАНДАРТНЫХ аббревиатур (ЭКГ, УЗИ, МСКТ, ЭГДС),
+#:    поиск «сокращений» даёт лавину ложных (P≈0.13);
+#:  * Анамнез (D45) — это ПРОЗА, и точки конца предложений («…месяца.») ловятся как усечения
+#:    (P≈0.18). Тот же барьер, из-за которого master исключил анамнез.
+#: §10: пропуск дешевле ложного обвинения.
+_ABBREV_SECTION = {"lab": "D50", "main_diagnosis": "D05"}
+
+#: Только ОДНОЗНАЧНО теряющие информацию виды: усечение с точкой («иссл.») и слэш («б/х»).
+#: Инициализмы (ОБП, ЭКГ) исключены — в мед. тексте это законная стандартная запись.
+_ABBREV_KINDS = ("truncation", "slash")
+
+#: Легитимные краткие имена маркеров/аналитов — НЕ сокращения-дефекты. «СА 19-9», «РЭА» и
+#: т.п. поисковик ошибочно принимает за усечения; это стандартные названия, не потеря флексии.
+_ABBREV_ALLOW = frozenset({
+    "са", "рэа", "афп", "пса", "нсе", "соэ", "хгч", "ттг", "са125", "са153", "са199",
+    "igg", "iga", "igm", "hbsag", "hcv", "hbv", "рн", "мно",
+})
+
+
+class SectionAbbrevCheck:
+    """Сокращения в «Лабораторных исследованиях» (D50). Интерфейс `Check`.
+
+    Переиспользует `light.abbreviations.detect_abbreviations` — ту же логику, что на
+    Жалобах/Осмотре, но для раздела, который master не покрывает. Считаются только усечения
+    и слэш-формы, а не стандартные инициализмы.
+    """
+
+    name = "section_abbreviations"
+
+    def __init__(self, is_absent: PresenceGate = _blank) -> None:
+        self._is_absent = is_absent
+
+    def run(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
+        values: Mapping[str, Any] = protocol.values or {}
+        defects: list[Defect] = []
+        for field, code in _ABBREV_SECTION.items():
+            text = _text(values, field)
+            if self._is_absent(field, text):
+                continue
+            spans = [
+                s for s in abbreviations.detect_abbreviations(field, text)
+                if s.kind in _ABBREV_KINDS
+                and s.token.lower().rstrip(".").replace(" ", "") not in _ABBREV_ALLOW
+            ]
+            if not spans:
+                continue
+            head = spans[0]
+            shown = ", ".join(f"«{s.token}»" for s in spans[:6])
+            defects.append(self._finding(
+                dictionary, code,
+                f"В разделе присутствуют сокращения: {shown}"
+                + (f" и ещё {len(spans) - 6}" if len(spans) > 6 else "") + ".",
+                anchor=Anchor(field_id=field, start=head.start, end=head.end,
+                              quote=text[head.start:head.end]),
+                discriminator=f"section_abbrev|{field}",
+            ))
+        return defects
+
+    _finding = CrRulesCheck._finding
+
+
+__all__ = ["CrRulesCheck", "SectionAbbrevCheck"]

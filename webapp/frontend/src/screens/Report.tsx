@@ -78,6 +78,9 @@ export interface ReportProps {
   saveStatus?: SaveStatus | string | undefined;
   /** True while either tier is in flight. */
   analyzing?: boolean | undefined;
+  /** Тумблер «реальное решение»: OFF — заглушки, ON — реальные движки (RAG + LLM). */
+  realEngines?: boolean | undefined;
+  onToggleRealEngines?: ((on: boolean) => void) | undefined;
   onChange: (next: Values) => void;
   /** Field blur runs the heavy tier. */
   onFieldBlur?: (() => void) | undefined;
@@ -99,6 +102,8 @@ export function Report({
   report,
   saveStatus = 'idle',
   analyzing = false,
+  realEngines = false,
+  onToggleRealEngines,
   onChange,
   onFieldBlur,
   onRunHeavy,
@@ -191,6 +196,22 @@ export function Report({
           )}
 
           <ScoreChip score={report?.score ?? null} size="lg" stale={scoreIsStale} />
+
+          <label
+            className="report__real-toggle"
+            title={
+              realEngines
+                ? 'Реальное решение: правила + RAG + LLM. «Проверить» может занять ~1 минуту.'
+                : 'Заглушка (быстро). Включите, чтобы работали реальные детекторы (RAG + LLM).'
+            }
+          >
+            <input
+              type="checkbox"
+              checked={realEngines}
+              onChange={(e) => onToggleRealEngines?.(e.target.checked)}
+            />
+            <span>Реальное решение{realEngines ? '' : ' (выкл.)'}</span>
+          </label>
 
           <button
             type="button"

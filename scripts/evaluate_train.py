@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from protocol_quality.contracts import ProtocolDoc  # noqa: E402
 from protocol_quality.dictionary import load_dictionary  # noqa: E402
+from protocol_quality import registry  # noqa: E402
 from protocol_quality.light.engine import StubLightEngine  # noqa: E402
 from protocol_quality.scoring import resolve_band, score_criteria  # noqa: E402
 
@@ -47,7 +48,7 @@ def cell(value: object) -> str:
     return "" if value is None else str(value).strip()
 
 
-def rows() -> Iterator[dict[str, str]]:
+def rows(split: str = "train") -> Iterator[dict[str, str]]:
     from openpyxl import load_workbook
 
     sheet = load_workbook(DATASET, data_only=True, read_only=True)["Датасет"]
@@ -55,7 +56,7 @@ def rows() -> Iterator[dict[str, str]]:
     header = [cell(c) for c in next(grid)]
     for raw in grid:
         record = {header[i]: cell(v) for i, v in enumerate(raw) if i < len(header)}
-        if record.get("split") == "train":
+        if record.get("split") == split:
             yield record
 
 
@@ -93,6 +94,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=0, help="взять первые N протоколов")
     parser.add_argument("--per-detector", action="store_true", help="разбивка по детекторам")
+    parser.add_argument("--split", default="train", help="какой сплит мерить: train | test | reference")
     args = parser.parse_args()
 
     if not DATASET.exists():
@@ -108,9 +110,12 @@ def main() -> int:
     # По КОДУ, а не по формулировке: движок выдаёт `Defect.code`, а сравнивать с эталоном
     # надо каноническую строку словаря. Ключ и то, чем ищут, обязаны совпадать.
     by_code = {d.code: d for d in dictionary.defects}
-    engine = StubLightEngine()
+    # Движок берётся из реестра по BEGOOD_LIGHT_ENGINE, а не хардкодится, чтобы можно
+    # было мерить композиты (light-plus = master + модули 1-2) той же командой.
+    engine = registry.resolve_engine("light")
+    _ = StubLightEngine  # оставлено для явности базовой линии
 
-    records = list(rows())
+    records = list(rows(args.split))
     if args.limit:
         records = records[: args.limit]
 

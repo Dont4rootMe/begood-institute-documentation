@@ -33,7 +33,7 @@ from protocol_quality.light import presence
 from protocol_quality.light.checks import CHECK_REGISTRY
 from protocol_quality.light.engine import StubLightEngine
 from protocol_quality.rag.clinical_rag import ClinicalRagEngine
-from protocol_quality.rag.cr_rules import CrRulesCheck
+from protocol_quality.rag.cr_rules import CrRulesCheck, SectionAbbrevCheck
 from protocol_quality.rag.grls_rag import GrlsRagEngine
 from protocol_quality.rag.standard_rules import StandardRulesCheck
 
@@ -41,6 +41,19 @@ from protocol_quality.rag.standard_rules import StandardRulesCheck
 def _gate(criterion: str, text: str) -> bool:
     """Единый шлюз пустоты — тот же `presence`, что у master. Один владелец решения."""
     return presence.detect_absence(criterion, text).absent
+
+
+#: Коды, которые НАДЁЖНО ловят детерминированные детекторы light-plus — их НЕ отдаём
+#: LLM: правило точнее, а модель на них дублирует и галлюцинирует (напр. заявляет
+#: «не указан тип течения» на «хроническом… в стадии ремиссии»). Структура/кодировка
+#: диагноза, сокращения, пустые разделы, перечень стандарта, опасные пары.
+_DETERMINISTIC_CODES: frozenset[str] = frozenset({
+    "D03", "D04", "D05", "D06",                              # diagnosis / cr_rules
+    "D39", "D50", "D61",                                     # abbreviations
+    "D09", "D11", "D34", "D41", "D48", "D53", "D58",         # presence (пустые разделы)
+    "D52", "D54", "D57",                                     # standard_rules
+    "D13", "D16", "D18",                                     # grls / эрадикация / педиатрия
+})
 
 
 class LightPlusEngine(StubLightEngine):
@@ -56,8 +69,46 @@ class LightPlusEngine(StubLightEngine):
             + (
                 StandardRulesCheck(is_absent=_gate),
                 CrRulesCheck(is_absent=_gate),
+                SectionAbbrevCheck(is_absent=_gate),
             )
         )
+
+
+#: Коды, которыми ВЛАДЕЕТ light-core (переносимые детерминированные правила). Из вокабуляра
+#: рулбука тяжёлого тира они исключаются, чтобы не было двух чипов на один дефект. D18 сюда
+#: НЕ входит намеренно: детский возраст ловит правило, взрослое противопоказание — рулбук,
+#: а дедуп по коду сливает совпадение.
+LIGHT_CORE_CODES: frozenset[str] = frozenset({
+    "D09", "D11", "D34", "D41", "D48", "D53", "D58",  # presence (пустые разделы)
+    "D39", "D61", "D05", "D50",                        # сокращения (лексика)
+    "D03", "D06",                                      # диагноз: МКБ-мап + под-вопросом
+})
+
+
+class LightCoreEngine(StubLightEngine):
+    """Только переносимые детерминированные проверки: presence + сокращения + МКБ/под-вопросом
+    + детский возраст. Всё «намайненное» на синтетику (наборы блоков лекарств, combo «не
+    обоснован», онкомаркер-триггер, точные шаблоны) ушло в rulebook тяжёлого тира."""
+
+    name = "light-core"
+    version = "1.0.0"
+    tier: TierId = "light"
+
+    def __init__(self) -> None:
+        from protocol_quality.light.age_contra import AgeContraindicationCheck
+        from protocol_quality.light.checks import (
+            AbbreviationsCheck,
+            DiagnosisCheck,
+            PresenceCheck,
+        )
+
+        super().__init__(checks=(
+            PresenceCheck(),
+            AbbreviationsCheck(),
+            DiagnosisCheck(),
+            SectionAbbrevCheck(is_absent=_gate),
+            AgeContraindicationCheck(),
+        ))
 
 
 class RagHeavyEngine:
@@ -71,7 +122,22 @@ class RagHeavyEngine:
         self.model = model
         self._grls = GrlsRagEngine(is_absent=_gate)
         self._clinical = ClinicalRagEngine(is_absent=_gate, model=model)
-        self._llm = LlmHeavyEngine(model=model, is_absent=_gate)
+        self._llm = LlmHeavyEngine(
+            model=model, is_absent=_gate, exclude_codes=_DETERMINISTIC_CODES
+        )
+        self._index: Any = None
+
+    def _retriever(self, client: Any) -> Any:
+        """Общий ретривер на запрос: индекс кешируется, клиент сессии — для эмбеддинга."""
+        try:
+            from protocol_quality.rag import index as index_mod
+            from protocol_quality.rag.retrieve import Retriever
+
+            if self._index is None:
+                self._index = index_mod.load()
+            return Retriever(self._index, client=client)
+        except Exception:
+            return None
 
     def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
         from protocol_quality.heavy import llm_client
@@ -88,12 +154,13 @@ class RagHeavyEngine:
         clinical = self._clinical.analyze_with_client(protocol, dictionary, client)
         grls = self._grls.analyze(protocol, dictionary)  # sparse-only, клиент не нужен
         owned = {d.code for d in clinical} | {d.code for d in grls}
+        retriever = self._retriever(client)  # заземление КАЖДОГО критерия фрагментом КР
         llm = [
             d
-            for d in self._llm.analyze_with_client(protocol, dictionary, client)
+            for d in self._llm.analyze_with_client(protocol, dictionary, client, retriever)
             if d.code not in owned
         ]
         return [*clinical, *grls, *llm]
 
 
-__all__ = ["LightPlusEngine", "RagHeavyEngine"]
+__all__ = ["LIGHT_CORE_CODES", "LightCoreEngine", "LightPlusEngine", "RagHeavyEngine"]

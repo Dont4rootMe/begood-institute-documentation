@@ -43,9 +43,13 @@ from protocol_quality.contracts import (
     TierInfo,
 )
 from protocol_quality.heavy.engine import StubHeavyEngine
-from protocol_quality.heavy.llm_engine import LlmHeavyEngine
+from protocol_quality.heavy.llm_engine import (
+    LlmHeavyEngine,
+    LlmHeavyPlusEngine,
+    LlmHeavyRulebookEngine,
+)
 from protocol_quality.light.engine import StubLightEngine
-from protocol_quality.rag.engines import LightPlusEngine, RagHeavyEngine
+from protocol_quality.rag.engines import LightCoreEngine, LightPlusEngine, RagHeavyEngine
 
 logger = logging.getLogger(__name__)
 
@@ -62,13 +66,20 @@ DEFAULT_HEAVY_ENGINE = "stub-heavy"
 #: `light-plus` и `rag-heavy` — композиты RAG-плана (master + модули 1–4). Они ДОБАВЛЕНЫ,
 #: а базовые `stub-light`/`llm-heavy` оставлены как есть: базовая линия замера не должна
 #: сдвигаться от подключения новых детекторов. Выбор — через `BEGOOD_*_ENGINE`.
+#:
+#: `llm-heavy-plus` — тяжёлый тир MVP БЕЗ RAG: generic-выбор из словаря + LLM-сверка
+#: полноты (`CompletenessLlmCheck`). RAG (`rag-heavy`) допиливается на отдельной ветке и
+#: в продуктовый heavy сейчас не входит.
 ENGINE_REGISTRY: dict[str, QualityEngine] = {
     engine.name: engine
     for engine in (
         StubLightEngine(),
         StubHeavyEngine(),
         LlmHeavyEngine(),
+        LlmHeavyPlusEngine(),
+        LlmHeavyRulebookEngine(),
         LightPlusEngine(),
+        LightCoreEngine(),
         RagHeavyEngine(),
     )
 }
@@ -94,7 +105,7 @@ def engine_name(tier: TierId) -> str:
     return light_engine_name() if tier == "light" else heavy_engine_name()
 
 
-def resolve_engine(tier: TierId) -> QualityEngine:
+def resolve_engine(tier: TierId, override: str | None = None) -> QualityEngine:
     """The engine instance configured for `tier`.
 
     A bare family name is accepted as shorthand for its per-tier member, so
@@ -102,11 +113,15 @@ def resolve_engine(tier: TierId) -> QualityEngine:
     `stub-heavy` respectively. That keeps a deployment from having to name the same
     family twice with two different suffixes just to say "use the stubs".
 
+    `override` selects an engine for THIS call only (e.g. the site's «реальное решение»
+    toggle), bypassing the env default without mutating global state — a per-request
+    choice must not leak into concurrent requests.
+
     Raises `EngineNotFound` for an unknown name or a tier mismatch — running a light
     engine in the heavy slot would silently make the expensive tier report nothing new,
     which is far worse than refusing.
     """
-    configured = engine_name(tier)
+    configured = override or engine_name(tier)
 
     engine = ENGINE_REGISTRY.get(configured) or ENGINE_REGISTRY.get(f"{configured}-{tier}")
     if engine is None:
@@ -187,7 +202,10 @@ def conform_defects(
 
 
 def run_tier(
-    tier: TierId, protocol: ProtocolDoc, dictionary: Dictionary
+    tier: TierId,
+    protocol: ProtocolDoc,
+    dictionary: Dictionary,
+    engine_override: str | None = None,
 ) -> tuple[list[Defect], TierInfo]:
     """Run one tier over `protocol` and describe what happened.
 
@@ -195,15 +213,18 @@ def run_tier(
     crashing engine comes back as `TierInfo(status="error", error=...)` with no defects,
     so the caller can still assemble a report from whatever the other tier produced.
 
+    `engine_override` picks the engine for this call only (per-request «real vs stub»
+    toggle), without touching the env default or other requests.
+
     The returned `status` is always "fresh" on success — the engine has just run against
     exactly these values. Deciding that a CARRIED-OVER tier has gone stale is the
     caller's job, because only the caller knows what the protocol looks like now.
     """
     current_hash = content_hash(protocol.values or {})
-    configured = engine_name(tier)
+    configured = engine_override or engine_name(tier)
 
     try:
-        engine = resolve_engine(tier)
+        engine = resolve_engine(tier, override=engine_override)
     except Exception as exc:
         logger.error("cannot resolve %s engine: %s", tier, exc)
         return [], TierInfo(

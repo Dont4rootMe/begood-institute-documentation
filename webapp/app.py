@@ -286,20 +286,31 @@ def _stored_tier(report: AnalysisReport | None, tier: TierId) -> TierInfo | None
     return report.light if tier == "light" else report.heavy
 
 
+#: Тумблер «реальное решение» → какие движки поднимать. False = заглушки (дефолт env),
+#: True = реальные движки. Тяжёлый тир MVP — `llm-heavy-plus` (generic-выбор из словаря
+#: + LLM-сверка полноты), БЕЗ RAG: RAG допиливается на отдельной ветке.
+_REAL_ENGINE: dict[TierId, str] = {"light": "light-plus", "heavy": "llm-heavy-plus"}
+
+
 def _run_tier(
-    tier: TierId, doc: ProtocolDoc, dictionary: Dictionary, current_hash: str
+    tier: TierId,
+    doc: ProtocolDoc,
+    dictionary: Dictionary,
+    current_hash: str,
+    real_engines: bool = False,
 ) -> tuple[TierInfo, list[Defect]]:
     """Run one tier, converting a crash into an `error` tier rather than a failed request.
 
     A heavy tier that times out must not cost the user the light tier's findings, so the
     failure is recorded as provenance on that tier alone and the report is still built.
     """
+    override = _REAL_ENGINE[tier] if real_engines else None
     try:
-        defects, info = registry.run_tier(tier, doc, dictionary)
+        defects, info = registry.run_tier(tier, doc, dictionary, engine_override=override)
     except Exception as exc:
         logger.exception("tier %s failed", tier)
         info = TierInfo(
-            engine=_engine_name(tier),
+            engine=override or _engine_name(tier),
             generated_at=now_iso(),
             content_hash=current_hash,
             status="error",
@@ -329,6 +340,7 @@ def _analyze(
     tiers: Sequence[TierId],
     protocol_id: str | None,
     dictionary: Dictionary,
+    real_engines: bool = False,
 ) -> AnalysisReport:
     """Run the requested tiers, score the union of their defects, assemble the report.
 
@@ -353,7 +365,7 @@ def _analyze(
     defects: list[Defect] = []
     for tier in _TIER_ORDER:
         if tier in requested:
-            info, tier_defects = _run_tier(tier, doc, dictionary, current_hash)
+            info, tier_defects = _run_tier(tier, doc, dictionary, current_hash, real_engines)
             infos[tier] = info
             defects.extend(tier_defects)
         elif tier in carried:
@@ -540,7 +552,8 @@ async def analyze(request: Request, body: AnalyzeRequest, store: StoreDep) -> An
     if body.protocol_id:
         _require_protocol(store, body.protocol_id)
     report = await run_in_threadpool(
-        _analyze, store, body.values, body.tiers, body.protocol_id, _dictionary(request)
+        _analyze, store, body.values, body.tiers, body.protocol_id, _dictionary(request),
+        body.real_engines,
     )
     return AnalyzeResponse(report=ReportModel.model_validate(report.to_dict()))
 

@@ -228,6 +228,7 @@ export function analyze(
     values: Record<string, FormFieldValue>;
     tiers: TierId[];
     protocolId?: string | undefined;
+    realEngines?: boolean;
   },
   signal?: AbortSignal,
 ): Promise<AnalyzeResponse> {
@@ -235,6 +236,7 @@ export function analyze(
     values: params.values,
     tiers: params.tiers,
     ...(params.protocolId !== undefined ? { protocol_id: params.protocolId } : {}),
+    ...(params.realEngines ? { real_engines: true } : {}),
   };
   return request<AnalyzeResponse>('/analyze', { method: 'POST', body, signal });
 }

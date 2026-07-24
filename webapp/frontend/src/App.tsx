@@ -164,8 +164,19 @@ export default function App() {
     onError: (err) => reportError(err, 'Не удалось сохранить протокол.'),
   });
 
+  // Тумблер «реальное решение»: OFF (по умолчанию) — заглушки, как сейчас; ON — реальные
+  // движки (light-plus + rag-heavy). Живёт в localStorage, чтобы переживать перезагрузку.
+  const [realEngines, setRealEngines] = useState<boolean>(
+    () => localStorage.getItem('begood.realEngines') === '1',
+  );
+  const toggleRealEngines = useCallback((on: boolean) => {
+    setRealEngines(on);
+    localStorage.setItem('begood.realEngines', on ? '1' : '0');
+  }, []);
+
   const analysis = useDebouncedAnalysis({
     protocolId,
+    realEngines,
     onReport: setReport,
     onError: (err) => reportError(err, 'Не удалось выполнить проверку.'),
   });
@@ -582,6 +593,8 @@ export default function App() {
         report={report}
         saveStatus={autosave.status}
         analyzing={analysis.running}
+        realEngines={realEngines}
+        onToggleRealEngines={toggleRealEngines}
         onChange={handleChange}
         onFieldBlur={handleRunHeavy}
         onRunHeavy={handleRunHeavy}

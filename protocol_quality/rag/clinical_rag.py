@@ -156,8 +156,11 @@ def _schema(categories: Sequence[str]) -> dict[str, Any]:
 
 def _prompt(target: Target, section_text: str, context: Mapping[str, str], kr: str) -> str:
     categories = ", ".join(target.categories())
+    # УНИВЕРСАЛЬНО: ЛЮБОЕ пустое поле контекста показываем явно «отсутствует» (не только
+    # анамнез) — для оценки обоснованности важно, что поле НЕ заполнено.
     context_block = "\n".join(
-        f"{FIELD_TITLE.get(k, k)}: {v}" for k, v in context.items() if v
+        f"{FIELD_TITLE.get(k, k)}: {v.strip() if v.strip() else 'отсутствует'}"
+        for k, v in context.items()
     )
     return (
         f"ФРАГМЕНТ КЛИНИЧЕСКИХ РЕКОМЕНДАЦИЙ (основание оценки):\n{kr}\n\n"

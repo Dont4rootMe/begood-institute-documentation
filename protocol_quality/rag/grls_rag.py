@@ -61,10 +61,50 @@ _DRUG_SUFFIXES = (
 #: «детский возраст до N лет» в «Противопоказаниях» — порог для D18.
 _AGE_LIMIT = re.compile(r"детск\w*\s+возраст\w*\s+до\s+(\d+)\s+лет")
 
-#: Термины, покрывающие профиль K29 в «Показаниях» — для проверки обоснованности (D17).
-_GASTRO_INDICATION = ("гастрит", "дуоденит", "язв", "рефлюкс", "гэрб", "эзофагит",
-                      "диспепси", "helicobacter", "хеликобактер", "эрадикац",
-                      "кислотозавис", "желудка")
+# --- D13: клинически известные опасные комбинации (не зависят от корпуса ГРЛС) -----
+# Правило пар РОБАСТНОЕ: пары взяты из клинической фармакологии, а не из синтетики. Оно
+# ловит и синтетический паттерн (домперидон+итоприд — два прокинетика с риском QT), и
+# реальные опасные сочетания (НПВП+антикоагулянт и т.п.), которых в корпусе из 2 инструкций
+# нет. Детект по СТЕМам в свободном тексте: `meds_vocab` не знает домперидон/итоприд.
+
+#: Группа препаратов → стемы МНН и брендов (нижний регистр, подстрока).
+_DRUG_GROUPS: dict[str, tuple[str, ...]] = {
+    "домперидон": ("домперидон", "мотилиум", "мотилак"),
+    "итоприд": ("итоприд", "ганатон", "итомед"),
+    "метоклопрамид": ("метоклопрамид", "церукал", "реглан"),
+    "макролид": ("кларитромицин", "клацид", "эритромицин", "азитромицин", "сумамед"),
+    "нпвп": ("ибупрофен", "нурофен", "диклофенак", "вольтарен", "кеторолак", "кетанов",
+             "кеторол", "напроксен", "нимесулид", "найз", "нимесил", "мелоксикам",
+             "мовалис", "индометацин", "ацетилсалицил", "аспирин", "кардиомагнил"),
+    "антикоагулянт": ("варфарин", "ривароксабан", "ксарелто", "дабигатран", "прадакса",
+                      "апиксабан", "эликвис"),
+    "гкс": ("преднизолон", "метилпреднизолон", "метипред", "дексаметазон",
+            "гидрокортизон", "бетаметазон"),
+    "статин": ("симвастатин", "аторвастатин", "аторис", "розувастатин", "крестор"),
+    "иапф": ("эналаприл", "лизиноприл", "периндоприл", "рамиприл", "каптоприл",
+             "престариум", "энап", "энам"),
+    "калийсберегающий": ("спиронолактон", "верошпирон", "эплеренон"),
+}
+
+#: Опасные пары (группа A, группа B, клиническое следствие). Порядок не важен.
+_DANGEROUS_PAIRS: tuple[tuple[str, str, str], ...] = (
+    ("домперидон", "итоприд",
+     "два прокинетика одновременно — риск удлинения интервала QT и аритмий"),
+    ("домперидон", "метоклопрамид",
+     "два противорвотных/прокинетика — риск экстрапирамидных нарушений и удлинения QT"),
+    ("домперидон", "макролид",
+     "домперидон с макролидом — риск удлинения интервала QT"),
+    ("нпвп", "антикоагулянт",
+     "высокий риск желудочно-кишечного кровотечения"),
+    ("нпвп", "гкс",
+     "высокий риск эрозивно-язвенного поражения ЖКТ и кровотечения"),
+    ("макролид", "статин",
+     "риск миопатии и рабдомиолиза"),
+    ("антикоагулянт", "макролид",
+     "усиление антикоагуляции, риск кровотечения"),
+    ("иапф", "калийсберегающий",
+     "риск гиперкалиемии"),
+)
 
 
 PresenceGate = Callable[[str, str], bool]
@@ -148,22 +188,52 @@ class GrlsRagEngine:
         meds = _text(values, MEDICATIONS)
         if self._is_absent(MEDICATIONS, meds):
             return []
+
+        # Клинические опасные пары — детерминированно, без корпуса и без сети.
+        defects: list[Defect] = self._clinical_interactions(values, meds, dictionary)
+
+        # Ретрив по инструкциям — только для препаратов, чьи инструкции есть в корпусе.
         retriever = self._ensure_retriever()
-        if retriever is None:
-            return []
+        if retriever is not None:
+            entries = meds_vocab.parse_prescriptions(meds)
+            prescribed = {e.key: e for e in entries if e.key}
+            corpus = self._drugs or set()
+            for drug in [k for k in prescribed if k in corpus]:
+                defects += self._interactions(retriever, values, meds, drug, prescribed, dictionary)
+                defects += self._contraindications(retriever, values, meds, drug, dictionary)
+                # D17 по «Показаниям» ОТКЛЮЧЁН: на расширенном корпусе он штампует ложные —
+                # антибиотик эрадикации (амоксициллин/кларитромицин) НЕ значится в показаниях
+                # «гастрит», и правило обвиняло законную схему (93 FP / 0 TP на аугментации).
+                # «Обоснованность терапии» (D12/D17) — клиническое суждение, оно за LLM-тиром.
+        return defects
 
-        entries = meds_vocab.parse_prescriptions(meds)
-        prescribed = {e.key: e for e in entries if e.key}
-        corpus = self._drugs or set()
-        present_corpus = [k for k in prescribed if k in corpus]
-        if not present_corpus:
-            return []  # ни одного препарата из корпуса — честный пропуск
+    # --- D13: клинические опасные пары -----------------------------------------
 
+    def _clinical_interactions(
+        self, values: Mapping[str, Any], meds: str, dictionary: Dictionary
+    ) -> list[Defect]:
+        low = meds.lower()
+        present = {
+            group: next((s for s in stems if s in low), None)
+            for group, stems in _DRUG_GROUPS.items()
+        }
+        present = {g: s for g, s in present.items() if s}
         defects: list[Defect] = []
-        for drug in present_corpus:
-            defects += self._interactions(retriever, values, meds, drug, prescribed, dictionary)
-            defects += self._contraindications(retriever, values, meds, drug, dictionary)
-            defects += self._indication(retriever, values, meds, drug, dictionary)
+        seen: set[frozenset[str]] = set()
+        for group_a, group_b, consequence in _DANGEROUS_PAIRS:
+            if group_a in present and group_b in present:
+                key = frozenset((group_a, group_b))
+                if key in seen:
+                    continue
+                seen.add(key)
+                stem_b = present[group_b]
+                defects.append(self._finding(
+                    dictionary, "D13",
+                    f"Потенциально опасная комбинация: {consequence}.",
+                    anchor=make_anchor(values, MEDICATIONS, _quote_at(meds, stem_b)),
+                    data={"groups": [group_a, group_b], "consequence": consequence},
+                    discriminator=f"clinical_pair|{group_a}|{group_b}",
+                ))
         return defects
 
     # --- D13: опасная комбинация ----------------------------------------------
@@ -234,36 +304,6 @@ class GrlsRagEngine:
                     discriminator=f"contra_age|{drug}|{age}",
                 ))
         return defects
-
-    # --- D17: часть препаратов необоснованно (по показаниям) ------------------
-
-    def _indication(
-        self, retriever: Any, values: Mapping[str, Any], meds: str, drug: str,
-        dictionary: Dictionary,
-    ) -> list[Defect]:
-        # Обоснованность проверяем только для гастритного профиля протокола: диагноз
-        # относится к K29, а показания препарата его НЕ покрывают → назначение под вопрос.
-        diagnosis = (_text(values, "main_diagnosis") + " " + _text(values, "icd10")).lower()
-        if not any(t in diagnosis for t in ("гастрит", "дуоденит", "k29", "к29")):
-            return []
-        hits = retriever.retrieve(
-            f"{drug} показания к применению", drug=drug, doc_type="грлс",
-            section="Показания", k=4, sparse_only=True,
-        )
-        if not hits:
-            return []
-        indications = " ".join(h.chunk.text for h in hits).lower()
-        if any(t in indications for t in _GASTRO_INDICATION):
-            return []  # показания покрывают ЖКТ-профиль — обосновано
-        quote = _quote_at(meds, drug)
-        return [self._finding(
-            dictionary, "D17",
-            f"Назначение «{drug}» не подтверждается его показаниями при гастрите (K29): "
-            f"в инструкции профильные показания не найдены.",
-            anchor=make_anchor(values, MEDICATIONS, quote),
-            data={"drug": drug, "citation": hits[0].chunk.text[:400]},
-            discriminator=f"indication|{drug}",
-        )]
 
     # --- Сборка ---------------------------------------------------------------
 

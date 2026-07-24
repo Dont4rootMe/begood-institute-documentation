@@ -132,6 +132,17 @@ _DRUG_BY_STEM: dict[str, str] = {
     "esomeprazol": "эзомепразол",
     "rabeprazol": "рабепразол",
     "lansoprazol": "лансопразол",
+    "claritromicyn": "кларитромицин",
+    "claritromicin": "кларитромицин",
+    "amoxicilin": "амоксициллин",
+    "amoxicillin": "амоксициллин",
+    "metronidasol": "метронидазол",
+    "metronidazol": "метронидазол",
+    "domperidon": "домперидон",
+    "itoprid": "итоприд",
+    "rebamipid": "ребамипид",
+    "trimebutin": "тримебутин",
+    "vismut": "висмута трикалия дицитрат",
 }
 
 
@@ -281,7 +292,12 @@ def ingest_file(path: Path) -> list[Chunk]:
     doc_id = path.stem
 
     if doc_type == "грлс":
-        pages = _pages_ocr(path)
+        # Инструкции ГРЛС бывают и с текстовым слоем, и сканами. Сначала пробуем текст
+        # (быстро, чисто), и только если слоя нет — OCR. Порог 200 символов на документ:
+        # у скана `extract_text` даёт 0, у текстового — тысячи.
+        pages = _pages_text(path)
+        if sum(len(p) for p in pages) < 200:
+            pages = _pages_ocr(path)
         text = "\n".join(pages)
         return _sectioned_chunks(
             pages,

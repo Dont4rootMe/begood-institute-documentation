@@ -93,10 +93,21 @@ def test_standard_empty_sections_stay_silent(dictionary: Dictionary) -> None:
 
 
 def test_standard_incomplete_eradication_d16(dictionary: Dictionary) -> None:
+    # Два антибактериальных без ИПП — однозначно эрадикация без кислотосупрессии.
     defects = StandardRulesCheck().run(
-        _doc(medications="Амоксициллин 1000 мг 2 раза в день 14 дней"), dictionary
+        _doc(medications="Амоксициллин 1000 мг 2 раза; Кларитромицин 500 мг 2 раза 14 дней"),
+        dictionary,
     )
-    assert "D16" in _codes(defects)  # антибиотик без ИПП и без второго антибактериального
+    assert "D16" in _codes(defects)
+
+
+def test_standard_single_antibiotic_does_not_trigger_d16(dictionary: Dictionary) -> None:
+    """Один антибиотик — не признак эрадикации, D16 не ставим (иначе шквал ложных)."""
+    defects = StandardRulesCheck().run(
+        _doc(medications="Омепразол 20 мг; Амоксициллин 1000 мг 2 раза в день 14 дней"),
+        dictionary,
+    )
+    assert "D16" not in _codes(defects)
 
 
 def test_standard_complete_triple_therapy_no_d16(dictionary: Dictionary) -> None:
@@ -215,6 +226,51 @@ def test_grls_normal_ppi_for_gastritis_is_clean(dictionary: Dictionary) -> None:
         dictionary,
     )
     assert defects == []
+
+
+def test_grls_clinical_dangerous_pairs_d13(dictionary: Dictionary) -> None:
+    """Клинические опасные пары ловятся БЕЗ корпуса ГРЛС (робастное правило пар)."""
+    eng = _grls_engine()
+    for meds in ("Домперидон (Мотилиум) 10 мг; Итоприд (Ганатон) 50 мг",
+                 "Диклофенак 50 мг; Варфарин 5 мг",
+                 "Кларитромицин 500 мг; Симвастатин 20 мг"):
+        assert "D13" in _codes(eng.analyze(_doc(medications=meds), dictionary)), meds
+
+
+def test_grls_safe_combination_no_d13(dictionary: Dictionary) -> None:
+    eng = _grls_engine()
+    defects = eng.analyze(_doc(medications="Омепразол 20 мг; Ребамипид 100 мг"), dictionary)
+    assert "D13" not in _codes(defects)
+
+
+# --- Сокращения в разделах (D50 лаб, D05 диагноз) -----------------------------
+
+
+def _section_abbrev(dictionary: Dictionary, **values):
+    from protocol_quality.rag.cr_rules import SectionAbbrevCheck
+
+    return {d.code for d in SectionAbbrevCheck().run(_doc(**values), dictionary)}
+
+
+def test_section_abbrev_lab_d50(dictionary: Dictionary) -> None:
+    codes = _section_abbrev(dictionary, lab="ОАК; иссл. кала на скрытую кровь")
+    assert "D50" in codes  # усечение «иссл.»
+
+
+def test_section_abbrev_diagnosis_d05(dictionary: Dictionary) -> None:
+    codes = _section_abbrev(dictionary, main_diagnosis="Хр. гастрит, обострение")
+    assert "D05" in codes  # усечение «Хр.»
+
+
+def test_section_abbrev_ignores_standard_initialisms(dictionary: Dictionary) -> None:
+    """ОАК/ЭГДС/УЗИ — стандартная запись, не сокращения-усечения → не фолсим."""
+    assert _section_abbrev(dictionary, lab="Общий анализ крови развёрнутый") == set()
+
+
+def test_section_abbrev_does_not_touch_prose_anamnesis(dictionary: Dictionary) -> None:
+    """Анамнез намеренно вне охвата: точки конца предложений ловились бы как усечения."""
+    codes = _section_abbrev(dictionary, anamnesis="Болен около месяца. Лечился дома.")
+    assert "D45" not in codes and codes == set()
 
 
 # --- Модуль 4: clinical_rag (фейковый клиент, без сети) -----------------------

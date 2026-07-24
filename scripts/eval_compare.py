@@ -153,14 +153,21 @@ def build_engine(name: str, tier: str):
     return registry.resolve_engine(tier, name) if name else None
 
 
-def evaluate(records, light, heavy, client, dictionary) -> Metrics:
+def evaluate(records, light, heavy, client, dictionary, tag: str = "") -> Metrics:
     m = Metrics(dictionary)
-    for record in records:
+    total = len(records)
+    import time as _time
+
+    started = _time.perf_counter()
+    for i, record in enumerate(records, 1):
         doc = to_doc(record)
         found = list(light.analyze(doc, dictionary)) if light else []
         if heavy is not None:
             found += heavy.analyze_with_client(doc, dictionary, client)
         m.add(found, record)
+        if heavy is not None and (i % 5 == 0 or i == total):
+            print(f"  [{tag}] {i}/{total}  {_time.perf_counter() - started:.0f}с",
+                  file=sys.stderr, flush=True)
     return m
 
 
@@ -214,8 +221,8 @@ def main() -> int:
         session = llm_client.session()
         client = session.__enter__()
     try:
-        base = evaluate(records, base_light, base_heavy, client, dictionary)
-        cand = evaluate(records, cand_light or base_light, cand_heavy, client, dictionary) if compare else None
+        base = evaluate(records, base_light, base_heavy, client, dictionary, tag="base")
+        cand = evaluate(records, cand_light or base_light, cand_heavy, client, dictionary, tag="cand") if compare else None
     finally:
         if session is not None:
             session.__exit__(None, None, None)

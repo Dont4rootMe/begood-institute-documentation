@@ -466,6 +466,9 @@ export interface AnalyzeRequest {
   protocol_id?: string;
   values: Record<string, FormFieldValue>;
   tiers: TierId[];
+  /** Тумблер «реальное решение»: false — заглушки (по умолчанию), true — реальные
+   *  движки (light-plus + rag-heavy: правила + RAG + LLM). Действует на один запрос. */
+  real_engines?: boolean;
 }
 
 /** POST /api/analyze — the resulting report. */

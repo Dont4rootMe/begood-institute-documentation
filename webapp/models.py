@@ -480,6 +480,10 @@ class AnalyzeRequest(_Model):
     tiers: Annotated[list[TierId], Field(min_length=1)] = Field(
         default_factory=lambda: ["light"]
     )
+    #: Тумблер «реальное решение». False (по умолчанию) — заглушки stub-light/stub-heavy,
+    #: как сейчас на сайте. True — реальные движки light-plus (модули 1–2) и rag-heavy
+    #: (RAG + LLM). Выбор действует только на этот запрос, глобальное состояние не трогает.
+    real_engines: bool = False
 
 
 class AnalyzeResponse(_Model):

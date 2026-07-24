@@ -40,6 +40,9 @@ export interface UseDebouncedAnalysisOptions {
   /** Called for real failures only — an aborted request is never an error. */
   onError?: (error: unknown) => void;
   delayMs?: number;
+  /** Тумблер «реальное решение»: прокидывается в запрос. Читается на момент вызова, а не
+   *  замыкается, поэтому переключение действует уже на следующую проверку. */
+  realEngines?: boolean;
 }
 
 export interface AnalysisController {
@@ -90,7 +93,7 @@ function markStale(report: Report): Report {
 export function useDebouncedAnalysis(
   options: UseDebouncedAnalysisOptions,
 ): AnalysisController {
-  const { protocolId, onReport, onError, delayMs = LIGHT_DEBOUNCE_MS } = options;
+  const { protocolId, onReport, onError, delayMs = LIGHT_DEBOUNCE_MS, realEngines = false } = options;
 
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -104,9 +107,11 @@ export function useDebouncedAnalysis(
   const onReportRef = useRef(onReport);
   const onErrorRef = useRef(onError);
   const protocolIdRef = useRef(protocolId);
+  const realEnginesRef = useRef(realEngines);
   onReportRef.current = onReport;
   onErrorRef.current = onError;
   protocolIdRef.current = protocolId;
+  realEnginesRef.current = realEngines;
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Values waiting for the debounce to expire. Overwritten, never queued. */
@@ -165,7 +170,12 @@ export function useDebouncedAnalysis(
       setSlotRunning(slot, true);
 
       analyze(
-        { values, tiers, protocolId: protocolIdRef.current ?? undefined },
+        {
+          values,
+          tiers,
+          protocolId: protocolIdRef.current ?? undefined,
+          realEngines: realEnginesRef.current,
+        },
         controller.signal,
       )
         .then(({ report: fresh }) => {

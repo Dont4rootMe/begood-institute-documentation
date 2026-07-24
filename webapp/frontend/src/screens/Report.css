@@ -329,3 +329,20 @@
     animation-duration: 2.4s;
   }
 }
+
+/* --- Тумблер «Реальное решение» ---------------------------------------------
+   Рядом с «Проверить»: OFF — заглушка, ON — реальные движки (RAG + LLM). */
+.report__real-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8rem;
+  color: var(--text-muted, #667);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.report__real-toggle input {
+  accent-color: var(--accent, #2b6);
+  cursor: pointer;
+}

@@ -18,6 +18,7 @@ from protocol_quality.rag.retrieve import Retriever
 from protocol_quality.rag.schema import Chunk
 from protocol_quality.rag.semantic_judge import judge_candidate
 from protocol_quality.rag.scope import load_scope
+from scripts.run_traced_rag_batch import select_uniform
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -290,3 +291,15 @@ def test_semantic_judge_requires_real_source_and_high_d02_confidence() -> None:
         )
         is None
     )
+
+
+def test_batch_selection_is_uniform_and_limits_empty_fields() -> None:
+    selected = select_uniform(
+        REPO_ROOT / "data/dataset/dataset.xlsx",
+        split="train",
+        count=10,
+        max_empty=1,
+    )
+    assert [row["score"] for row in selected] == [16, 24, 34, 44, 53, 62, 72, 81, 94, 100]
+    assert all(row["empty_fields"] <= 1 for row in selected)
+    assert len({row["row_id"] for row in selected}) == 10

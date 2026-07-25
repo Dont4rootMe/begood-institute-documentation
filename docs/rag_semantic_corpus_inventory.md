@@ -7,14 +7,13 @@
 атомарные строки стандарта и секции ГРЛС с `section_kind`, страницами, population и
 defect scopes.
 
-Текущие seed-индексы собраны командой `scripts/build_semantic_rag_index.py
---sparse-only --facts-only`. Они нужны для воспроизводимого CI/smoke без Ollama и не
-являются финальным dense benchmark:
+Train-индекс пересобран из всего доступного PDF/OCR-корпуса в sparse-режиме. Full-index
+пока оставлен компактным seed smoke. Оба варианта воспроизводимы без LLM:
 
-| Scope | Chunks | semantic_fact | defect_evidence | out_of_scope |
-| --- | ---: | ---: | ---: | ---: |
-| train_defects | 3 | 2 | 1 | 0 |
-| full_defects | 5 | 2 | 3 | 0 |
+| Scope | Chunks | source | drug | standard | facts/evidence | out_of_scope |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| train_defects | 930 | 870 | 37 | 20 | 3 | 0 |
+| full_defects, seed | 5 | 0 | 0 | 0 | 5 | 0 |
 
 Для полного корпуса команда запускается без `--facts-only`; без `--sparse-only` она
 добавляет локальные dense embeddings `bge-m3`.

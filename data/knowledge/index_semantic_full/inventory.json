@@ -1,0 +1,16 @@
+{
+  "scope": "full_defects",
+  "chunks": 5,
+  "chunk_types": {
+    "semantic_fact": 2,
+    "defect_evidence": 3
+  },
+  "doc_types": {
+    "fact": 5
+  },
+  "populations": {
+    "adults": 2,
+    "any": 3
+  },
+  "out_of_scope": 0
+}

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -38,7 +39,7 @@ META_FILE = "meta.jsonl"
 BM25_FILE = "bm25.json"
 MANIFEST_FILE = "manifest.json"
 
-MANIFEST_SCHEMA = 1
+MANIFEST_SCHEMA = 2
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +52,12 @@ class Index:
 
     def __len__(self) -> int:
         return len(self.chunks)
+
+
+def configured_index_dir() -> Path:
+    """Индекс читается в момент вызова, чтобы A/B env не зависел от import order."""
+    raw = os.environ.get("BEGOOD_RAG_INDEX_DIR", "").strip()
+    return Path(raw).expanduser() if raw else INDEX_DIR
 
 
 def _sha256(path: Path) -> str:
@@ -87,8 +94,9 @@ def _comparable(manifest: dict[str, Any]) -> dict[str, Any]:
     return {k: manifest[k] for k in ("schema", "embed_model", "window", "files")}
 
 
-def is_current(index_dir: Path = INDEX_DIR, knowledge_dir: Path | None = None) -> bool:
+def is_current(index_dir: Path | None = None, knowledge_dir: Path | None = None) -> bool:
     """Есть ли на диске индекс, собранный ровно под текущий корпус и параметры."""
+    index_dir = index_dir or configured_index_dir()
     manifest_path = index_dir / MANIFEST_FILE
     if not manifest_path.exists():
         return False
@@ -105,7 +113,7 @@ def build(
     *,
     client: Any | None = None,
     knowledge_dir: Path | None = None,
-    index_dir: Path = INDEX_DIR,
+    index_dir: Path | None = None,
 ) -> Index:
     """Прогнать корпус целиком и записать индекс на диск. Требует поднятого Ollama.
 
@@ -114,9 +122,29 @@ def build(
     один раз и передать сюда.
     """
     chunks = ingest.ingest_all(knowledge_dir)
+    return build_from_chunks(
+        chunks,
+        client=client,
+        index_dir=index_dir or configured_index_dir(),
+        manifest=build_manifest(knowledge_dir),
+    )
+
+
+def build_from_chunks(
+    chunks: list[Chunk],
+    *,
+    client: Any | None = None,
+    index_dir: Path | None = None,
+    manifest: dict[str, Any] | None = None,
+    sparse_only: bool = False,
+) -> Index:
+    """Записать уже нормализованный semantic corpus без повторного PDF-ingest."""
+    index_dir = index_dir or configured_index_dir()
     texts = [c.text for c in chunks]
 
-    if client is None:
+    if sparse_only:
+        vectors = np.zeros((len(chunks), 0), dtype=np.float32)
+    elif client is None:
         from protocol_quality.heavy import llm_client
 
         with llm_client.session(models=[llm_client.embed_model()]) as opened:
@@ -134,8 +162,14 @@ def build(
     (index_dir / BM25_FILE).write_text(
         json.dumps(bm25.to_dict(), ensure_ascii=False), "utf-8"
     )
-    manifest = build_manifest(knowledge_dir)
-    manifest.update({"n_chunks": len(chunks), "dim": int(vectors.shape[1]) if len(vectors) else 0})
+    manifest = dict(manifest or {})
+    manifest.setdefault("schema", MANIFEST_SCHEMA)
+    manifest.setdefault("embed_model", "disabled" if sparse_only else _embed_model_name())
+    manifest.update({
+        "n_chunks": len(chunks),
+        "dim": int(vectors.shape[1]) if len(vectors) else 0,
+        "sparse_only": sparse_only,
+    })
     (index_dir / MANIFEST_FILE).write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), "utf-8"
     )
@@ -149,8 +183,9 @@ def _tokens(text: str) -> list[str]:
     return tokenize(text)
 
 
-def load(index_dir: Path = INDEX_DIR) -> Index:
+def load(index_dir: Path | None = None) -> Index:
     """Прочитать готовый индекс с диска. Сеть не нужна."""
+    index_dir = index_dir or configured_index_dir()
     vectors = np.load(index_dir / VECTORS_FILE)
     chunks = [
         Chunk.from_dict(json.loads(line))
@@ -164,10 +199,11 @@ def load(index_dir: Path = INDEX_DIR) -> Index:
 def ensure(
     *,
     client: Any | None = None,
-    index_dir: Path = INDEX_DIR,
+    index_dir: Path | None = None,
     knowledge_dir: Path | None = None,
 ) -> Index:
     """Загрузить индекс, пересобрав его, если корпус изменился."""
+    index_dir = index_dir or configured_index_dir()
     if is_current(index_dir, knowledge_dir):
         return load(index_dir)
     return build(client=client, knowledge_dir=knowledge_dir, index_dir=index_dir)
@@ -177,7 +213,9 @@ __all__ = [
     "INDEX_DIR",
     "Index",
     "build",
+    "build_from_chunks",
     "build_manifest",
+    "configured_index_dir",
     "ensure",
     "is_current",
     "load",

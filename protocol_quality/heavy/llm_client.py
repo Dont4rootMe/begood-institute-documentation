@@ -36,7 +36,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,6 +57,27 @@ DEFAULT_EMBED_MODEL = "bge-m3"
 DEFAULT_STARTUP_TIMEOUT = 60
 DEFAULT_REQUEST_TIMEOUT = 600
 OLLAMA_LOG = Path("/tmp/begood_ollama.log")
+DEFAULT_VLLM_MAX_TOKENS = 16384
+DEFAULT_SYSTEM_PROMPT = (
+    "Отвечай на русском языке.\n\n"
+    "Если запрос требует написать код, скрипт, команды, конфигурацию, YAML, "
+    "Dockerfile, Helm chart или SQL, выдай полный готовый результат почти без "
+    "пояснений. Не переводи имена переменных, API, JSON-поля, пути, команды и код."
+)
+
+
+def llm_provider() -> str:
+    provider = os.environ.get("BEGOOD_LLM_PROVIDER", "ollama").strip().lower()
+    if provider not in {"ollama", "vllm"}:
+        raise ValueError("BEGOOD_LLM_PROVIDER должен быть ollama или vllm")
+    return provider
+
+
+def embed_provider() -> str:
+    provider = os.environ.get("BEGOOD_EMBED_PROVIDER", "ollama").strip().lower()
+    if provider not in {"ollama", "vllm"}:
+        raise ValueError("BEGOOD_EMBED_PROVIDER должен быть ollama или vllm")
+    return provider
 
 
 def ollama_host() -> str:
@@ -197,7 +218,7 @@ def ensure_model(name: str, *, host: str | None = None, attempts: int = 3) -> No
         time.sleep(2 * attempt)
 
 
-class Client:
+class OllamaProvider:
     """Тонкий клиент к /api/generate. Ничего не знает про наш домен."""
 
     def __init__(self, model: str | None = None, host: str | None = None) -> None:
@@ -345,6 +366,280 @@ def _salvage_truncated(raw: str) -> Any | None:
         return None
 
 
+class VllmError(RuntimeError):
+    """Удалённый OpenAI/vLLM-compatible endpoint нарушил ожидаемый контракт."""
+
+
+class _HttpResponse:
+    def __init__(self, status: int, payload: bytes) -> None:
+        self.status = status
+        self._payload = payload
+
+    def raise_for_status(self) -> None:
+        if self.status >= 400:
+            raise VllmError(
+                f"vLLM вернул HTTP {self.status}: {self._payload[:300]!r}"
+            )
+
+    def json(self) -> Any:
+        return json.loads(self._payload.decode("utf-8"))
+
+
+class _UrllibSession:
+    """Минимальная session с отключёнными env proxy, совместимая с тестовым fake."""
+
+    def __init__(self) -> None:
+        self.trust_env = False
+        self.headers: dict[str, str] = {}
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    def get(self, url: str, *, timeout: tuple[int, int]) -> _HttpResponse:
+        return self._request("GET", url, timeout=timeout[-1])
+
+    def post(
+        self,
+        url: str,
+        *,
+        json: Mapping[str, Any],
+        timeout: tuple[int, int],
+    ) -> _HttpResponse:
+        return self._request("POST", url, payload=json, timeout=timeout[-1])
+
+    def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        payload: Mapping[str, Any] | None = None,
+        timeout: int,
+    ) -> _HttpResponse:
+        request = urllib.request.Request(
+            url,
+            method=method,
+            data=(
+                json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                if payload is not None
+                else None
+            ),
+            headers=self.headers,
+        )
+        try:
+            with self._opener.open(request, timeout=timeout) as response:
+                return _HttpResponse(response.status, response.read())
+        except urllib.error.HTTPError as exc:
+            return _HttpResponse(exc.code, exc.read())
+        except (urllib.error.URLError, OSError) as exc:
+            raise VllmError(f"vLLM недоступен на {url}: {exc}") from exc
+
+
+def normalize_messages(messages: Sequence[dict[str, str]]) -> list[dict[str, str]]:
+    """Добавить базовый system prompt, не мутируя список вызывающего."""
+    copied = [dict(message) for message in messages]
+    if copied and copied[0].get("role") == "system":
+        domain = copied[0].get("content", "")
+        copied[0] = {
+            "role": "system",
+            "content": f"{DEFAULT_SYSTEM_PROMPT}\n\n{domain}".strip(),
+        }
+    else:
+        copied.insert(0, {"role": "system", "content": DEFAULT_SYSTEM_PROMPT})
+    return copied
+
+
+class VllmProvider:
+    """OpenAI-compatible chat/embeddings provider без локального lifecycle."""
+
+    def __init__(
+        self,
+        model: str | None = None,
+        *,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        http: Any | None = None,
+    ) -> None:
+        self.base_url = (base_url or os.environ.get("LLM_BASE_URL", "")).rstrip("/")
+        self.api_key = api_key or os.environ.get("LLM_API_KEY", "")
+        if not self.base_url:
+            raise VllmError("Для BEGOOD_LLM_PROVIDER=vllm требуется LLM_BASE_URL")
+        if not self.api_key:
+            raise VllmError("Для BEGOOD_LLM_PROVIDER=vllm требуется LLM_API_KEY")
+        self.model = model or os.environ.get("BEGOOD_HEAVY_MODEL", "").strip() or None
+        self.http = http or _UrllibSession()
+        self.http.trust_env = False
+        self.http.headers.update(
+            {
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            }
+        )
+        self._models: list[str] | None = None
+
+    def list_models(self) -> list[str]:
+        if self._models is None:
+            response = self.http.get(f"{self.base_url}/models", timeout=(5, 30))
+            response.raise_for_status()
+            data = response.json()
+            self._models = [
+                str(item["id"])
+                for item in data.get("data", [])
+                if isinstance(item, dict) and item.get("id")
+            ]
+            if not self._models:
+                raise VllmError("vLLM не вернул ни одной модели")
+        return list(self._models)
+
+    def chat(
+        self,
+        messages: Sequence[dict[str, str]],
+        *,
+        model: str | None = None,
+        temperature: float = 0.0,
+        max_tokens: int = DEFAULT_VLLM_MAX_TOKENS,
+        timeout: int = 900,
+    ) -> dict[str, Any]:
+        selected_model = model or self.model or self.list_models()[0]
+        payload = {
+            "model": selected_model,
+            "messages": normalize_messages(messages),
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        started = time.perf_counter()
+        response = self.http.post(
+            f"{self.base_url}/chat/completions",
+            json=payload,
+            timeout=(10, timeout),
+        )
+        response.raise_for_status()
+        data = response.json()
+        try:
+            content = data["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise VllmError(f"Неожиданный ответ vLLM: {data}") from exc
+        if not isinstance(content, str):
+            raise VllmError(f"Неожиданный ответ vLLM: {data}")
+        elapsed = time.perf_counter() - started
+        return {
+            "model": selected_model,
+            "content": content,
+            "usage": data.get("usage", {}) or {},
+            "elapsed_seconds": round(elapsed, 3),
+            "raw": data,
+        }
+
+    def generate(
+        self,
+        prompt: str,
+        *,
+        system: str | None = None,
+        think: bool = False,
+        temperature: float = 0.0,
+        max_tokens: int = DEFAULT_VLLM_MAX_TOKENS,
+        fmt: str | dict[str, Any] | None = None,
+        timeout: int = 900,
+    ) -> tuple[str, float]:
+        del think
+        if fmt is not None:
+            schema = json.dumps(fmt, ensure_ascii=False)
+            prompt = (
+                f"{prompt}\n\nВерни только JSON без markdown, строго по JSON Schema:\n{schema}"
+            )
+        messages: list[dict[str, str]] = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        result = self.chat(
+            messages,
+            model=self.model,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=timeout,
+        )
+        return result["content"].strip(), result["elapsed_seconds"] * 1000
+
+    def json(self, prompt: str, schema: dict[str, Any], **kwargs: Any) -> tuple[Any, float]:
+        raw, ms = self.generate(prompt, fmt=schema, **kwargs)
+        try:
+            return json.loads(raw), ms
+        except json.JSONDecodeError:
+            salvaged = _salvage_truncated(raw)
+            if salvaged is not None:
+                return salvaged, ms
+            raise VllmError(f"Не JSON в ответе модели: {raw[:200]!r}") from None
+
+    def embed(
+        self,
+        inputs: str | Sequence[str],
+        *,
+        model: str | None = None,
+        timeout: int = DEFAULT_REQUEST_TIMEOUT,
+    ) -> list[list[float]]:
+        items = [inputs] if isinstance(inputs, str) else list(inputs)
+        selected_model = model or os.environ.get("BEGOOD_EMBED_MODEL", "").strip()
+        if not selected_model:
+            raise VllmError(
+                "Для BEGOOD_EMBED_PROVIDER=vllm требуется BEGOOD_EMBED_MODEL"
+            )
+        response = self.http.post(
+            f"{self.base_url}/embeddings",
+            json={"model": selected_model, "input": items},
+            timeout=(10, timeout),
+        )
+        response.raise_for_status()
+        data = response.json().get("data")
+        if not isinstance(data, list):
+            raise VllmError("vLLM /embeddings не вернул массив data")
+        ordered = sorted(data, key=lambda item: int(item.get("index", 0)))
+        vectors = [item.get("embedding") for item in ordered]
+        if len(vectors) != len(items) or any(not isinstance(vec, list) for vec in vectors):
+            raise VllmError("vLLM /embeddings вернул неожиданное число векторов")
+        return [[float(value) for value in vec] for vec in vectors]
+
+
+class Client:
+    """Совместимый фасад: generate/json и embed могут обслуживать разные provider-ы."""
+
+    def __init__(
+        self,
+        model: str | None = None,
+        host: str | None = None,
+        *,
+        generation: Any | None = None,
+        embedding: Any | None = None,
+    ) -> None:
+        if generation is None:
+            generation = (
+                VllmProvider(model=model)
+                if llm_provider() == "vllm"
+                else OllamaProvider(model=model, host=host)
+            )
+        if embedding is None:
+            embedding = (
+                VllmProvider(model=model)
+                if embed_provider() == "vllm"
+                else OllamaProvider(model=model, host=host)
+            )
+        self._generation = generation
+        self._embedding = embedding
+        self.model = getattr(generation, "model", model)
+
+    def generate(self, prompt: str, **kwargs: Any) -> tuple[str, float]:
+        return self._generation.generate(prompt, **kwargs)
+
+    def json(self, prompt: str, schema: dict[str, Any], **kwargs: Any) -> tuple[Any, float]:
+        return self._generation.json(prompt, schema, **kwargs)
+
+    def embed(self, inputs: str | Sequence[str], **kwargs: Any) -> list[list[float]]:
+        return self._embedding.embed(inputs, **kwargs)
+
+
+def list_models() -> list[str]:
+    """Список моделей выбранного генеративного provider-а."""
+    if llm_provider() == "vllm":
+        return VllmProvider().list_models()
+    return installed_models()
+
+
 class session:
     """Контекст: поднять сервер, докачать модели, убить на выходе.
 
@@ -356,15 +651,37 @@ class session:
     """
 
     def __init__(self, models: list[str] | None = None, model: str | None = None) -> None:
-        self.models = models or [model or heavy_model()]
-        self.model = model or self.models[0]
+        configured_remote = os.environ.get("BEGOOD_HEAVY_MODEL", "").strip() or None
+        selected = model or (
+            models[0]
+            if models and llm_provider() == "ollama"
+            else (heavy_model() if llm_provider() == "ollama" else configured_remote)
+        )
+        self.models = models or ([selected] if selected else [])
+        self.model = selected
         self.server: Server | None = None
 
     def __enter__(self) -> Client:
-        self.server = start()
-        for name in self.models:
-            ensure_model(name, host=self.server.host)
-        return Client(model=self.model, host=self.server.host)
+        generation: Any
+        embedding: Any
+        needs_ollama = llm_provider() == "ollama" or embed_provider() == "ollama"
+        if needs_ollama:
+            self.server = start()
+        if llm_provider() == "ollama":
+            assert self.server is not None
+            assert self.model is not None
+            ensure_model(self.model, host=self.server.host)
+            generation = OllamaProvider(model=self.model, host=self.server.host)
+        else:
+            generation = VllmProvider(model=self.model)
+
+        if embed_provider() == "ollama":
+            assert self.server is not None
+            ensure_model(embed_model(), host=self.server.host)
+            embedding = OllamaProvider(model=self.model, host=self.server.host)
+        else:
+            embedding = VllmProvider(model=self.model)
+        return Client(model=self.model, generation=generation, embedding=embedding)
 
     def __exit__(self, *exc: object) -> None:
         if self.server is not None:

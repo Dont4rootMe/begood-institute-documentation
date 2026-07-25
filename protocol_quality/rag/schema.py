@@ -10,15 +10,23 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Literal, Mapping
 
 #: Тип документа. Закрытый набор — по нему фильтруется ретрив.
-DocType = Literal["кр", "стандарт", "грлс"]
+DocType = Literal["кр", "стандарт", "грлс", "fact"]
 
 #: Возрастная модель пациента, к которой относится фрагмент. «any» — общий текст
 #: (инструкция ГРЛС, шапка стандарта), подходит и взрослым, и детям.
 Population = Literal["adults", "children", "any"]
+
+ChunkType = Literal[
+    "source_passage",
+    "semantic_fact",
+    "defect_evidence",
+    "standard_atomic",
+    "drug_section",
+]
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,6 +46,21 @@ class Chunk:
     population: Population
     drug: str
     text: str
+    chunk_type: ChunkType = "source_passage"
+    section_kind: str = ""
+    page_start: int | None = None
+    page_end: int | None = None
+    source_path: str = ""
+    fact_key: str = ""
+    defect_codes: tuple[str, ...] = ()
+    icd_codes: tuple[str, ...] = ()
+    mnn: str = ""
+    atc: str = ""
+    keywords: tuple[str, ...] = ()
+    defect_scopes: tuple[str, ...] = ("train_defects", "full_defects")
+    is_noise: bool = False
+    source_quote: str = ""
+    metadata: Mapping[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -48,6 +71,21 @@ class Chunk:
             "population": self.population,
             "drug": self.drug,
             "text": self.text,
+            "chunk_type": self.chunk_type,
+            "section_kind": self.section_kind,
+            "page_start": self.page_start,
+            "page_end": self.page_end,
+            "source_path": self.source_path,
+            "fact_key": self.fact_key,
+            "defect_codes": list(self.defect_codes),
+            "icd_codes": list(self.icd_codes),
+            "mnn": self.mnn,
+            "atc": self.atc,
+            "keywords": list(self.keywords),
+            "defect_scopes": list(self.defect_scopes),
+            "is_noise": self.is_noise,
+            "source_quote": self.source_quote,
+            "metadata": dict(self.metadata),
         }
 
     @classmethod
@@ -60,7 +98,32 @@ class Chunk:
             population=raw.get("population", "any"),
             drug=str(raw.get("drug", "")),
             text=str(raw["text"]),
+            chunk_type=raw.get("chunk_type", "source_passage"),
+            section_kind=str(raw.get("section_kind", "")),
+            page_start=_optional_int(raw.get("page_start")),
+            page_end=_optional_int(raw.get("page_end")),
+            source_path=str(raw.get("source_path", "")),
+            fact_key=str(raw.get("fact_key", "")),
+            defect_codes=tuple(str(x) for x in raw.get("defect_codes") or ()),
+            icd_codes=tuple(str(x) for x in raw.get("icd_codes") or ()),
+            mnn=str(raw.get("mnn", "")),
+            atc=str(raw.get("atc", "")),
+            keywords=tuple(str(x) for x in raw.get("keywords") or ()),
+            defect_scopes=tuple(
+                str(x)
+                for x in raw.get("defect_scopes")
+                or ("train_defects", "full_defects")
+            ),
+            is_noise=bool(raw.get("is_noise", False)),
+            source_quote=str(raw.get("source_quote", "")),
+            metadata=dict(raw.get("metadata") or {}),
         )
 
 
-__all__ = ["Chunk", "DocType", "Population"]
+def _optional_int(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    return int(value)
+
+
+__all__ = ["Chunk", "ChunkType", "DocType", "Population"]

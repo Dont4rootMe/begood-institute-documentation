@@ -186,17 +186,21 @@ class ClinicalRagEngine:
     targets: tuple[Target, ...] = DEFAULT_TARGETS
     is_absent: PresenceGate = _blank
     _retriever: Any = field(default=None, repr=False)
+    scope: Any = field(default=None, repr=False)
 
     def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
         """Одиночный протокол с поднятием сервера. Нужны обе модели: эмбеддер и генеративная."""
         from protocol_quality.heavy import llm_client
 
-        generative = self.model or llm_client.heavy_model()
+        generative = self.model or (
+            llm_client.heavy_model() if llm_client.llm_provider() == "ollama" else None
+        )
         # Обе модели докачиваются, но КЛИЕНТ генерирует ГЕНЕРАТИВНОЙ (`model=`), а
         # `client.embed` внутри ретрива сам берёт эмбеддер — иначе судья уходит в bge-m3,
         # которая generate не поддерживает (Ollama отвечает 400).
         with llm_client.session(
-            models=[llm_client.embed_model(), generative], model=generative
+            models=[name for name in (llm_client.embed_model(), generative) if name],
+            model=generative,
         ) as client:
             return self.analyze_with_client(protocol, dictionary, client)
 
@@ -236,11 +240,85 @@ class ClinicalRagEngine:
         self, target: Target, values: Mapping[str, Any], section_text: str,
         retriever: Any, population: str, client: Any, dictionary: Dictionary,
     ) -> Defect | None:
-        hits = retriever.retrieve(target.query, doc_type="кр", population=population, k=3)
+        active_code = next(
+            (
+                code
+                for _category, (code, _confidence) in target.verdicts.items()
+                if self.scope is None or self.scope.contains(code)
+            ),
+            None,
+        )
+        if active_code is None:
+            return None
+
+        if self.scope is not None:
+            from protocol_quality.rag.query_planner import QueryPlanner
+
+            bundle = QueryPlanner(self.scope).plan(
+                active_code,
+                values=values,
+                clinical_query=target.query,
+                keyword_query=target.query,
+            )
+            if bundle.status != "ready":
+                return None
+            hits = retriever.retrieve(
+                bundle.clinical_query,
+                doc_types=bundle.filters.doc_types,
+                population=bundle.filters.population,
+                section_kind=bundle.filters.section_kinds or None,
+                chunk_types=bundle.expected_chunk_types or None,
+                expected_chunk_types=bundle.expected_chunk_types,
+                defect_scope=bundle.defect_scope,
+                defect_code=active_code,
+                k=8,
+            )
+        else:
+            hits = retriever.retrieve(target.query, doc_type="кр", population=population, k=3)
         if not hits:
             return None  # нечем заземлить — не судим
-        kr = "\n---\n".join(h.chunk.text for h in hits)
+        from protocol_quality.rag.evidence import pack_evidence
+
+        pack = pack_evidence(
+            active_code,
+            self.scope.name if self.scope is not None else "legacy",
+            hits,
+        )
+        kr = pack.render()
         context = {k: _text(values, k) for k in target.context_fields}
+
+        if self.scope is not None:
+            from protocol_quality.rag.semantic_judge import judge_candidate
+
+            try:
+                decision = judge_candidate(
+                    client,
+                    code=active_code,
+                    section_text=section_text,
+                    context=context,
+                    guidance=target.guidance,
+                    question=target.question,
+                    pack=pack,
+                )
+            except Exception:
+                logger.exception("clinical-rag: semantic judge %s не отработал", target.key)
+                return None
+            if decision is None:
+                return None
+            anchor = make_anchor(
+                values, target.section_field, decision.protocol_quote
+            )
+            return self._finding(
+                dictionary,
+                decision.code,
+                values,
+                target,
+                kr,
+                decision.confidence,
+                anchor=anchor,
+                evidence_ids=decision.evidence_ids,
+            )
+
         prompt = _prompt(target, section_text, context, kr)
 
         try:
@@ -255,20 +333,25 @@ class ClinicalRagEngine:
         if verdict is None:
             return None  # «полностью/достаточно» — нарушения нет
         code, min_conf = verdict
+        if self.scope is not None and not self.scope.contains(code):
+            return None
         conf = str(answer.get("уверенность", "низкая")).strip()
         if _CONF_RANK.get(conf, 0) < _CONF_RANK.get(min_conf, 2):
             return None  # ниже порога — не выпускаем (§10)
 
         quote = str(answer.get("цитата_протокола") or "").strip()
+        if self.scope is not None and not quote:
+            return None
         anchor = make_anchor(values, target.section_field, quote) if quote else None
         return self._finding(
             dictionary, code, values, target, kr, conf,
-            anchor=anchor,
+            anchor=anchor, evidence_ids=pack.evidence_ids,
         )
 
     def _finding(
         self, dictionary: Dictionary, code: str, values: Mapping[str, Any],
         target: Target, kr: str, conf: str, *, anchor: Anchor | None,
+        evidence_ids: Sequence[str] = (),
     ) -> Defect:
         definition = next((d for d in dictionary.defects if d.code == code), None)
         if definition is None:
@@ -289,7 +372,8 @@ class ClinicalRagEngine:
             message=message,
             anchor=anchor,
             data={"suspicion": True, "confidence": conf, "citation_kr": kr[:500],
-                  "target": target.key},
+                  "target": target.key, "evidence_ids": list(evidence_ids),
+                  "needs_human_review": True},
         )
 
 

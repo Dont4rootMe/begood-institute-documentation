@@ -1,0 +1,25 @@
+{
+  "schema": 2,
+  "kind": "semantic",
+  "scope": "train_defects",
+  "source_files": {
+    "data/knowledge/clinical_recommendations/КР708_2.pdf": "22c88db240464d8155c3bb0bd5388f7eb43985ab7594ee081b8fb79dd153f12d",
+    "data/knowledge/clinical_recommendations/КР837_1.pdf": "3e3e4eb2319b7c841ce97528a54e8a737a7428a1a83ccac5a13b2fc1b6df207c",
+    "data/knowledge/drugs/amoxicilin.pdf": "ff0a5accd056b71b8af96fc7ca949812e5bd5ede00af1411b52e66e2d585fbfb",
+    "data/knowledge/drugs/claritromicyn.pdf": "14f876b9fe261730009e548165ed64743a73155322c0e6aada8174088f0c8226",
+    "data/knowledge/drugs/domperidon.pdf": "1c752e90002970907fc38a39ac50171b805f0722aeddbbbac5dcd0b1e28ec8c5",
+    "data/knowledge/drugs/itoprid.pdf": "3af8a4684c2670765afca4ead0a1fdb023474dd04f14e3a6d60021da1e640ffb",
+    "data/knowledge/drugs/metronidasol.pdf": "46ad6cba80d9e3e3357072026e3f50acc4b3f8941d0e574fd2e96efdf3b4e699",
+    "data/knowledge/drugs/omeprazol.pdf": "bff0342875b219828975e3f471f08e188352279026d723caae93e15ad9030621",
+    "data/knowledge/drugs/pantoprazol.pdf": "c29827a9ac8b75d618b0aad12fb577f4819d01c789e76cc3b100de0c6cc355af",
+    "data/knowledge/drugs/rebamipid.pdf": "2bafad96ade9499fec54694fdd5044c3fe76579e41207596e20845d1ee24971b",
+    "data/knowledge/drugs/trimebutin.pdf": "906c045bd02f3ae2e5aed0055ec9e2b63bbba296e6b4940d48f634f58f0b382e",
+    "data/knowledge/drugs/vismut.pdf": "1a36377f7be52a9f8ff519e98b2a2770d1556dffb7c6f9bb5e624d8d6ff81950",
+    "data/knowledge/standards/standard_gastritis_adults.pdf": "974092dbc895723cfc848ef1c9107488c389ac64d7cca2a58229493fed61f557"
+  },
+  "semantic_chunks": "12f24a15538035413d278d309995486eac7f21e38524ae34dcffb086b5403411",
+  "embed_model": "disabled",
+  "n_chunks": 3,
+  "dim": 0,
+  "sparse_only": true
+}

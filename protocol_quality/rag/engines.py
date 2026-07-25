@@ -26,6 +26,7 @@ master-проверки (`CHECK_REGISTRY`) + модуль 1 (`standard_rules`) +
 from __future__ import annotations
 
 from typing import Any
+from dataclasses import replace
 
 from protocol_quality.contracts import Defect, Dictionary, ProtocolDoc, TierId
 from protocol_quality.heavy.llm_engine import LlmHeavyEngine
@@ -142,22 +143,39 @@ class RagHeavyEngine:
     def analyze(self, protocol: ProtocolDoc, dictionary: Dictionary) -> list[Defect]:
         from protocol_quality.heavy import llm_client
 
-        generative = self.model or llm_client.heavy_model()
+        generative = self.model or (
+            llm_client.heavy_model() if llm_client.llm_provider() == "ollama" else None
+        )
         with llm_client.session(
-            models=[llm_client.embed_model(), generative], model=generative
+            models=[name for name in (llm_client.embed_model(), generative) if name],
+            model=generative,
         ) as client:
             return self.analyze_with_client(protocol, dictionary, client)
 
     def analyze_with_client(
         self, protocol: ProtocolDoc, dictionary: Dictionary, client: Any
     ) -> list[Defect]:
-        clinical = self._clinical.analyze_with_client(protocol, dictionary, client)
-        grls = self._grls.analyze(protocol, dictionary)  # sparse-only, клиент не нужен
+        from protocol_quality.rag.scope import load_scope
+
+        scope = load_scope(dictionary)
+        scoped_dictionary = scope.scoped_dictionary(dictionary)
+        clinical_engine = replace(self._clinical, scope=scope)
+        clinical = clinical_engine.analyze_with_client(
+            protocol, scoped_dictionary, client
+        )
+        # В train scope D13/D18 отсутствуют, поэтому не создаём даже sparse GRLS queries.
+        grls = (
+            self._grls.analyze(protocol, scoped_dictionary)
+            if any(code in scope.codes for code in ("D13", "D18"))
+            else []
+        )
         owned = {d.code for d in clinical} | {d.code for d in grls}
         retriever = self._retriever(client)  # заземление КАЖДОГО критерия фрагментом КР
         llm = [
             d
-            for d in self._llm.analyze_with_client(protocol, dictionary, client, retriever)
+            for d in self._llm.analyze_with_client(
+                protocol, scoped_dictionary, client, retriever
+            )
             if d.code not in owned
         ]
         return [*clinical, *grls, *llm]

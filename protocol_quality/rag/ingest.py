@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import io
+import json
 import re
 import warnings
 from pathlib import Path
@@ -44,6 +45,7 @@ DIR_DOC_TYPE: dict[str, DocType] = {
 
 WINDOW_CHARS = 700
 WINDOW_OVERLAP = 120
+SEMANTIC_CHUNKS_FILE = KNOWLEDGE_DIR / "semantic_chunks.jsonl"
 
 # --- Извлечение текста --------------------------------------------------------
 
@@ -181,6 +183,23 @@ _GRLS_SECTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Состав", ("состав",)),
 )
 
+_GRLS_SECTION_KIND = {
+    "Показания": "drug_indications",
+    "Противопоказания": "drug_contraindications",
+    "С осторожностью": "drug_cautions",
+    "Взаимодействие": "drug_interactions",
+    "Способ применения и дозы": "drug_dosage",
+}
+
+_NOISE_MARKERS = (
+    "библиограф",
+    "список литературы",
+    "оглавление",
+    "содержание",
+    "приложение",
+    "сокращени",
+)
+
 #: Нумерованный заголовок КР/стандарта: «1.», «1.4», «2.1.», «3.1.2» в начале строки.
 _NUMBERED_HEADING = re.compile(r"^\s*(\d+(?:\.\d+){0,3})\.?\s+(\S.*)$")
 
@@ -248,23 +267,29 @@ def _sectioned_chunks(
     population: Population,
     drug: str,
     header: HeaderMatcher,
+    source_path: str = "",
 ) -> list[Chunk]:
     """Собрать чанки: строки → разделы по заголовкам → окна внутри раздела."""
-    full = "\n".join(pages)
-    sections: list[tuple[str, list[str]]] = [("—", [])]
-    for raw_line in full.splitlines():
-        label = header(raw_line)
-        if label is not None:
-            sections.append((label, []))
-        else:
-            sections[-1][1].append(raw_line)
+    sections: list[tuple[str, list[str], list[int]]] = [("—", [], [])]
+    for page_number, page in enumerate(pages, 1):
+        for raw_line in page.splitlines():
+            label = header(raw_line)
+            if label is not None:
+                sections.append((label, [], [page_number]))
+            else:
+                sections[-1][1].append(raw_line)
+                sections[-1][2].append(page_number)
 
     chunks: list[Chunk] = []
     ordinal = 0
-    for label, lines in sections:
-        body = "\n".join(lines).strip()
+    for label, lines, page_numbers in sections:
+        body = _clean_text("\n".join(lines))
         if not body:
             continue
+        section_kind = _section_kind(doc_type, label, body)
+        scopes = _defect_scopes(doc_type, section_kind)
+        codes = _defect_codes(doc_type, section_kind)
+        noise = _is_noise(label, body)
         for piece in _window(body):
             chunks.append(
                 Chunk(
@@ -275,6 +300,127 @@ def _sectioned_chunks(
                     population=population,
                     drug=drug,
                     text=piece,
+                    chunk_type="drug_section" if doc_type == "грлс" else "source_passage",
+                    section_kind=section_kind,
+                    page_start=min(page_numbers) if page_numbers else None,
+                    page_end=max(page_numbers) if page_numbers else None,
+                    source_path=source_path,
+                    defect_codes=codes,
+                    mnn=drug,
+                    defect_scopes=scopes,
+                    is_noise=noise,
+                    source_quote=piece,
+                )
+            )
+            ordinal += 1
+    return chunks
+
+
+def _clean_text(text: str) -> str:
+    """Убрать типовой PDF/OCR-мусор, сохранив клинические формулировки."""
+    lines: list[str] = []
+    previous = ""
+    for raw in text.splitlines():
+        line = re.sub(r"\s+", " ", raw).strip()
+        if not line or re.fullmatch(r"(?:стр\.?\s*)?\d{1,3}", line, re.IGNORECASE):
+            continue
+        if line == previous:
+            continue
+        if sum(ch.isalnum() for ch in line) < 3:
+            continue
+        lines.append(line)
+        previous = line
+    return "\n".join(lines)
+
+
+def _is_noise(section: str, text: str) -> bool:
+    low = f"{section} {text[:200]}".lower()
+    return any(marker in low for marker in _NOISE_MARKERS)
+
+
+def _section_kind(doc_type: DocType, section: str, text: str) -> str:
+    if doc_type == "грлс":
+        return _GRLS_SECTION_KIND.get(section, "drug_other")
+    low = f"{section} {text[:300]}".lower()
+    if any(marker in low for marker in ("диагност", "морфолог", "критерии установления")):
+        return "diagnosis"
+    if any(marker in low for marker in ("инструмент", "эгдс", "эндоскоп")):
+        return "instrumental"
+    if any(marker in low for marker in ("лаборатор", "анализ", "h. pylori")):
+        return "labs"
+    if any(marker in low for marker in ("лечени", "терап", "эрадикац")):
+        return "treatment"
+    if "жалоб" in low:
+        return "complaints"
+    if "анамнез" in low:
+        return "anamnesis"
+    return "standard_service" if doc_type == "стандарт" else "other"
+
+
+def _defect_scopes(doc_type: DocType, section_kind: str) -> tuple[str, ...]:
+    if doc_type == "грлс" and section_kind in {
+        "drug_indications",
+        "drug_contraindications",
+        "drug_cautions",
+        "drug_interactions",
+        "drug_age_limits",
+        "drug_duration",
+        "drug_other",
+    }:
+        return ("full_defects",)
+    return ("train_defects", "full_defects")
+
+
+def _defect_codes(doc_type: DocType, section_kind: str) -> tuple[str, ...]:
+    mapping = {
+        "diagnosis": ("D02", "D10"),
+        "instrumental": ("D53", "D54", "D57"),
+        "labs": ("D48", "D52"),
+        "treatment": ("D14", "D15", "D24"),
+        "standard_service": ("D48", "D52", "D53", "D54", "D57"),
+        "drug_indications": ("D12", "D17"),
+        "drug_contraindications": ("D18",),
+        "drug_cautions": ("D18",),
+        "drug_interactions": ("D13",),
+        "drug_dosage": ("D20", "D24", "D26", "D27", "D31", "D32", "D33"),
+    }
+    return mapping.get(section_kind, ())
+
+
+_SERVICE_CODE_RE = re.compile(r"\bA\d{2}(?:\.\d{2,3}){1,3}\b", re.IGNORECASE)
+
+
+def _standard_atomic_chunks(
+    pages: list[str], *, doc_id: str, source_path: str
+) -> list[Chunk]:
+    chunks: list[Chunk] = []
+    ordinal = 0
+    for page_number, page in enumerate(pages, 1):
+        for raw in page.splitlines():
+            line = _clean_text(raw)
+            if not line or not _SERVICE_CODE_RE.search(line):
+                continue
+            chunks.append(
+                Chunk(
+                    id=f"{doc_id}#atomic-{ordinal}",
+                    doc_id=doc_id,
+                    doc_type="стандарт",
+                    section="Атомарная строка стандарта",
+                    population="adults",
+                    drug="",
+                    text=line,
+                    chunk_type="standard_atomic",
+                    section_kind=(
+                        "standard_instrumental"
+                        if any(x in line.lower() for x in ("эгдс", "эндоскоп", "узи"))
+                        else "standard_laboratory"
+                    ),
+                    page_start=page_number,
+                    page_end=page_number,
+                    source_path=source_path,
+                    defect_codes=("D48", "D52", "D53", "D54", "D57"),
+                    defect_scopes=("train_defects", "full_defects"),
+                    source_quote=line,
                 )
             )
             ordinal += 1
@@ -306,6 +452,7 @@ def ingest_file(path: Path) -> list[Chunk]:
             population="any",
             drug=_detect_drug(text, path.name),
             header=_grls_header,
+            source_path=str(path.relative_to(REPO_ROOT)),
         )
 
     pages = _pages_text(path)
@@ -313,14 +460,22 @@ def ingest_file(path: Path) -> list[Chunk]:
     population: Population = "adults" if doc_type == "стандарт" else _detect_population(
         text, path.name
     )
-    return _sectioned_chunks(
+    chunks = _sectioned_chunks(
         pages,
         doc_id=doc_id,
         doc_type=doc_type,
         population=population,
         drug="",
         header=_numbered_header,
+        source_path=str(path.relative_to(REPO_ROOT)),
     )
+    if doc_type == "стандарт":
+        atomic = _standard_atomic_chunks(
+            pages, doc_id=doc_id, source_path=str(path.relative_to(REPO_ROOT))
+        )
+        if atomic:
+            chunks.extend(atomic)
+    return chunks
 
 
 def source_files(knowledge_dir: Path | None = None) -> list[Path]:
@@ -340,9 +495,41 @@ def ingest_all(knowledge_dir: Path | None = None) -> list[Chunk]:
     return chunks
 
 
+def load_semantic_chunks(path: Path = SEMANTIC_CHUNKS_FILE) -> list[Chunk]:
+    """Загрузить ручные/экспертные fact и defect-evidence cards."""
+    if not path.exists():
+        return []
+    chunks: list[Chunk] = []
+    for line_number, line in enumerate(path.read_text("utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            chunks.append(Chunk.from_dict(json.loads(line)))
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"{path}:{line_number}: некорректный semantic chunk: {exc}") from exc
+    return chunks
+
+
+def ingest_semantic_all(
+    scope: str,
+    knowledge_dir: Path | None = None,
+    *,
+    include_pdf: bool = True,
+) -> list[Chunk]:
+    chunks = ingest_all(knowledge_dir) if include_pdf else []
+    chunks.extend(load_semantic_chunks((knowledge_dir or KNOWLEDGE_DIR) / "semantic_chunks.jsonl"))
+    return [
+        chunk
+        for chunk in chunks
+        if scope in chunk.defect_scopes and not chunk.is_noise
+    ]
+
+
 __all__ = [
     "KNOWLEDGE_DIR",
     "ingest_all",
     "ingest_file",
+    "ingest_semantic_all",
+    "load_semantic_chunks",
     "source_files",
 ]

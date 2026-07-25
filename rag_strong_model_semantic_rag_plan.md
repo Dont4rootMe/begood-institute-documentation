@@ -14,6 +14,140 @@
 вклад нового индекса, и только потом решать, возвращаться ли к более детальной
 rule/fact-архитектуре из первого плана.
 
+## 0. Два режима покрытия дефектов
+
+Система должна поддерживать два явных режима:
+
+- `train_defects` - анализировать только дефекты, реально встречавшиеся в train-части
+  исходного датасета;
+- `full_defects` - анализировать все дефекты из актуального `data/dictionary.json`.
+
+Режим - это не финальный фильтр после ответа модели. Он должен до начала анализа
+определять:
+
+- допустимый набор candidate defects;
+- доступные маршруты поиска;
+- типы и секции источников;
+- query bundles;
+- состав evidence pack;
+- JSON schema для модельного судьи;
+- набор retrieval- и product-метрик.
+
+Предлагаемый runtime-флаг:
+
+```bash
+BEGOOD_DEFECT_SCOPE=train_defects
+BEGOOD_DEFECT_SCOPE=full_defects
+```
+
+Значение по умолчанию на этапе воспроизведения train-метрик:
+`BEGOOD_DEFECT_SCOPE=train_defects`. Для продуктовой полной проверки режим должен
+передаваться явно; не следует незаметно переключать его на `full_defects`.
+
+### `train_defects`
+
+На текущем аудите исходного train найдено 28 кодов:
+
+```text
+D02 D03 D04 D06 D09 D11 D14 D15 D24 D29 D31
+D34 D36 D38 D39 D41 D42 D46 D48 D52 D53 D54
+D57 D58 D60 D61 DS01 DS02
+```
+
+Список нельзя дублировать вручную в нескольких модулях. Нужен один версионируемый
+артефакт, например:
+
+```text
+data/knowledge/defect_scopes/train_defects.json
+```
+
+Он должен генерироваться из зафиксированной train-выборки и содержать:
+
+- fingerprint исходного файла и split;
+- дату построения;
+- количество строк;
+- список кодов;
+- частоты кодов;
+- ссылку на версию `data/dictionary.json`;
+- ошибку сборки, если в датасете встретился код, отсутствующий в словаре.
+
+В этом режиме нельзя:
+
+- генерировать кандидатов для кодов вне списка;
+- делать RAG-запросы для кодов вне списка;
+- передавать такие коды в enum JSON schema модельного судьи;
+- принимать от модели код вне scope, даже если модель уверена;
+- загружать evidence "на всякий случай" для неактивных классов дефектов.
+
+Практическое следствие: в исходном train нет `D13` и `D18`, поэтому не нужны запросы
+к секциям ГРЛС "взаимодействия", "противопоказания" и "с осторожностью". Это уменьшит
+число нерелевантных drug chunks и вероятность того, что модель начнет находить опасные,
+но не размеченные в train свойства терапии.
+
+При этом нельзя автоматически исключать из `train_defects` все сведения о лекарствах.
+Например, `D24` проверяет дозу части препаратов, `D29` - указание МНН, `D31` -
+продолжительность терапии. Для них нужны отдельные маршруты:
+
+- структурная проверка наличия дозы/МНН/длительности - обычно без RAG;
+- проверка корректности дозы, если она входит в эксперимент, - КР и только нужные
+  секции "способ применения и дозы" ГРЛС;
+- противопоказания и взаимодействия - отключены.
+
+Начальная маршрутизация 28 train-кодов для последующей проверки на gold-наборе:
+
+| Маршрут | Коды | Что передавать |
+| --- | --- | --- |
+| `structural_only` | D03, D06, D09, D29, D31, D34, D39, D41, D58, D61, DS01, DS02 | Поля протокола, regex/parser, словарь МКБ или лекарств; клинический RAG не вызывать |
+| `protocol_semantic` | D36, D38, D42, D46, D60 | Только релевантные поля самого протокола и критерий качества; внешние КР обычно не нужны |
+| `clinical_rag` | D02, D04, D11, D14, D15, D24 | КР/классификация/терапия; для D24 drug dosage только при проверке корректности, а не простого отсутствия |
+| `standard_rag` | D48, D52, D53, D54, D57 | КР + атомарные строки стандарта с разделением лабораторных и инструментальных исследований |
+
+Это стартовая гипотеза маршрутизации, а не вечная ручная таблица. Для каждого кода нужно
+проверить по размеченным train-примерам, действительно ли внешний источник меняет
+решение. Если не меняет, маршрут следует упростить до `structural_only` или
+`protocol_semantic`.
+
+Даже внутри одного кода query зависит от подзадачи. Для D24 сначала проверяется
+наличие дозы. Если дозы нет, дефект решается структурно и RAG не вызывается. Только
+если доза указана и требуется проверить ее корректность, создается запрос к дозировке
+конкретного препарата с учетом возраста и схемы терапии.
+
+### `full_defects`
+
+Допустимые коды загружаются из актуального `data/dictionary.json`. Для каждого кода
+должен существовать route profile с одним из статусов:
+
+- `structural_only` - внешний источник не нужен;
+- `rag_required` - дефект нельзя уверенно проверить без источника;
+- `rag_optional` - источник помогает, но не обязателен;
+- `unsupported` - пока не реализован, модель не должна импровизировать.
+
+В этом режиме включаются полные маршруты ГРЛС:
+
+- взаимодействия для `D13`;
+- противопоказания и возрастные ограничения для `D18`;
+- дозировки, кратность и длительность для соответствующих лекарственных дефектов;
+- показания и место препарата в терапии для проверки обоснованности назначения.
+
+### Как хранить индексы
+
+Рекомендуемая схема - один канонический очищенный semantic corpus и два
+воспроизводимых индексных manifest:
+
+```text
+data/knowledge/semantic_corpus/
+data/knowledge/index_semantic_train/
+data/knowledge/index_semantic_full/
+```
+
+`index_semantic_train` включает только chunk types и секции, достижимые из маршрутов
+28 train-кодов. `index_semantic_full` включает весь клинически значимый корпус.
+Исходные нормализованные chunks общие, поэтому OCR, очистка и разметка не дублируются.
+
+Для локальной отладки допустим один физический vector store с обязательным фильтром
+`defect_scopes`, но benchmark должен отдельно проверить, что ANN-фильтрация не
+пропускает full-only chunks в `train_defects`.
+
 ## 1. Гипотеза
 
 ### Формулировка
@@ -65,13 +199,20 @@ rule/fact-архитектуре из первого плана.
 - `hit@3 >= 0.85` на gold queries.
 - `noise@5 = 0` для диагнозных запросов.
 - `wrong_population@5 = 0` при фильтре `adults`/`children`.
+- `out_of_scope@k = 0`: retrieval не возвращает chunks, предназначенные только для
+  дефектов вне активного scope.
 - В top-3 для D02/D10 есть фрагмент про морфологический диагноз, гистологию, биопсию
   или `H. pylori`.
-- В top-3 для D13/D18 есть фрагмент из ГРЛС нужного препарата и нужной секции.
+- В `full_defects` в top-3 для D13/D18 есть фрагмент из ГРЛС нужного препарата и
+  нужной секции.
+- В `train_defects` запросы D13/D18 вообще не создаются, а секции противопоказаний и
+  взаимодействий не попадают в retrieval.
 
 ### Product-level
 
 - F1 по train/reference растет относительно baseline.
+- Train-метрики считаются в `train_defects`; отдельно нужен full-scope regression,
+  чтобы оптимизация под train не маскировала поломку полного словаря.
 - Precision по красным дефектам не падает.
 - Для `D02` precision важнее recall: спорные случаи подавляются.
 - На 9 reference-протоколах нет грубых ложных обвинений.
@@ -537,6 +678,7 @@ PY
 - `mnn`;
 - `atc`;
 - `keywords`;
+- `defect_scopes`: `train_defects`, `full_defects`;
 - `is_noise`;
 - `source_quote`.
 
@@ -601,6 +743,22 @@ OCR должен стабильно выделять:
 - какие секции не найдены;
 - confidence/proxy quality, если доступно.
 
+Секции ГРЛС должны иметь достаточно точный `section_kind`, чтобы scope мог отсечь их
+до dense search:
+
+- `drug_indications`;
+- `drug_contraindications`;
+- `drug_cautions`;
+- `drug_interactions`;
+- `drug_dosage`;
+- `drug_age_limits`;
+- `drug_duration`.
+
+Для `index_semantic_train` не включать `drug_contraindications`, `drug_cautions` и
+`drug_interactions`, пока соответствующих дефектов нет в train scope. `drug_dosage`
+включать только для маршрута D24, если эксперимент действительно проверяет не только
+наличие, но и корректность указанной дозы.
+
 ## 7. Query planning
 
 Ответственный агент: `Query Planner Agent`.
@@ -612,6 +770,7 @@ OCR должен стабильно выделять:
 
 Для одного дефекта строить:
 
+- `defect_scope`: активный режим;
 - `clinical_query`: смысловой запрос;
 - `keyword_query`: точные якоря;
 - `negative_query`: что не должно попасть;
@@ -623,6 +782,7 @@ OCR должен стабильно выделять:
 ```json
 {
   "defect_code": "D02",
+  "defect_scope": "train_defects",
   "clinical_query": "обоснование диагноза хронический гастрит морфологический диагноз гистология биопсия H. pylori",
   "keyword_query": "гистолог* биопс* морфолог* Helicobacter pylori H. pylori",
   "filters": {
@@ -633,6 +793,51 @@ OCR должен стабильно выделять:
   "expected_chunk_types": ["semantic_fact", "source_passage", "defect_evidence"]
 }
 ```
+
+### Scope-aware planning
+
+Порядок планирования должен быть строгим:
+
+1. Загрузить `DefectScope`.
+2. Отфильтровать словарь до допустимых кодов.
+3. Построить кандидатов только для этих кодов.
+4. Для каждого кандидата загрузить route profile.
+5. Не создавать query, если route равен `structural_only`.
+6. Для `rag_required`/`rag_optional` выбрать разрешенные источники и секции.
+7. Выполнить retrieval с hard filters по scope, популяции и section kind.
+
+Пример различия запросов:
+
+```json
+{
+  "scope": "train_defects",
+  "defect_code": "D24",
+  "route": "structural_only",
+  "rag_queries": []
+}
+```
+
+```json
+{
+  "scope": "full_defects",
+  "defect_code": "D18",
+  "route": "rag_required",
+  "clinical_query": "противопоказан ли назначенный препарат этому пациенту",
+  "filters": {
+    "doc_type": ["грлс"],
+    "drug": ["from_protocol"],
+    "section_kind": [
+      "drug_contraindications",
+      "drug_age_limits",
+      "drug_cautions"
+    ]
+  }
+}
+```
+
+Если код не входит в scope, planner должен вернуть машинно различимый статус
+`out_of_scope`, а не пустой результат поиска. Это важно для трассировки: будет понятно,
+что проверка намеренно не запускалась, а не сломалась.
 
 ### Query expansion
 
@@ -756,12 +961,18 @@ EVIDENCE PACK FOR D02
 
 Перед вызовом 35B собрать кандидатов:
 
+- только из активного `DefectScope`;
 - по пустым разделам и простым правилам;
 - по признакам текста;
 - по routes;
 - по retrieval evidence.
 
 35B получает не 64 дефекта сразу, а 3-10 релевантных кандидатов.
+
+Для `train_defects` enum допустимых кодов строится из
+`data/knowledge/defect_scopes/train_defects.json`. Для `full_defects` - из
+`data/dictionary.json`. Ответ с кодом вне enum считается ошибкой контракта и не
+преобразуется в дефект.
 
 ### JSON schema
 
@@ -811,15 +1022,19 @@ EVIDENCE PACK FOR D02
 - `docs/rag_semantic_retrieval_benchmark.md` - retrieval-метрики;
 - `data/knowledge/rag_eval/gold_queries.jsonl` - gold queries;
 - `data/knowledge/query_expansions.json` - расширения запросов;
+- `data/knowledge/defect_scopes/train_defects.json` - воспроизводимый train scope;
+- `data/knowledge/defect_routes.json` - маршруты и источники по коду и scope;
 - `data/knowledge/semantic_chunks.jsonl` - опциональный промежуточный слой;
-- `data/knowledge/index_semantic/` - экспериментальный индекс, не заменять текущий.
+- `data/knowledge/index_semantic_train/` - slim index для train scope;
+- `data/knowledge/index_semantic_full/` - полный экспериментальный индекс.
 
-### Почему отдельный `index_semantic`
+### Почему отдельные semantic indexes
 
 Чтобы не ломать текущий рабочий индекс и можно было сравнить:
 
 - current index;
-- semantic index;
+- semantic train index;
+- semantic full index;
 - semantic index with fact chunks;
 - semantic index with rerank.
 
@@ -840,9 +1055,11 @@ EVIDENCE PACK FOR D02
 
 ### Спринт 2. Semantic chunking MVP
 
-1. Очистить КР от библиографии/оглавления.
-2. Добавить `section_kind`.
-3. Создать первые semantic fact chunks:
+1. Собрать и зафиксировать `train_defects.json`.
+2. Создать `defect_routes.json` и проверить, что все 28 train-кодов имеют route.
+3. Очистить КР от библиографии/оглавления.
+4. Добавить `section_kind` и `defect_scopes`.
+5. Создать первые semantic fact chunks:
    - диагноз морфологический;
    - гистология/биопсия;
    - H. pylori;
@@ -850,10 +1067,11 @@ EVIDENCE PACK FOR D02
    - тревожные симптомы детей;
    - стандартные исследования;
    - базовые схемы терапии.
-4. Собрать `index_semantic`.
-5. Прогнать 20 smoke queries.
+6. Собрать `index_semantic_train` и `index_semantic_full`.
+7. Прогнать 20 smoke queries в каждом scope.
 
-Гейт: diagnosis queries достают правильные клинические фрагменты в top-3.
+Гейт: diagnosis queries достают правильные клинические фрагменты в top-3; в
+`train_defects` нет full-only drug sections.
 
 ### Спринт 3. Retrieval benchmark
 
@@ -861,12 +1079,14 @@ EVIDENCE PACK FOR D02
 2. Реализовать или временно собрать evaluation script.
 3. Сравнить:
    - current index;
-   - semantic source-only;
-   - semantic + fact chunks;
-   - semantic + fact chunks + rerank.
+   - semantic train source-only;
+   - semantic train + fact chunks;
+   - semantic full + fact chunks;
+   - semantic train/full + rerank.
 4. Выбрать лучшую конфигурацию.
 
-Гейт: semantic retrieval явно лучше current retrieval по hit@3/noise/wrong_population.
+Гейт: semantic retrieval явно лучше current retrieval по
+hit@3/noise/wrong_population/out_of_scope.
 
 ### Спринт 4. 35B judge over evidence packs
 
@@ -875,9 +1095,10 @@ EVIDENCE PACK FOR D02
 3. Прогнать 40 train-протоколов:
    - current index + 9B;
    - current index + 35B;
-   - semantic index + 9B;
-   - semantic index + 35B.
+   - semantic train index + 9B;
+   - semantic train index + 35B.
 4. Разобрать FP по красным дефектам.
+5. Отдельно прогнать full-scope smoke-набор, не смешивая его с train F1.
 
 Гейт: full hypothesis дает прирост без шквала ложных D02/D13/D18.
 
@@ -895,6 +1116,7 @@ EVIDENCE PACK FOR D02
 Текущий baseline:
 
 ```bash
+BEGOOD_DEFECT_SCOPE=train_defects \
 uv run python scripts/eval_compare.py --file data/dataset/dataset.xlsx --split train --limit 40 --light light-core --heavy rag-heavy
 ```
 
@@ -906,13 +1128,20 @@ LLM_API_KEY=... \
 BEGOOD_LLM_PROVIDER=vllm \
 BEGOOD_EMBED_PROVIDER=ollama \
 BEGOOD_HEAVY_MODEL=MODEL_NAME \
+BEGOOD_DEFECT_SCOPE=train_defects \
 uv run python scripts/eval_compare.py --file data/dataset/dataset.xlsx --split train --limit 40 --light light-core --heavy rag-heavy
 ```
 
 Пересборка экспериментального индекса должна быть отдельной командой, например:
 
 ```bash
-uv run python scripts/build_semantic_rag_index.py --out data/knowledge/index_semantic
+uv run python scripts/build_semantic_rag_index.py \
+  --scope train_defects \
+  --out data/knowledge/index_semantic_train
+
+uv run python scripts/build_semantic_rag_index.py \
+  --scope full_defects \
+  --out data/knowledge/index_semantic_full
 ```
 
 Запуск с semantic index лучше сделать через env:
@@ -1020,9 +1249,12 @@ Semantic fact chunks могут начать подменять источник
 Эксперимент завершен, когда есть:
 
 - smoke report по remote 35B;
+- воспроизводимый `train_defects.json` с 28 кодами и fingerprint датасета;
+- route coverage report для обоих scopes;
 - semantic corpus inventory;
-- experimental `index_semantic`;
+- experimental `index_semantic_train` и `index_semantic_full`;
 - retrieval benchmark до/после;
+- доказательство `out_of_scope@k = 0` для train retrieval;
 - product benchmark по четырем конфигурациям A/B/C/D;
 - traces для спорных случаев;
 - финальное решение `GO`, `PARTIAL` или `NO-GO`;

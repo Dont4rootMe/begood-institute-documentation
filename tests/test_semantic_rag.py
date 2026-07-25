@@ -303,3 +303,16 @@ def test_batch_selection_is_uniform_and_limits_empty_fields() -> None:
     assert [row["score"] for row in selected] == [16, 24, 34, 44, 53, 62, 72, 81, 94, 100]
     assert all(row["empty_fields"] <= 1 for row in selected)
     assert len({row["row_id"] for row in selected}) == 10
+
+
+def test_batch_selection_can_filter_augmented_source() -> None:
+    selected = select_uniform(
+        REPO_ROOT / "data/dataset/dataset_augmented_v2.xlsx",
+        split="train",
+        count=10,
+        max_empty=0,
+        source="synthetic_aug_v2",
+    )
+    assert len(selected) == 10
+    assert all(row["source"] == "synthetic_aug_v2" for row in selected)
+    assert all(row["empty_fields"] == 0 for row in selected)

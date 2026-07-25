@@ -239,7 +239,7 @@ def main() -> int:
         "configuration": {
             "row_id": args.row_id,
             "split": args.split,
-            "dataset": str(args.dataset.relative_to(REPO_ROOT)),
+            "dataset": str(args.dataset.resolve().relative_to(REPO_ROOT)),
             "scope": args.scope,
             "index": str(args.index.resolve().relative_to(REPO_ROOT)),
             "llm_provider": llm_client.llm_provider(),

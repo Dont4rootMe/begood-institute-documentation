@@ -1,16 +1,23 @@
 {
   "scope": "full_defects",
-  "chunks": 5,
+  "chunks": 1351,
   "chunk_types": {
+    "source_passage": 870,
+    "drug_section": 456,
+    "standard_atomic": 20,
     "semantic_fact": 2,
     "defect_evidence": 3
   },
   "doc_types": {
+    "кр": 850,
+    "грлс": 456,
+    "стандарт": 40,
     "fact": 5
   },
   "populations": {
-    "adults": 2,
-    "any": 3
+    "adults": 428,
+    "children": 464,
+    "any": 459
   },
   "out_of_scope": 0
 }

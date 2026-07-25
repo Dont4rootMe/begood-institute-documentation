@@ -43,6 +43,7 @@ def select_uniform(
     split: str,
     count: int,
     max_empty: int,
+    source: str | None = None,
 ) -> list[dict[str, Any]]:
     sheet = load_workbook(dataset, data_only=True, read_only=True)["Датасет"]
     rows = sheet.iter_rows(values_only=True)
@@ -51,6 +52,8 @@ def select_uniform(
     candidates: list[dict[str, Any]] = []
     for row in rows:
         if _cell(row[by_name["split"]]) != split:
+            continue
+        if source and _cell(row[by_name["Источник"]]) != source:
             continue
         try:
             score = int(float(row[by_name["Балл СКК"]]))
@@ -285,6 +288,10 @@ def main() -> int:
     parser.add_argument("--max-empty", type=int, default=1)
     parser.add_argument("--scope", default="train_defects")
     parser.add_argument(
+        "--source",
+        help="если задано, выбирать только строки с этим значением колонки Источник",
+    )
+    parser.add_argument(
         "--index",
         type=Path,
         default=REPO_ROOT / "data/knowledge/index_semantic_train",
@@ -299,7 +306,11 @@ def main() -> int:
     )
     args = parser.parse_args()
     selection = select_uniform(
-        args.dataset, split=args.split, count=args.count, max_empty=args.max_empty
+        args.dataset,
+        split=args.split,
+        count=args.count,
+        max_empty=args.max_empty,
+        source=args.source,
     )
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "selection.json").write_text(

@@ -1,0 +1,82 @@
+[
+  {
+    "row_id": "825",
+    "score": 38,
+    "band": "плохой",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 38.0
+  },
+  {
+    "row_id": "680",
+    "score": 45,
+    "band": "плохой",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 44.889
+  },
+  {
+    "row_id": "741",
+    "score": 52,
+    "band": "плохой",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 51.778
+  },
+  {
+    "row_id": "678",
+    "score": 59,
+    "band": "плохой",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 58.667
+  },
+  {
+    "row_id": "690",
+    "score": 66,
+    "band": "средний",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 65.556
+  },
+  {
+    "row_id": "693",
+    "score": 72,
+    "band": "средний",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 72.444
+  },
+  {
+    "row_id": "687",
+    "score": 80,
+    "band": "средний",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 79.333
+  },
+  {
+    "row_id": "900",
+    "score": 89,
+    "band": "хороший",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 86.222
+  },
+  {
+    "row_id": "679",
+    "score": 94,
+    "band": "хороший",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 93.111
+  },
+  {
+    "row_id": "610",
+    "score": 100,
+    "band": "хороший",
+    "empty_fields": 0,
+    "source": "synthetic_aug_v2",
+    "target_score": 100.0
+  }
+]

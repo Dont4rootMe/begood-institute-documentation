@@ -88,27 +88,27 @@ rule/fact-архитектуре из первого плана.
 - `PARTIAL`: semantic RAG нужен, но часть дефектов все равно лучше закрывать правилами.
 - `NO-GO`: сильная модель не компенсирует необходимость fact/rule-архитектуры.
 
-## 4. Удаленная Qwen 35B
+## 4. Переключаемый inference provider: Ollama или удаленная Qwen 35B
 
 Ответственный агент: `Remote Model Agent`.
 
 ### Что нужно выяснить
 
-- URL удаленного сервера.
-- API-совместимость:
-  - Ollama-compatible `/api/generate` и `/api/embed`;
-  - или OpenAI-compatible `/v1/chat/completions`;
-  - или другой формат.
-- Точное имя модели, например `qwen3.5:35b`, `qwen3-35b`, `qwen2.5-35b-instruct`.
-- Нужна ли авторизация.
+- `LLM_BASE_URL` удаленного сервера.
+- `LLM_API_KEY` для bearer-авторизации.
+- Точное имя модели из `GET {LLM_BASE_URL}/models`.
 - Контекстное окно модели.
-- Поддерживает ли structured JSON output.
+- Поддерживает ли сервер OpenAI/vLLM-compatible endpoint:
+  - `GET /models`;
+  - `POST /chat/completions`.
+- Поддерживает ли structured JSON output нативно или JSON придется требовать промптом.
 - Поддерживает ли `temperature = 0`.
-- Есть ли отдельная embedding-модель на сервере.
+- Есть ли отдельный `/embeddings`. Если нет, dense embeddings для RAG оставляем локально
+  через Ollama `bge-m3`.
 
 ### Текущее состояние кода
 
-В `protocol_quality/heavy/llm_client.py` уже есть env-настройки:
+Сейчас `protocol_quality/heavy/llm_client.py` завязан на локальный Ollama lifecycle:
 
 - `OLLAMA_HOST`;
 - `BEGOOD_HEAVY_MODEL`;
@@ -116,38 +116,330 @@ rule/fact-архитектуре из первого плана.
 - `BEGOOD_EMBED_MODEL`;
 - `OLLAMA_MODELS`.
 
-Если удаленный сервер Ollama-compatible и модель видна в `/api/tags`, можно будет
-проверять гипотезу почти без архитектурных изменений.
+Для эксперимента нужен условный переключатель provider-а:
+
+- `BEGOOD_LLM_PROVIDER=ollama` - текущий локальный режим;
+- `BEGOOD_LLM_PROVIDER=vllm` - удаленная модель через интерфейс:
+  - `LLM_BASE_URL`;
+  - `LLM_API_KEY`;
+  - `GET /models`;
+  - `POST /chat/completions`.
+
+Отдельно нужен provider для embeddings:
+
+- `BEGOOD_EMBED_PROVIDER=ollama` - локальный `bge-m3`, дефолт для эксперимента;
+- `BEGOOD_EMBED_PROVIDER=vllm` - только если удаленный сервер дает совместимый
+  `/embeddings`.
+
+Это важно: удаленная 35B нужна как генеративный судья, но текущий dense retrieval вызывает
+`client.embed()`. Если vLLM-клиент будет chat-only, embeddings надо явно делегировать
+локальному Ollama-клиенту или отдельному embedding provider-у.
 
 ### Потенциальные доработки клиента
 
-Если сервер удаленный, текущий `llm_client.session()` может пытаться делать `ollama pull`
-для модели, если не найдет точное имя в `/api/tags`. Для эксперимента нужен безопасный
-remote mode:
+В `llm_client.py` лучше сохранить публичный контракт, которым уже пользуется код:
 
-- `BEGOOD_REMOTE_LLM=1`;
-- не запускать локальный `ollama serve`;
-- не делать `ollama pull`;
-- только проверять доступность `/api/tags` или `/api/generate`;
-- поддержать auth header, если нужен:
-  - `BEGOOD_LLM_AUTH_HEADER`;
-  - или `BEGOOD_LLM_API_KEY`.
+- `session(...)`;
+- `Client.generate(...) -> tuple[str, float]`;
+- `Client.json(...) -> tuple[Any, float]`;
+- `Client.embed(...) -> list[list[float]]`.
+
+А внутри сделать provider-ветвление.
+
+#### OllamaProvider
+
+Текущий режим:
+
+- запускает `ollama serve`, если нужно;
+- проверяет `/api/tags`;
+- делает `ollama pull`;
+- вызывает `/api/generate`;
+- вызывает `/api/embed`.
+
+#### VllmProvider
+
+Новый режим по интерфейсу, который уже есть на сервере:
+
+- читает `LLM_BASE_URL = os.environ["LLM_BASE_URL"].rstrip("/")`;
+- читает `LLM_API_KEY = os.environ["LLM_API_KEY"]`;
+- создает `requests.Session()`;
+- ставит `session.trust_env = False`;
+- добавляет headers:
+  - `Authorization: Bearer {LLM_API_KEY}`;
+  - `Content-Type: application/json`;
+- `list_models()` делает `GET {BASE_URL}/models`;
+- `chat()` делает `POST {BASE_URL}/chat/completions`;
+- payload:
+  - `model`;
+  - `messages`;
+  - `temperature`;
+  - `max_tokens`, дефолт `16384`;
+- ответ берет из `data["choices"][0]["message"]["content"]`.
+
+#### Известный контракт удаленного интерфейса
+
+API сейчас считаем не гипотетическим, а заданным предоставленным примером. Проверять
+подключение в этой итерации не нужно; планируем реализацию по форме этого клиента.
+
+Минимальные зависимости:
+
+- стандартная библиотека: `os`, `time`, `typing.Any`;
+- HTTP-клиент: `requests`;
+- `from __future__ import annotations` в реальном файле, если нужен postponed evaluation
+  аннотаций.
+
+Ожидаемые переменные окружения:
+
+- `LLM_BASE_URL` - базовый URL API, нормализуется через `.rstrip("/")`;
+- `LLM_API_KEY` - bearer token;
+- `BEGOOD_LLM_PROVIDER=vllm` - наш флаг выбора удаленного provider-а;
+- `BEGOOD_HEAVY_MODEL` - опционально, конкретная модель; если не задана, берется первая
+  модель из `list_models()`;
+- `BEGOOD_EMBED_PROVIDER=ollama` - рекомендуемый дефолт, потому что предоставленный
+  интерфейс описывает chat-completions, а не embeddings.
+
+Поведение при отсутствии env:
+
+- в notebook/example-клиенте `os.environ["LLM_BASE_URL"]` и `os.environ["LLM_API_KEY"]`
+  падают сразу при импорте;
+- в продуктовом `protocol_quality/heavy/llm_client.py` лучше падать только если выбран
+  `BEGOOD_LLM_PROVIDER=vllm`, чтобы локальный Ollama-режим не требовал удаленные env;
+- ошибка должна быть явной: какой env отсутствует и какой provider выбран.
+
+Константы удаленного клиента:
+
+```python
+BASE_URL = os.environ["LLM_BASE_URL"].rstrip("/")
+API_KEY = os.environ["LLM_API_KEY"]
+DEFAULT_MAX_TOKENS = 16384
+```
+
+`DEFAULT_MAX_TOKENS = 16384` важно сохранить для 35B-судьи: медицинский evidence pack,
+JSON-ответы и несколько кандидатов могут быть длиннее текущих коротких локальных запросов.
+При этом в местах, где нужен короткий ответ, `max_tokens` передается явно меньше.
+
+Базовый system prompt из предоставленного интерфейса:
+
+```text
+Отвечай на русском языке.
+
+Если запрос требует написать код, скрипт, команды, конфигурацию, YAML,
+Dockerfile, Helm chart или SQL, выдай полный готовый результат почти без
+пояснений. Не переводи имена переменных, API, JSON-поля, пути, команды и код.
+```
+
+Для медицинского judge поверх него добавляется доменный `system`, но базовый prompt
+должен оставаться первым слоем: русский язык и запрет переводить API/JSON-поля полезны
+для стабильного structured output.
+
+Сессия:
+
+```python
+def create_session() -> requests.Session:
+    session = requests.Session()
+    session.trust_env = False
+    session.headers.update(
+        {
+            "Authorization": f"Bearer {API_KEY}",
+            "Content-Type": "application/json",
+        }
+    )
+    return session
+```
+
+Требования к сессии:
+
+- `trust_env = False` сохраняем: клиент не должен внезапно подхватить системные proxy/env
+  настройки ноутбука или окружения;
+- `Authorization` всегда `Bearer`;
+- `Content-Type` всегда `application/json`;
+- глобальный `SESSION` допустим для простого клиента, но в продуктовом provider-е лучше
+  хранить session внутри экземпляра `VllmProvider`, чтобы тесты могли создавать несколько
+  клиентов с разными base URL.
+
+`list_models()`:
+
+```python
+GET {BASE_URL}/models
+timeout=(5, 30)
+```
+
+Ожидаемый ответ:
+
+```json
+{
+  "data": [
+    {"id": "model-name"}
+  ]
+}
+```
+
+Алгоритм:
+
+- сделать `SESSION.get(f"{BASE_URL}/models", timeout=(5, 30))`;
+- вызвать `response.raise_for_status()`;
+- взять `item["id"]` для всех элементов `response.json().get("data", [])`, где `id`
+  непустой;
+- если список пустой, поднять `RuntimeError("vLLM не вернул ни одной модели")`;
+- вернуть `list[str]`;
+- в продуктовой реализации желательно кешировать результат на время процесса, потому что
+  `chat(model=None)` иначе будет ходить в `/models` перед каждым запросом.
+
+`normalize_messages(messages)`:
+
+- принимает `list[dict[str, str]]`;
+- делает копии словарей, чтобы не мутировать входной список;
+- если первый message имеет `role == "system"`, заменяет его на system message:
+  - `DEFAULT_SYSTEM_PROMPT`;
+  - пустая строка;
+  - исходный system content;
+- если первого system message нет, вставляет default system prompt в начало;
+- все остальные сообщения сохраняет как есть;
+- роли ожидаются OpenAI-style: `system`, `user`, `assistant`.
+
+Это нужно, чтобы доменные prompts могли передавать свой `system`, но при этом общий
+контракт "отвечай по-русски, не переводи JSON/API/код" не терялся.
+
+`chat(messages, model=None, temperature=0.0, max_tokens=16384)`:
+
+- `selected_model = model or list_models()[0]`;
+- payload:
+
+```json
+{
+  "model": "selected_model",
+  "messages": ["normalized messages"],
+  "temperature": 0.0,
+  "max_tokens": 16384
+}
+```
+
+- endpoint: `POST {BASE_URL}/chat/completions`;
+- timeout: `(10, 900)`;
+- после ответа:
+  - измерить elapsed через `time.perf_counter()`;
+  - вызвать `response.raise_for_status()`;
+  - распарсить `response.json()`;
+  - достать `data["choices"][0]["message"]["content"]`;
+  - если структура неожиданная, поднять `RuntimeError(f"Неожиданный ответ vLLM: {data}")`.
+
+Возвращаемый dict:
+
+```python
+{
+    "model": selected_model,
+    "content": content,
+    "usage": data.get("usage", {}) or {},
+    "elapsed_seconds": round(elapsed, 3),
+    "raw": data,
+}
+```
+
+Для интеграции в существующий код это маппится так:
+
+- `generate(...)` возвращает `(result["content"].strip(), result["elapsed_seconds"] * 1000)`;
+- `json(...)` вызывает `generate(...)`, затем `json.loads(content)`;
+- `usage` и `raw` пока можно хранить в trace/debug, но не обязательно прокидывать в
+  `Defect`;
+- `elapsed_seconds` полезно логировать в RAG trace.
+
+В текущем примере есть debug `print(...)`:
+
+- `GET {BASE_URL}/models`;
+- `Модели: [...]`;
+- `POST {BASE_URL}/chat/completions model=... max_tokens=...`;
+- `Ответ получен за ... сек.`;
+- `LLM_BASE_URL = ...`;
+- `LLM_API_KEY задан = ...`;
+- время чтения env.
+
+В продуктовой реализации лучше сделать это через `logging` или флаг verbose, чтобы
+обычный backend не писал секреты и шум в stdout. Значение `LLM_API_KEY` никогда не
+логировать, только boolean "задан/не задан".
+
+Системный промпт можно нормализовать так же, как в готовом интерфейсе:
+
+- всегда отвечать на русском;
+- не переводить имена переменных, API, JSON-поля, пути, команды и код.
+
+#### Сохранение совместимости
+
+Для остального кода `VllmProvider.generate(prompt, system=...)` должен выглядеть как
+старый Ollama-клиент:
+
+```python
+messages = []
+if system:
+    messages.append({"role": "system", "content": system})
+messages.append({"role": "user", "content": prompt})
+result = chat(messages, model=model, temperature=temperature, max_tokens=max_tokens)
+return result["content"], result["elapsed_seconds"] * 1000
+```
+
+`VllmProvider.json(...)`:
+
+- если сервер поддерживает JSON mode/structured output - использовать его;
+- если не поддерживает - добавлять в prompt требование вернуть только JSON по схеме;
+- затем парсить `json.loads`;
+- при обрыве использовать текущую salvage-логику.
+
+`VllmProvider.embed(...)`:
+
+- если есть удаленный `/embeddings` - использовать его;
+- если нет - делегировать локальному Ollama embedding provider-у;
+- если локальный embedding provider недоступен - retrieval деградирует до BM25/exact
+  channel, но детектор не должен падать.
 
 Это отдельная небольшая задача, не часть пересборки индекса.
 
-### Smoke tests
+### Будущие smoke tests
 
-Команда для Ollama-compatible сервера:
+Сейчас API не проверяем. Этот блок - runbook на момент, когда будут доступны
+`LLM_BASE_URL` и `LLM_API_KEY`.
+
+Проверка env:
 
 ```bash
-OLLAMA_HOST=http://REMOTE:11434 \
+LLM_BASE_URL=https://REMOTE/v1 \
+LLM_API_KEY=... \
+BEGOOD_LLM_PROVIDER=vllm \
+uv run python -c "import os, time; t=time.perf_counter(); print('LLM_BASE_URL =', os.environ.get('LLM_BASE_URL')); print('LLM_API_KEY задан =', bool(os.environ.get('LLM_API_KEY'))); print(f'Чтение ENV: {(time.perf_counter()-t)*1000:.3f} мс')"
+```
+
+Проверка списка моделей:
+
+```bash
+LLM_BASE_URL=https://REMOTE/v1 \
+LLM_API_KEY=... \
+BEGOOD_LLM_PROVIDER=vllm \
+uv run python -c "from protocol_quality.heavy import llm_client; print(llm_client.list_models())"
+```
+
+Проверка chat:
+
+```bash
+LLM_BASE_URL=https://REMOTE/v1 \
+LLM_API_KEY=... \
+BEGOOD_LLM_PROVIDER=vllm \
 BEGOOD_HEAVY_MODEL=MODEL_NAME \
-uv run python -m protocol_quality.heavy.llm_client
+uv run python - <<'PY'
+from protocol_quality.heavy import llm_client
+from protocol_quality.heavy.llm_client import session
+
+with session(model=llm_client.heavy_model()) as client:
+    answer, ms = client.generate(
+        "Проверка подключения. Ответь только словом ОК.",
+        system="Ответь на русском языке только словом ОК.",
+        max_tokens=32,
+    )
+    print(answer, round(ms))
+PY
 ```
 
 Минимальная проверка:
 
 - модель отвечает на короткий вопрос;
+- `GET /models` возвращает модель 35B;
 - JSON schema возвращается валидным JSON;
 - latency приемлема;
 - длинный medical prompt не обрывается;
@@ -538,7 +830,7 @@ EVIDENCE PACK FOR D02
 ### Спринт 1. Remote 35B smoke
 
 1. Получить URL, имя модели и способ авторизации.
-2. Проверить `/api/tags` или аналог.
+2. Проверить `GET /models`.
 3. Проверить generate.
 4. Проверить JSON schema.
 5. Проверить длинный medical prompt.
@@ -609,7 +901,10 @@ uv run python scripts/eval_compare.py --file data/dataset/dataset.xlsx --split t
 Remote 35B на текущем индексе:
 
 ```bash
-OLLAMA_HOST=http://REMOTE:11434 \
+LLM_BASE_URL=https://REMOTE/v1 \
+LLM_API_KEY=... \
+BEGOOD_LLM_PROVIDER=vllm \
+BEGOOD_EMBED_PROVIDER=ollama \
 BEGOOD_HEAVY_MODEL=MODEL_NAME \
 uv run python scripts/eval_compare.py --file data/dataset/dataset.xlsx --split train --limit 40 --light light-core --heavy rag-heavy
 ```
@@ -624,7 +919,10 @@ uv run python scripts/build_semantic_rag_index.py --out data/knowledge/index_sem
 
 ```bash
 BEGOOD_RAG_INDEX_DIR=data/knowledge/index_semantic \
-OLLAMA_HOST=http://REMOTE:11434 \
+LLM_BASE_URL=https://REMOTE/v1 \
+LLM_API_KEY=... \
+BEGOOD_LLM_PROVIDER=vllm \
+BEGOOD_EMBED_PROVIDER=ollama \
 BEGOOD_HEAVY_MODEL=MODEL_NAME \
 uv run python scripts/eval_compare.py --file data/dataset/dataset.xlsx --split train --limit 40 --light light-core --heavy rag-heavy
 ```
@@ -700,14 +998,22 @@ Semantic fact chunks могут начать подменять источник
 
 ### API incompatibility
 
-Удаленный сервер может быть не Ollama-compatible.
+Удаленный сервер работает не как Ollama, а как vLLM/OpenAI-compatible chat API.
+Главный риск - случайно смешать два жизненных цикла: локальный Ollama должен стартовать и
+качать модели, а удаленный vLLM - нет.
 
 Митигация:
 
 - сделать thin provider interface;
 - `OllamaProvider`;
-- `OpenAICompatibleProvider`;
-- общий метод `generate_json`.
+- `VllmProvider`;
+- общий метод `generate_json`;
+- общий публичный контракт `Client.generate/json/embed`;
+- `BEGOOD_LLM_PROVIDER=ollama|vllm`;
+- `BEGOOD_EMBED_PROVIDER=ollama|vllm`;
+- для `vllm` не вызывать `ollama serve` и `ollama pull`;
+- embeddings держать отдельным provider-ом, потому что chat-completions API может не
+  иметь `/embeddings`.
 
 ## 15. Definition of Done
 
@@ -731,4 +1037,3 @@ Semantic fact chunks могут начать подменять источник
 - Не доверяем 35B без evidence pack.
 - Не оцениваем успех только по красивым ответам модели.
 - Не смешиваем этот эксперимент с продуктовым включением `rag-heavy` без gate.
-

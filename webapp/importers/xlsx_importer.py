@@ -41,11 +41,11 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from webapp.importers import (
     ParseResult,
+    _normalise_key,
     build_field_lookup,
     collect_values,
-    resolve_field,
 )
-from webapp.importers.grid import header_items, items_from_grid, key_value_items, score
+from webapp.importers.grid import header_items, key_value_items, score
 
 #: Guard against a decompression bomb: a small .xlsx can expand into an enormous sheet.
 #: The reference implementation had no such bound anywhere on the upload path.
@@ -136,6 +136,65 @@ def _sheet_rows(sheet: Any) -> tuple[list[list[str]], bool]:
     return rows, truncated
 
 
+def _first_record(rows: Sequence[Sequence[str]]) -> list[tuple[str, Any]]:
+    """Header row + the FIRST data row, as one (column, value) pair per column.
+
+    `grid.header_items` joins every data row of a column together with newlines — the
+    right thing when the sheet IS a table, the wrong thing for `dataset.xlsx`, where each
+    row is a whole separate protocol and the form holds exactly one. Joining all 609 was
+    the bug: «Пол» became «ММЖЖМ…» and «Возраст» «336237…» — the whole training set poured
+    into one form. `_sheet_rows` has already dropped empty rows, so `rows[1]` is the first
+    protocol that carries content.
+    """
+    header, data = rows[0], rows[1]
+    return [
+        (name, data[index] if index < len(data) else "")
+        for index, name in enumerate(header)
+        if str(name).strip()
+    ]
+
+
+def _dataset_columns(items: Iterable[tuple[str, Any]]) -> list[tuple[str, Any]]:
+    """Apply the two column rules `dataset.xlsx` needs.
+
+    Both key off the same normalisation every incoming key already gets, so casing and
+    `ё`/`е` never make a column miss:
+
+      * `МКБ10` (and `МКБ-10`) is aliased onto the `icd10` field it belongs to;
+      * the customer's grading columns are DROPPED — kept out of `values`, and kept out
+        of the "unknown fields" warning, which would otherwise make a correct parse read
+        like it went wrong.
+    """
+    columns: list[tuple[str, Any]] = []
+    for key, value in items:
+        norm = _normalise_key(str(key))
+        if norm in _GROUND_TRUTH:
+            continue
+        columns.append((_COLUMN_ALIASES.get(norm, key), value))
+    return columns
+
+
+def _sheet_items(
+    rows: Sequence[Sequence[str]], lookup: Mapping[str, dict[str, Any]]
+) -> tuple[list[tuple[str, Any]], int]:
+    """Read one sheet into (items, score), with the dataset-specific handling applied.
+
+    Layout is chosen exactly as `grid.items_from_grid` chooses it — key/value vs.
+    header+row, by which reading resolves more form fields, ties going to key/value — but
+    when header+row wins we import only the first protocol (`_first_record`) rather than
+    every row joined together. The score is recomputed on the final columns so that
+    aliasing `МКБ10` and dropping the grading columns are reflected when the best-scoring
+    sheet of a workbook is chosen.
+    """
+    key_value = key_value_items(rows)
+    if len(rows) >= 2 and score(header_items(rows), lookup) > score(key_value, lookup):
+        items = _first_record(rows)
+    else:
+        items = key_value
+    items = _dataset_columns(items)
+    return items, score(items, lookup)
+
+
 def parse(raw: bytes, filename: str, form_schema: Mapping[str, Any]) -> ParseResult:
     """Parse an XLSX upload into form values plus user-facing warnings."""
     warnings: list[str] = []
@@ -158,6 +217,7 @@ def parse(raw: bytes, filename: str, form_schema: Mapping[str, Any]) -> ParseRes
             "(старый формат .xls не поддерживается) и что файл не повреждён."
         ]
 
+    lookup = build_field_lookup(form_schema)
     try:
         # Every sheet is a candidate; the one resolving the most form fields wins.
         best_items: list[tuple[str, Any]] = []
@@ -172,9 +232,9 @@ def parse(raw: bytes, filename: str, form_schema: Mapping[str, Any]) -> ParseRes
             if not rows:
                 continue
             any_rows = True
-            items, score = items_from_grid(rows, form_schema)
-            if score > best_score:
-                best_items, best_score, best_sheet = items, score, sheet.title
+            items, sheet_score = _sheet_items(rows, lookup)
+            if sheet_score > best_score:
+                best_items, best_score, best_sheet = items, sheet_score, sheet.title
     finally:
         # read_only mode holds the archive open until told otherwise.
         workbook.close()

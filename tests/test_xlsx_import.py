@@ -165,6 +165,73 @@ def test_a_sheet_matching_nothing_says_so(form_schema: dict[str, Any]) -> None:
     assert any("совпал" in w for w in warnings)
 
 
+def test_a_sheet_of_many_protocols_imports_only_the_first(
+    form_schema: dict[str, Any],
+) -> None:
+    """`dataset.xlsx` is 609 protocols under one header, and the form holds exactly one.
+
+    Joining every row's column together is the bug that filled «Пол» with «ММЖЖМ…» and
+    «Возраст» with «336237…»: the whole training set flattened into one form. The header
+    layout must import the FIRST protocol, not all of them.
+    """
+    raw = workbook_bytes(
+        {
+            "Датасет": [
+                ["Пол", "Возраст", "Жалобы"],
+                ["М", "62", "Боль в верхних отделах живота."],
+                ["Ж", "33", "Изжога, отрыжка кислым."],
+                ["М", "41", "Тошнота."],
+            ]
+        }
+    )
+    values, _ = parse(raw, "dataset.xlsx", form_schema)
+
+    assert values["sex"] == "М"
+    assert values["age"] == "62"
+    assert values["complaints"] == "Боль в верхних отделах живота."
+
+
+def test_the_dataset_mkb10_column_maps_to_the_icd10_field(
+    form_schema: dict[str, Any],
+) -> None:
+    """The dataset column is spelled «МКБ10»; the form field is «icd10», labelled «МКБ-10
+    (код и наименование)». Without the alias the column resolves to no field and МКБ-10
+    imports blank — exactly what the broken import showed."""
+    raw = workbook_bytes(
+        {
+            "Датасет": [
+                ["Пол", "МКБ10", "Жалобы"],
+                ["М", "Гастрит неуточненный (K29.7)", "Боль в животе."],
+            ]
+        }
+    )
+    values, _ = parse(raw, "dataset.xlsx", form_schema)
+
+    assert values["icd10"] == "Гастрит неуточненный (K29.7)"
+
+
+def test_the_customers_grading_columns_are_dropped_not_imported(
+    form_schema: dict[str, Any],
+) -> None:
+    """«№», «Оценка СКК», «Дефекты (эталон)», «split» … are the customer's answer key, not
+    the protocol. They must not reach the form, and must not surface as an «unknown fields»
+    warning that reads like the parse went wrong when it went exactly right."""
+    raw = workbook_bytes(
+        {
+            "Датасет": [
+                ["№", "Оценка СКК", "Дефекты (эталон)", "split", "Пол", "Жалобы"],
+                ["1", "плохой", "D01, D02", "reference", "М", "Боль в животе."],
+            ]
+        }
+    )
+    values, warnings = parse(raw, "dataset.xlsx", form_schema)
+
+    assert values["sex"] == "М"
+    assert "оценка скк" not in values
+    assert not any("Неизвестные поля" in w for w in warnings)
+    assert not any("эталон" in w.lower() for w in warnings)
+
+
 def test_parse_upload_dispatches_xlsx(form_schema: dict[str, Any]) -> None:
     """The registry, not just the module: an .xlsx reaches this parser through the same
     entry point the HTTP layer uses."""

@@ -27,6 +27,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -68,7 +69,9 @@ _SYSTEM = (
     "  • нет дозы, «Нексиум»          → «Нексиум 20 мг» (типовая доза)\n"
     "  • нет длительности, «Де-нол»   → «курс 4–8 недель»\n"
     "  • два препарата одного действия → «достаточно одного ИПП: Париет»\n"
-    "  • сокращение «см.»             → «сантиметров»\n"
+    "  • обрезанные/сокращённые слова → раскрой КАЖДОЕ по контексту поля в полную "
+    "форму: «ПЖК» → «подкожно-жировая клетчатка», «см.» → «сантиметров»; несколько — "
+    "через «; ». Слово, которое уже полное (напр. «вертиго»), не трогай и не повторяй.\n"
     "Отвечай строго JSON по схеме."
 )
 
@@ -114,6 +117,28 @@ class FixCache:
             )
         except OSError as exc:
             logger.warning("не смог записать кэш подсказок %s: %s", self.path, exc)
+
+
+def _norm(text: str) -> str:
+    """Fold to a comparable form for the echo check: case + punctuation are noise."""
+    return re.sub(r"[^\w]+", " ", text.lower()).strip()
+
+
+def _is_echo(suggestion: str, defect: Defect) -> bool:
+    """True when the «suggestion» merely repeats the flagged text and helps no one.
+
+    A defect about a truncated word can carry a false positive — «вертиго» is a complete
+    word the abbreviation detector still flags — and a weak model then echoes it back as
+    the fix. Showing «Подсказка: вертиго» is worse than showing nothing, so an answer that
+    equals the anchored quote or one of the «…»-quoted fragments in the message is dropped.
+    """
+    value = _norm(suggestion)
+    if not value:
+        return True
+    if defect.anchor is not None and defect.anchor.quote and value == _norm(defect.anchor.quote):
+        return True
+    fragments = {_norm(f) for f in re.findall(r"«([^»]+)»", defect.message)}
+    return value in fragments
 
 
 def _label_of(dictionary: Dictionary, code: str) -> str:
@@ -168,6 +193,14 @@ def _build_prompt(
         lines.append(f"  найдено: {d.message}")
         if d.anchor is not None and d.anchor.quote:
             lines.append(f"  фрагмент: {d.anchor.quote}")
+        # The field's text as context: a truncated word can only be expanded («ПЖК» →
+        # «подкожно-жировая клетчатка») from what surrounds it, so the raw fragment alone
+        # is not enough — without this the model can only echo the flagged word back.
+        field = (d.anchor.field_id if d.anchor is not None else None) or d.criterion_id
+        text = values.get(field)
+        if isinstance(text, str) and text.strip():
+            snippet = " ".join(text.split())[:400]
+            lines.append(f"  контекст: {snippet}")
     hints = _inn_hints(values)
     if hints:
         pairs = "; ".join(f"{brand} → {inn}" for brand, inn in hints.items())
@@ -223,7 +256,7 @@ def attach_fix_suggestions(
                 continue
             target = by_id.get(str(item.get("id", "")))
             text = str(item.get("рекомендация", "")).strip()
-            if target is not None and text:
+            if target is not None and text and not _is_echo(text, target):
                 resolved[target.id] = text
                 cache.set(target, text)
         cache.save()

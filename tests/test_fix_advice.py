@@ -107,6 +107,34 @@ def test_cache_persists_to_disk_and_reloads(tmp_path: Path) -> None:
     assert out[0].fix_suggestion == "совет"
 
 
+def test_a_suggestion_that_only_echoes_the_flagged_word_is_dropped() -> None:
+    """«Подсказка: вертиго» под дефектом про обрезанное слово «вертиго» бесполезна —
+    модель просто повторила флаг. Такой эхо-ответ гасится: лучше пусто, чем шум."""
+    d = _defect(
+        id="l-d61-1",
+        code="D61",
+        criterion_id="complaints",
+        message="слова обрезаны до основы, флексия потеряна: «вертиго», «С.» — всего 2",
+        anchor=Anchor(field_id="complaints", start=0, end=7, quote="вертиго"),
+    )
+    client = FakeClient({"l-d61-1": "вертиго"})
+    out = attach_fix_suggestions([d], {"complaints": "… вертиго нет …"}, _DICT, client=client, cache=FixCache())
+    assert out[0].fix_suggestion is None
+
+
+def test_a_real_expansion_is_not_mistaken_for_an_echo() -> None:
+    d = _defect(
+        id="l-d39-1",
+        code="D39",
+        criterion_id="examination",
+        message="слова обрезаны до основы, флексия потеряна: «ПЖК» — всего 1",
+        anchor=Anchor(field_id="examination", start=0, end=3, quote="ПЖК"),
+    )
+    client = FakeClient({"l-d39-1": "подкожно-жировая клетчатка"})
+    out = attach_fix_suggestions([d], {"examination": "… ПЖК развита …"}, _DICT, client=client, cache=FixCache())
+    assert out[0].fix_suggestion == "подкожно-жировая клетчатка"
+
+
 def test_prompt_carries_the_inn_hint_for_a_trade_name_defect() -> None:
     """A D29 fix must be specific — the prompt must offer «Париет → рабепразол»."""
     d = _defect(id="l-d29-1")

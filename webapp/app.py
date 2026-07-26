@@ -288,9 +288,15 @@ def _stored_tier(report: AnalysisReport | None, tier: TierId) -> TierInfo | None
 
 
 #: Тумблер «реальное решение» → какие движки поднимать. False = заглушки (дефолт env),
-#: True = реальные движки. Тяжёлый тир MVP — `llm-heavy-plus` (generic-выбор из словаря
-#: + LLM-сверка полноты), БЕЗ RAG: RAG допиливается на отдельной ветке.
-_REAL_ENGINE: dict[TierId, str] = {"light": "light-plus", "heavy": "llm-heavy-plus"}
+#: True = реальные движки. Лёгкий тир — `light-plus` (детерминированные модули 1–2:
+#: `standard_rules` + `cr_rules`). Тяжёлый тир — `rag-heavy`: LLM-выбор из словаря + RAG
+#: модули 3–4 (`grls_rag` по ГРЛС + `clinical_rag`, заземлённый цитатой из КР). Это и есть
+#: обещанное подсказкой тумблера «правила + RAG + LLM». Требует поднятой Ollama с
+#: эмбеддером `bge-m3` и генеративной моделью (`BEGOOD_HEAVY_MODEL`), индекс — в
+#: `data/knowledge/index/`; прогон занимает ~1 минуту, поэтому это НЕ per-keystroke, а
+#: только по «Проверить». Если движок недоступен — `run_tier` вернёт error-тир, а лёгкий
+#: тир по-прежнему покажет свои находки.
+_REAL_ENGINE: dict[TierId, str] = {"light": "light-plus", "heavy": "rag-heavy"}
 
 
 def _run_tier(

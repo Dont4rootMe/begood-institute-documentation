@@ -332,6 +332,20 @@ _MEDS_WITH_DEFECTS = (
 )
 
 
+def test_the_real_solution_deep_tier_uses_the_rag_engine() -> None:
+    """«Реальное решение» обещает «правила + RAG + LLM», значит тяжёлый тир этого режима
+    должен быть RAG-движком (retrieval из КР/ГРЛС), а не LLM без заземления."""
+    from protocol_quality import registry
+    from webapp.app import _REAL_ENGINE
+
+    assert _REAL_ENGINE["heavy"] == "rag-heavy"
+    assert _REAL_ENGINE["light"] == "light-plus"  # детерминированные модули 1–2 RAG-плана
+
+    heavy = registry.resolve_engine("heavy", override=_REAL_ENGINE["heavy"])
+    assert heavy.name == "rag-heavy"
+    assert heavy.tier == "heavy"
+
+
 def test_heavy_analysis_carries_llm_fix_suggestions(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:

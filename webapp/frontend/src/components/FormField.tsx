@@ -202,7 +202,7 @@ export const FormField = memo(function FormField({
                 <span className="form-field__defect-message">{item.defect.message}</span>
                 {item.defect.fix_suggestion && (
                   <span className="form-field__defect-fix">
-                    <span className="form-field__defect-fix-label">Как исправить:</span>{' '}
+                    <span className="form-field__defect-fix-label">Подсказка:</span>{' '}
                     {item.defect.fix_suggestion}
                   </span>
                 )}

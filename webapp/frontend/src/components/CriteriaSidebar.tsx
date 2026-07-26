@@ -500,7 +500,7 @@ function DefectItem({ defect, severityLabel, located, active, onJump }: DefectIt
 
         {defect.fix_suggestion && (
           <span className="defect__fix">
-            <span className="defect__fix-label">Как исправить:</span> {defect.fix_suggestion}
+            <span className="defect__fix-label">Подсказка:</span> {defect.fix_suggestion}
           </span>
         )}
 

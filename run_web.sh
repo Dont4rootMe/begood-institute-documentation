@@ -23,6 +23,7 @@ FRONTEND_DIR="$ROOT/webapp/frontend"
 BACKEND_PORT=${BEGOOD_PORT:-8002}
 FRONTEND_PORT=${BEGOOD_FRONTEND_PORT:-5173}
 BUILD=0
+MODEL=''
 
 #: Сколько секунд ждём, пока бэкенд начнёт отвечать. Он читает и валидирует справочник
 #: на старте, так что «мгновенно» — это не про него.
@@ -34,6 +35,8 @@ usage() {
 
   --port PORT           порт фронтенда (по умолчанию 5173)
   --backend-port PORT   порт бэкенда (по умолчанию 8002)
+  --model MODEL         модель тяжёлого тира (rag-heavy) и советника подсказок —
+                        задаёт BEGOOD_HEAVY_MODEL; иначе дефолт qwen3.5:35b
   --build               собрать SPA и отдавать её бэкендом, без Vite
   -h, --help            эта справка
 EOF
@@ -51,6 +54,11 @@ while [ $# -gt 0 ]; do
             BACKEND_PORT=$2
             shift 2
             ;;
+        --model)
+            [ $# -ge 2 ] || { echo "run_web.sh: --model требует значение" >&2; exit 2; }
+            MODEL=$2
+            shift 2
+            ;;
         --build)
             BUILD=1
             shift
@@ -66,6 +74,13 @@ while [ $# -gt 0 ]; do
             ;;
     esac
 done
+
+# Флаг > env. `--model` задаёт модель тяжёлого тира (`rag-heavy`) и LLM-советника
+# подсказок разом — обе читают `BEGOOD_HEAVY_MODEL`. Без него действует env, а без env —
+# дефолт `qwen3.5:35b`, которого на машине может не быть.
+if [ -n "$MODEL" ]; then
+    export BEGOOD_HEAVY_MODEL="$MODEL"
+fi
 
 BACKEND_PID=''
 VITE_PID=''
@@ -97,6 +112,43 @@ echo "==> Синхронизация зависимостей Python"
 (cd "$ROOT" && uv sync)
 
 PY="$ROOT/.venv/bin/python"
+
+# Какую LLM-модель РЕАЛЬНО возьмут тяжёлый тир (`rag-heavy`) и советник подсказок, и есть
+# ли она в Ollama. Без этого `ensure_model` молча качает дефолтную `qwen3.5:35b`, а уже
+# скачанная модель (напр. 122B под другим тегом) остаётся в стороне — ровно та ловушка,
+# ради которой этот вывод и добавлен.
+llm_summary() {
+    "$PY" - <<'PYEOF'
+try:
+    from protocol_quality.heavy import llm_client as l
+    prov = l.llm_provider()
+    hm, em = l.heavy_model(), l.embed_model()
+    print(f"==> LLM: провайдер={prov}, тяжёлая модель={hm}, эмбеддер={em}")
+    if prov == "ollama":
+        if l.is_up():
+            have = set(l.installed_models())
+            missing = [m for m in (hm, em) if m and m not in have and f"{m}:latest" not in have]
+            if missing:
+                print("    ВНИМАНИЕ: нет в Ollama и будут СКАЧАНЫ:", ", ".join(missing))
+                print("    Если модель уже скачана под другим именем — задай точный тег:")
+                print("      ./run_web.sh --model <тег из `ollama list`>")
+            else:
+                print(f"    Модели на месте ({l.ollama_host()}).")
+        else:
+            print("    Ollama не запущена — поднимется сама, каталог моделей:", l.ollama_models_dir())
+            print("    (модель из ~/.ollama не подхватится, если её нет в этом каталоге —")
+            print("     запусти Ollama заранее или задай OLLAMA_MODELS=~/.ollama)")
+    else:
+        import os
+        print("    Удалённый vLLM: LLM_BASE_URL=" + (os.environ.get("LLM_BASE_URL") or "(НЕ ЗАДАН!)"))
+except Exception as exc:
+    print("    (конфиг LLM прочитать не удалось:", exc, ")")
+PYEOF
+}
+
+echo
+llm_summary || true
+echo
 
 # Ждём, пока бэкенд ОТВЕТИТ, а не просто «поспим и понадеемся». Опрашивается настоящая
 # ручка API: TCP-порт открывается раньше, чем загружается и валидируется справочник, и

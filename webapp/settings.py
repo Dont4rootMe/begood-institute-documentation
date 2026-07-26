@@ -31,7 +31,7 @@ DEFAULT_FORM_SCHEMA_FILENAME = "form_schema.json"
 DEFAULT_PROTOCOLS_DIRNAME = "protocols"
 DEFAULT_FRONTEND_DIST: Path = REPO_ROOT / "webapp" / "frontend" / "dist"
 DEFAULT_HOST = "127.0.0.1"
-DEFAULT_PORT = 8000
+DEFAULT_PORT = 8002
 DEFAULT_MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 #: Vite's dev server. In production the SPA is served from this same origin and CORS
 #: is not involved at all.

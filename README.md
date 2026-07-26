@@ -66,7 +66,7 @@
 | `BEGOOD_FORM_SCHEMA_PATH` | `$DATA_DIR/form_schema.json` | схема формы |
 | `BEGOOD_PROTOCOLS_DIR` | `$DATA_DIR/protocols` | хранилище протоколов |
 | `BEGOOD_FRONTEND_DIST` | `webapp/frontend/dist` | собранная SPA |
-| `BEGOOD_HOST` / `BEGOOD_PORT` | `127.0.0.1` / `8000` | адрес бэкенда |
+| `BEGOOD_HOST` / `BEGOOD_PORT` | `127.0.0.1` / `8002` | адрес бэкенда |
 | `BEGOOD_MAX_UPLOAD_BYTES` | `5242880` | потолок размера импортируемого файла |
 | `BEGOOD_CORS_ORIGINS` | `localhost:5173` | origins для dev-режима |
 
@@ -304,7 +304,7 @@ BEGOOD_HEAVY_ENGINE=my-llm-engine ./run_web.sh
 вкладки на одном протоколе — реалистичная случайность на демо, и второе сохранение
 должно быть **отклонено**, а не молча затереть первое.
 
-Интерактивная документация — `http://127.0.0.1:8000/docs`.
+Интерактивная документация — `http://127.0.0.1:8002/docs`.
 
 ## Тесты
 

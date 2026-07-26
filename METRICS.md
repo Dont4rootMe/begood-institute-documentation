@@ -109,7 +109,7 @@
 
 ## 3. LLM-тиры — базовый `llm-heavy-plus` vs кандидат `llm-heavy-rulebook`
 
-**Что это.** Пары «лёгкий тир + тяжёлый LLM-тир» на локальной `qwen3.5:9b`:
+**Что это.** Пары «лёгкий тир + тяжёлый LLM-тир» на локальной `qwen3.5:35b`:
 - **base** = `light-plus + llm-heavy-plus` — текущий продуктовый heavy (generic-выбор из
   словаря + LLM-сверка полноты, RAG-free).
 - **cand** = `light-core + llm-heavy-rulebook` — реархитектура: детерминированно только

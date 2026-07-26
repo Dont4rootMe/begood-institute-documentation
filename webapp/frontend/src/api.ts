@@ -4,7 +4,7 @@
  *
  * All URLs are relative (`/api/...`). The Vite dev proxy forwards `/api` to the
  * backend; in production the app is served from the same origin. Never hardcode a
- * host — a hardcoded `localhost:8000` is the classic way to ship a demo that only
+ * host — a hardcoded `localhost:8002` is the classic way to ship a demo that only
  * works on the machine it was built on.
  */
 

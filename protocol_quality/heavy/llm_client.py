@@ -46,7 +46,7 @@ DEFAULT_OLLAMA_MODELS = str(REPO_ROOT / ".ollama.nosync")
 #: Большая модель. Замер на M1 Max: 1353 мс прогретая медиана против 472 мс у 2b,
 #: но 2b на задаче оценки информативности выдаёт константу «СКУДНО» на любой вход —
 #: то есть не различает вовсе. Скорость без различения бесполезна.
-DEFAULT_HEAVY_MODEL = "qwen3.5:9b"
+DEFAULT_HEAVY_MODEL = "qwen3.5:35b"
 #: Лёгкая модель — оставлена для задач, где хватает извлечения, а не суждения.
 DEFAULT_LIGHT_MODEL = "qwen3.5:2b"
 #: Эмбеддер для RAG (модули 3–4). Замер: bge-m3 даёт 1024-мерный вектор, косинус на
@@ -643,7 +643,7 @@ def list_models() -> list[str]:
 class session:
     """Контекст: поднять сервер, докачать модели, убить на выходе.
 
-        with llm.session(models=["qwen3.5:9b"]) as client:
+        with llm.session(models=["qwen3.5:35b"]) as client:
             answer, ms = client.generate("...")
 
     Сервер убивается ТОЛЬКО если поднимали его мы, поэтому запуск на машине с уже

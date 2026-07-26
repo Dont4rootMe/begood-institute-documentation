@@ -4,10 +4,10 @@ import { defineConfig } from 'vite';
 
 /**
  * The backend port is configurable because the dev server and the API are started by
- * one script; if that script has to move the API off 8000 (already taken, or two
+ * one script; if that script has to move the API off 8002 (already taken, or two
  * demos on one laptop) the proxy has to follow it without a source edit.
  */
-const BACKEND_PORT = process.env.BACKEND_PORT ?? '8000';
+const BACKEND_PORT = process.env.BACKEND_PORT ?? '8002';
 
 export default defineConfig({
   plugins: [react()],

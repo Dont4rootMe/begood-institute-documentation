@@ -20,7 +20,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 FRONTEND_DIR="$ROOT/webapp/frontend"
 
-BACKEND_PORT=${BEGOOD_PORT:-8000}
+BACKEND_PORT=${BEGOOD_PORT:-8002}
 FRONTEND_PORT=${BEGOOD_FRONTEND_PORT:-5173}
 BUILD=0
 
@@ -33,7 +33,7 @@ usage() {
 Использование: run_web.sh [опции]
 
   --port PORT           порт фронтенда (по умолчанию 5173)
-  --backend-port PORT   порт бэкенда (по умолчанию 8000)
+  --backend-port PORT   порт бэкенда (по умолчанию 8002)
   --build               собрать SPA и отдавать её бэкендом, без Vite
   -h, --help            эта справка
 EOF
@@ -122,7 +122,18 @@ PYEOF
     return 1
 }
 
+
+load_nvm_if_needed() {
+    if ! command -v npm >/dev/null 2>&1; then
+        if [ -s "$HOME/.nvm/nvm.sh" ]; then
+            . "$HOME/.nvm/nvm.sh"
+        fi
+    fi
+}
+
 install_node_modules() {
+    load_nvm_if_needed
+
     require npm "Установите Node.js 18+: https://nodejs.org/"
     if [ ! -d "$FRONTEND_DIR/node_modules" ]; then
         echo "==> Установка зависимостей фронтенда"

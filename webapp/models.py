@@ -301,6 +301,10 @@ class DefectModel(_Model):
     wording is the dictionary `label`. `anchor` is null when the finding is about an
     absence and there is nothing to highlight. `data` is deliberately untyped so an
     engine can attach new kinds of evidence without a frontend type change.
+
+    `fix_suggestion` is a short LLM-written «как исправить» hint attached as a post-step
+    by `heavy.fix_advice` when the heavy tier runs; it is null on light-tier defects and
+    on any the advisor did not reach, so the UI renders it only when present.
     """
 
     id: str
@@ -311,6 +315,7 @@ class DefectModel(_Model):
     message: str
     anchor: AnchorModel | None = None
     data: dict[str, Any] = Field(default_factory=dict)
+    fix_suggestion: str | None = None
 
 
 class CriterionResultModel(_Model):

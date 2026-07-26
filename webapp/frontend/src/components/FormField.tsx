@@ -198,7 +198,15 @@ export const FormField = memo(function FormField({
               data-active={item.defect.id === activeDefectId ? 'true' : undefined}
             >
               <span className="caps form-field__defect-code">{item.defect.code}</span>
-              <span className="form-field__defect-message">{item.defect.message}</span>
+              <span className="form-field__defect-body">
+                <span className="form-field__defect-message">{item.defect.message}</span>
+                {item.defect.fix_suggestion && (
+                  <span className="form-field__defect-fix">
+                    <span className="form-field__defect-fix-label">Как исправить:</span>{' '}
+                    {item.defect.fix_suggestion}
+                  </span>
+                )}
+              </span>
             </li>
           ))}
         </ul>

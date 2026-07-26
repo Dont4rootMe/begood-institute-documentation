@@ -431,6 +431,19 @@
   font-style: italic;
 }
 
+/* The LLM «как исправить» hint — advice, set apart from the accusation above it. */
+.defect__fix {
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+.defect__fix-label {
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
 /* --- Tier provenance footer ------------------------------------------------- */
 
 .criteria__footer {

@@ -347,6 +347,12 @@ class Defect:
 
     `data` is deliberately untyped (`dict[str, Any]`) so an engine can attach new kinds
     of structured evidence without a frontend type change.
+
+    `fix_suggestion` is a short, protocol-specific «как исправить» hint written by the
+    LLM advisor (`heavy.fix_advice`) as a POST-STEP over the assembled defect list — not
+    by the detecting engine, and only when the heavy tier runs. It is `None` on every
+    light-tier, per-keystroke defect and on any defect the advisor did not reach, so the
+    UI must render it conditionally.
     """
 
     id: str
@@ -357,6 +363,7 @@ class Defect:
     message: str
     anchor: Anchor | None = None
     data: dict[str, Any] = field(default_factory=dict)
+    fix_suggestion: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -368,11 +375,13 @@ class Defect:
             "message": self.message,
             "anchor": self.anchor.to_dict() if self.anchor is not None else None,
             "data": dict(self.data),
+            "fix_suggestion": self.fix_suggestion,
         }
 
     @classmethod
     def from_dict(cls, raw: Mapping[str, Any]) -> Defect:
         anchor = raw.get("anchor")
+        fix_suggestion = raw.get("fix_suggestion")
         return cls(
             id=str(raw["id"]),
             code=str(raw["code"]),
@@ -382,6 +391,7 @@ class Defect:
             message=str(raw["message"]),
             anchor=Anchor.from_dict(anchor) if anchor else None,
             data=dict(raw.get("data") or {}),
+            fix_suggestion=str(fix_suggestion) if fix_suggestion is not None else None,
         )
 
 

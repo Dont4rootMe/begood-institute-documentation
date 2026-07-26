@@ -308,6 +308,10 @@ export interface Anchor {
  *
  * `data` is deliberately untyped so the engine can attach new kinds of structured
  * evidence without a frontend type change. Narrow it at the point of use.
+ *
+ * `fix_suggestion` is a short LLM-written «как исправить» hint the heavy tier attaches
+ * (see backend `heavy/fix_advice`). It is null on light-tier, per-keystroke defects and
+ * on any the advisor did not reach, so render it only when present.
  */
 export interface Defect {
   id: string;
@@ -318,6 +322,7 @@ export interface Defect {
   message: string;
   anchor: Anchor | null;
   data: Record<string, unknown>;
+  fix_suggestion: string | null;
 }
 
 /**

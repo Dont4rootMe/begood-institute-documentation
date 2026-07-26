@@ -498,6 +498,12 @@ function DefectItem({ defect, severityLabel, located, active, onJump }: DefectIt
 
         <span className="defect__message">{defect.message}</span>
 
+        {defect.fix_suggestion && (
+          <span className="defect__fix">
+            <span className="defect__fix-label">Как исправить:</span> {defect.fix_suggestion}
+          </span>
+        )}
+
         {lostFragment && (
           <span className="defect__note">Фрагмент изменён — подсветка недоступна</span>
         )}

@@ -395,11 +395,35 @@
   color: var(--color-muted-foreground);
 }
 
+.form-field__defect-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .form-field__defect-message {
   font-family: var(--font-sans);
   font-size: var(--text-micro);
   line-height: var(--leading-normal);
   color: var(--color-muted-foreground);
+}
+
+/*
+ * The LLM «как исправить» hint. It reads as advice, not accusation, so it is set apart
+ * from the defect message: brand-tinted, its own line under the finding it belongs to.
+ * Only present on heavy-tier defects (see backend `heavy/fix_advice`), hence conditional.
+ */
+.form-field__defect-fix {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  line-height: var(--leading-normal);
+  color: var(--color-foreground);
+}
+
+.form-field__defect-fix-label {
+  font-weight: 600;
+  color: var(--color-brand);
 }
 
 .form-field__sr-only {

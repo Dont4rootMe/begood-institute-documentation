@@ -44,6 +44,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from protocol_quality import registry, scoring
+from protocol_quality.heavy import fix_advice
 from protocol_quality.contracts import (
     SCHEMA_VERSION,
     AnalysisReport,
@@ -372,6 +373,12 @@ def _analyze(
             infos[tier] = _carry_tier(carried[tier], current_hash)
             if stored is not None and infos[tier].status != "error":
                 defects.extend(d for d in stored.defects if d.tier == tier)
+
+    # The «Проверить» (heavy) path annotates every defect with an LLM «как исправить»
+    # hint — cache-first, a live model only on misses. Light-only per-keystroke analysis
+    # never runs it. Scoring ignores the hint, so this cannot move a single point.
+    if "heavy" in requested:
+        defects = fix_advice.annotate(defects, values, dictionary, run_llm=True)
 
     criteria, score = scoring.score(defects, dictionary)
     report = AnalysisReport(

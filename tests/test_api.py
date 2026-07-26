@@ -60,6 +60,9 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
     monkeypatch.setenv("BEGOOD_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("BEGOOD_LIGHT_ENGINE", "stub")
     monkeypatch.setenv("BEGOOD_HEAVY_ENGINE", "stub")
+    # Keep the suite offline: the heavy tier now runs the LLM «как исправить» advisor,
+    # and no test may reach for a model. Cache-only is the deterministic default here.
+    monkeypatch.setenv("BEGOOD_FIX_ADVICE_LLM", "0")
 
     from webapp.app import create_app
 
@@ -321,6 +324,59 @@ def test_the_total_equals_the_sum_of_earned_points(client: TestClient) -> None:
     ).json()["report"]
 
     assert report["score"]["total"] == sum(c["earned"] for c in report["criteria"])
+
+
+_MEDS_WITH_DEFECTS = (
+    "Париет по 1 таблетке 2 раза в день, 4 недели.\n"
+    "Нексиум 1 раз в день, 4 недели."
+)
+
+
+def test_heavy_analysis_carries_llm_fix_suggestions(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The heavy tier («Проверить») runs the LLM advisor, and its per-defect «как
+    исправить» hint reaches the wire on `fix_suggestion`. The advisor is stubbed so the
+    test asserts the plumbing, not the model."""
+    from dataclasses import replace as dc_replace
+
+    import webapp.app as app_mod
+
+    seen: list[bool] = []
+
+    def fake_annotate(defects, values, dictionary, *, run_llm, **_kw):  # noqa: ANN001
+        seen.append(run_llm)
+        return [dc_replace(d, fix_suggestion=f"FIX:{d.code}") for d in defects]
+
+    monkeypatch.setattr(app_mod.fix_advice, "annotate", fake_annotate)
+
+    report = client.post(
+        "/api/analyze",
+        json={"values": {"medications": _MEDS_WITH_DEFECTS}, "tiers": ["light", "heavy"]},
+    ).json()["report"]
+
+    assert seen == [True]  # advisor called once, told the heavy tier ran
+    assert report["defects"], "the demo therapy must produce at least one defect to tag"
+    assert all(d["fix_suggestion"] == f"FIX:{d['code']}" for d in report["defects"])
+
+
+def test_light_only_analysis_does_not_run_the_advisor(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Per-keystroke light analysis must NOT touch the LLM advisor — no fix hints there."""
+    import webapp.app as app_mod
+
+    def forbidden(*_a, **_k):
+        raise AssertionError("the advisor must not run for a light-only analysis")
+
+    monkeypatch.setattr(app_mod.fix_advice, "annotate", forbidden)
+
+    report = client.post(
+        "/api/analyze",
+        json={"values": {"medications": _MEDS_WITH_DEFECTS}, "tiers": ["light"]},
+    ).json()["report"]
+
+    assert all(d["fix_suggestion"] is None for d in report["defects"])
 
 
 def test_every_reported_defect_uses_a_code_from_the_closed_dictionary(

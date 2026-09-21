@@ -1,0 +1,7 @@
+stage,field,exact_field_set_accuracy,mismatch_rows,tp,fp,fn
+portable_rules,Жалобы,0.9880952380952381,5,163,0,5
+portable_rules,Осмотр,0.7761904761904762,94,109,0,94
+portable_rules,Основной диагноз,0.969047619047619,13,182,0,13
+portable_rules,Жалобы,0.9833333333333333,3,67,0,3
+portable_rules,Осмотр,0.8388888888888889,29,44,0,29
+portable_rules,Основной диагноз,0.8388888888888889,29,72,9,20

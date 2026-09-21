@@ -1,0 +1,11 @@
+{
+  "notebook": "/Users/justyful/begood-institute-documentation/hack/held_out_evaluation.ipynb",
+  "data": "/Users/justyful/begood-institute-documentation/Датасет с held out 20_07.xlsx",
+  "out_dir": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation",
+  "overall_metrics": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/overall_metrics_train_test.csv",
+  "field_metrics": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/field_metrics_train_test.csv",
+  "per_defect_metrics": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/per_defect_metrics_train_test.csv",
+  "test_predictions": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/portable_test_predictions.csv",
+  "test_evaluation": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/held_out_test_evaluation.csv",
+  "test_mismatches": "/Users/justyful/begood-institute-documentation/hack/analysis_outputs/held_out_evaluation/held_out_test_mismatches.csv"
+}
